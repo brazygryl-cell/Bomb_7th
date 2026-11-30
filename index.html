@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>Bomb Squad: Circuit Lab</title>
-  <link rel="stylesheet" href="style.css?v=21" />
+  <link rel="stylesheet" href="style.css?v=22" />
 </head>
 <body>
   <div id="flashLayer"></div><button id="presentationExitBtn" aria-label="Exit presentation">✕ EXIT PRESENTATION</button>
@@ -12,7 +12,7 @@
   <header class="topbar">
     <div>
       <p class="eyebrow">MS. CJ • 7TH GRADE COMPUTER LITERACY</p>
-      <div class="title-row"><h1>BOMB SQUAD: CIRCUIT LAB</h1><span class="build-badge">V21 • PROJECT PREP</span></div>
+      <div class="title-row"><h1>BOMB SQUAD: CIRCUIT LAB</h1><span class="build-badge">V22 • BUILD PHASE</span></div>
     </div>
     <div class="top-actions"><button id="globalFullscreenBtn" class="sound-toggle">⛶ PRESENTATION</button><button id="soundToggle" class="sound-toggle" aria-pressed="true">🔊 SOUNDS ON</button><div class="status-wrap"><span id="statusDot"></span><span id="systemStatus">SYSTEM SAFE</span></div></div>
   </header>
@@ -41,7 +41,7 @@
         <button class="mode-card project-mode" id="openProject">
           <span class="mode-icon">💣</span>
           <strong>PROJECT PROTOCOL</strong>
-          <small>[ PHASE 0 ACTIVE ] Research • Blueprint • Build • Defuse</small>
+          <small>[ PHASE 1 ACTIVE ] Research • Blueprint • Build • Defuse</small>
         </button>
       </div>
     </section>
@@ -140,6 +140,13 @@
           </ul>
         </article>
         <article class="project-card">
+          <h3>BUILD CHECKPOINTS</h3>
+          <ul>
+            <li>Power rails verified</li><li>LED + resistor works</li><li>Switch/input works</li>
+            <li>Buzzer tested separately</li><li>Alarm path works</li><li>Defuse path works</li><li>Decoys added last</li>
+          </ul>
+        </article>
+        <article class="project-card">
           <h3>DEFUSAL RULES</h3>
           <ul>
             <li>No cutting wires.</li><li>One wire move at a time.</li><li>Explain your reasoning before changing a connection.</li>
@@ -177,6 +184,6 @@
   <audio id="garyAudio" src="sounds/bomb_strapped.mp3" preload="metadata"></audio>
   <audio id="factoryAudio" src="sounds/bomb_factory.mp3" preload="auto"></audio>
 
-  <script src="script.js?v=21"></script>
+  <script src="script.js?v=22"></script>
 </body>
 </html>
