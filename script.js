@@ -656,11 +656,27 @@ function init(){
   if(openLessons) openLessons.addEventListener("click",()=>{ uiSound("warning"); show("#lessonMenu"); });
 
   const openProject=$("#openProject");
-  if(openProject) openProject.addEventListener("click",()=>{ show("#projectScreen"); renderOMV(0); });
+  if(openProject) openProject.addEventListener("click",()=>{
+    show("#projectScreen");
+    renderOMV(0);
+    $(".project-pane").forEach(p=>p.classList.toggle("active",p.id==="projectDaily"));
+    $(".project-view-btn").forEach(b=>b.classList.toggle("active",b.dataset.projectView==="projectDaily"));
+  });
 
-  $("[data-scroll-target]").forEach(btn=>btn.addEventListener("click",()=>{
-    const target=document.getElementById(btn.dataset.scrollTarget);
-    if(target) target.scrollIntoView({behavior:"smooth",block:"start"});
+  function showProjectPane(id){
+    $(".project-pane").forEach(p=>p.classList.toggle("active",p.id===id));
+    $(".project-view-btn").forEach(b=>b.classList.toggle("active",b.dataset.projectView===id));
+    window.scrollTo({top:0,behavior:"smooth"});
+  }
+
+  $(".project-view-btn").forEach(btn=>btn.addEventListener("click",()=>{
+    showProjectPane(btn.dataset.projectView);
+  }));
+
+  $(".materials-step-btn").forEach(btn=>btn.addEventListener("click",()=>{
+    const id=btn.dataset.materialView;
+    $(".materials-subpane").forEach(p=>p.classList.toggle("active",p.id===id));
+    $(".materials-step-btn").forEach(b=>b.classList.toggle("active",b===btn));
   }));
 
   $$(".back-home").forEach(btn=>btn.addEventListener("click",()=>show("#homeScreen")));
