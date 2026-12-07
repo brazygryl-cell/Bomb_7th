@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>Bomb Squad: Circuit Lab</title>
-  <link rel="stylesheet" href="style.css?v=25" />
+  <link rel="stylesheet" href="style.css?v=26" />
 </head>
 <body>
   <div id="flashLayer"></div><button id="presentationExitBtn" aria-label="Exit presentation">✕ EXIT PRESENTATION</button>
@@ -12,7 +12,7 @@
   <header class="topbar">
     <div>
       <p class="eyebrow">MS. CJ • 7TH GRADE COMPUTER LITERACY</p>
-      <div class="title-row"><h1>BOMB SQUAD: CIRCUIT LAB</h1><span class="build-badge">V25 • PROJECT HUB</span></div>
+      <div class="title-row"><h1>BOMB SQUAD: CIRCUIT LAB</h1><span class="build-badge">V26 • PROJECT DECK</span></div>
     </div>
     <div class="top-actions"><button id="globalFullscreenBtn" class="sound-toggle">⛶ PRESENTATION</button><button id="soundToggle" class="sound-toggle" aria-pressed="true">🔊 SOUNDS ON</button><div class="status-wrap"><span id="statusDot"></span><span id="systemStatus">SYSTEM SAFE</span></div></div>
   </header>
@@ -128,13 +128,13 @@
       </div>
 
       <nav class="project-jumpbar" aria-label="Project sections">
-        <button data-scroll-target="projectDaily">📅 DAILY PLAN</button>
-        <button data-scroll-target="projectOverview">💣 PROJECT OVERVIEW</button>
-        <button data-scroll-target="projectMaterials">🧰 MATERIALS</button>
-        <button data-scroll-target="projectCountdown">⏱ PROJECT DAY</button>
+        <button class="project-view-btn active" data-project-view="projectDaily">📅 DAILY PLAN</button>
+        <button class="project-view-btn" data-project-view="projectOverview">💣 PROJECT OVERVIEW</button>
+        <button class="project-view-btn" data-project-view="projectMaterials">🧰 MATERIALS</button>
+        <button class="project-view-btn" data-project-view="projectCountdown">⏱ PROJECT DAY</button>
       </nav>
 
-      <div id="projectDaily">
+      <div id="projectDaily" class="project-pane active">
 <section class="omv-panel" aria-label="Daily classroom mission view">
     <div class="omv-head">
       <div>
@@ -175,7 +175,7 @@
   </section>
       </div>
 
-      <div class="project-grid" id="projectOverview">
+      <div class="project-grid project-pane" id="projectOverview">
         <article class="project-card">
           <h3>MISSION</h3>
           <p>Each of 6 teams builds a timed alarm circuit. Another team must trace the system and disable the correct alarm path before time expires.</p>
@@ -204,13 +204,18 @@
         </article>
       </div>
 
-      <section class="project-materials-wrap" id="projectMaterials">
+      <section class="project-materials-wrap project-pane" id="projectMaterials">
         <div class="project-section-heading">
           <p class="kicker">HARDWARE ORIENTATION</p>
           <h3>Meet Your Circuit Kit</h3>
-          <p>Use this section during build days to identify components and check what your team should be using.</p>
+          <p>We will learn the kit in stages. Start with the pieces needed for the first working circuit; advanced components stay hidden until we are ready.</p>
         </div>
-      <div class="materials-intro">
+        <div class="materials-step-tabs">
+          <button class="materials-step-btn active" data-material-view="materialsCore">1 • STARTING PARTS</button>
+          <button class="materials-step-btn" data-material-view="materialsAdvanced">2 • LATER PARTS</button>
+          <button class="materials-step-btn" data-material-view="materialsRules">3 • BUILD RULES</button>
+        </div>
+      <div class="materials-subpane active" id="materialsCore"><div class="materials-intro">
         <div>
           <span class="materials-badge">TOMORROW'S FIRST LOOK</span>
           <h3>You are not expected to use everything at once.</h3>
@@ -236,6 +241,8 @@
         </div>
       </div>
 
+      </div>
+      <div class="materials-subpane" id="materialsAdvanced">
       <div class="materials-section advanced-section">
         <h3>USE LATER — AFTER THE BASIC CIRCUIT WORKS</h3>
         <div class="materials-grid">
@@ -252,6 +259,8 @@
         </div>
       </div>
 
+      </div>
+      <div class="materials-subpane" id="materialsRules">
       <div class="materials-rules">
         <h3>BEFORE YOU BUILD</h3>
         <div class="rules-grid">
@@ -263,10 +272,12 @@
           <div><b>6.</b> Test one subsystem at a time.</div>
         </div>
       </div>
+      </div>
 
       </section>
 
-      <div class="project-day-gate" id="projectCountdown">
+      <div class="project-pane" id="projectCountdown">
+      <div class="project-day-gate">
         <div>
           <p class="kicker">PROJECT DAY CONTROL</p>
           <h3>Countdown Console Locked</h3>
@@ -298,12 +309,13 @@
           <p>Keyboard: <b>A</b> arm • <b>W</b> wrong wire • <b>D</b> defuse • <b>R</b> reset • <b>2</b> bomb factory</p>
         </div>
       </div>
+      </div>
     </section>
   </main>
 
   <audio id="garyAudio" src="sounds/bomb_strapped.mp3" preload="metadata"></audio>
   <audio id="factoryAudio" src="sounds/bomb_factory.mp3" preload="auto"></audio>
 
-  <script src="script.js?v=25"></script>
+  <script src="script.js?v=26"></script>
 </body>
 </html>
