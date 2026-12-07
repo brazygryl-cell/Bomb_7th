@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>Bomb Squad: Circuit Lab</title>
-  <link rel="stylesheet" href="style.css?v=22" />
+  <link rel="stylesheet" href="style.css?v=23" />
 </head>
 <body>
   <div id="flashLayer"></div><button id="presentationExitBtn" aria-label="Exit presentation">✕ EXIT PRESENTATION</button>
@@ -12,7 +12,7 @@
   <header class="topbar">
     <div>
       <p class="eyebrow">MS. CJ • 7TH GRADE COMPUTER LITERACY</p>
-      <div class="title-row"><h1>BOMB SQUAD: CIRCUIT LAB</h1><span class="build-badge">V22 • BUILD PHASE</span></div>
+      <div class="title-row"><h1>BOMB SQUAD: CIRCUIT LAB</h1><span class="build-badge">V23 • CLASSROOM MODE</span></div>
     </div>
     <div class="top-actions"><button id="globalFullscreenBtn" class="sound-toggle">⛶ PRESENTATION</button><button id="soundToggle" class="sound-toggle" aria-pressed="true">🔊 SOUNDS ON</button><div class="status-wrap"><span id="statusDot"></span><span id="systemStatus">SYSTEM SAFE</span></div></div>
   </header>
@@ -29,9 +29,49 @@
       <div class="system-strip">
     <span>CORE STATUS: <b>ONLINE</b></span>
     <span>SIGNAL: <b>STABLE</b></span>
-    <span>FAULTS DETECTED: <b>06</b></span>
+    <span>UNIT: <b>CIRCUITS</b></span>
     <span>ACCESS LEVEL: <b>7TH GRADE</b></span>
   </div>
+
+  <section class="omv-panel" aria-label="Daily classroom mission view">
+    <div class="omv-head">
+      <div>
+        <p class="kicker">DAILY CLASSROOM DISPLAY // WEEK OF DEC. 7</p>
+        <h3>OBJECTIVE • MISSION • VERIFICATION</h3>
+      </div>
+      <div class="omv-day-controls" aria-label="Choose instructional day">
+        <button class="omv-day active" data-omv-day="0">MON</button>
+        <button class="omv-day" data-omv-day="1">TUE</button>
+        <button class="omv-day" data-omv-day="2">WED</button>
+        <button class="omv-day" data-omv-day="3">THU</button>
+        <button class="omv-day" data-omv-day="4">FRI</button>
+      </div>
+    </div>
+
+    <div class="omv-grid">
+      <article class="omv-card standards-card">
+        <span class="omv-label">STANDARDS</span>
+        <h4 id="omvStandardsTitle">NJSLS</h4>
+        <div id="omvStandards"></div>
+      </article>
+      <article class="omv-card objective-card">
+        <span class="omv-label">OBJECTIVE / I CAN</span>
+        <h4 id="omvDayTitle">MONDAY • DECEMBER 7</h4>
+        <p id="omvObjective"></p>
+      </article>
+      <article class="omv-card mission-card">
+        <span class="omv-label">TODAY'S MISSION</span>
+        <p id="omvMission"></p>
+        <div class="omv-eq"><b>ESSENTIAL QUESTION</b><span id="omvEQ"></span></div>
+      </article>
+      <article class="omv-card verify-card">
+        <span class="omv-label">SUCCESS CHECK</span>
+        <p id="omvVerify"></p>
+        <div class="project-phase-chip" id="omvPhase">PHASE 2 • BUILD + TEST</div>
+      </article>
+    </div>
+  </section>
+
   <div class="mode-grid">
         <button class="mode-card lesson-mode" id="openLessons">
           <span class="mode-icon">🧠</span>
@@ -155,7 +195,16 @@
         </article>
       </div>
 
-      <div class="project-console">
+      <div class="project-day-gate">
+        <div>
+          <p class="kicker">PROJECT DAY CONTROL</p>
+          <h3>Countdown Console Locked</h3>
+          <p>Keep the tournament timer hidden during normal build days. Reveal it only when teams are ready for the defusal challenge.</p>
+        </div>
+        <button id="revealCountdownBtn" class="reveal-countdown">🔒 REVEAL PROJECT COUNTDOWN</button>
+      </div>
+
+      <div class="project-console countdown-locked" id="projectConsole">
         <div>
           <p class="kicker">TOURNAMENT CONSOLE</p>
           <div class="timer-display huge" id="projectTimerDisplay">01:00</div>
@@ -184,6 +233,6 @@
   <audio id="garyAudio" src="sounds/bomb_strapped.mp3" preload="metadata"></audio>
   <audio id="factoryAudio" src="sounds/bomb_factory.mp3" preload="auto"></audio>
 
-  <script src="script.js?v=22"></script>
+  <script src="script.js?v=23"></script>
 </body>
 </html>
