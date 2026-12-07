@@ -561,3 +561,48 @@ body.app-presentation #homeScreen .omv-card{min-height:145px}
 .rules-grid div{padding:12px;border:1px solid #496171;background:#07141d;border-radius:8px}
 @media(max-width:950px){.materials-grid,.rules-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:650px){.materials-grid,.rules-grid{grid-template-columns:1fr}}
+
+
+/* ---- V25 PROJECT HUB + CONTRAST FIX ---- */
+#projectScreen{color:var(--ink)}
+#projectScreen .screen-title .kicker,
+#projectScreen .project-section-heading .kicker{color:#5339b8}
+#projectScreen .project-card,
+#projectScreen .material-card{color:#171622;background:#fff}
+#projectScreen .project-card h3,
+#projectScreen .material-card h4,
+#projectScreen .materials-section>h3,
+#projectScreen .project-section-heading h3{color:#171622}
+#projectScreen .material-card p{color:#24222e}
+#projectScreen .material-card small{color:#4b4657}
+#projectScreen .materials-badge{color:#063d49;border-color:#087487;background:#d9f8ff}
+#projectScreen .first-build-flow b{color:#174a70}
+#projectScreen .first-build-flow span{color:#3d3200;background:#fff3a8;border-color:#735f00}
+#projectScreen .omv-panel{color:#fff}
+#projectScreen .omv-card,
+#projectScreen .omv-card p,
+#projectScreen .omv-card li,
+#projectScreen .omv-card span{color:#f7fbff}
+#projectScreen .omv-card h4{color:#ffe56d}
+#projectScreen .omv-label{color:#8eeaff}
+#projectScreen .omv-eq b{color:#9feeff}
+.project-jumpbar{
+  display:flex;gap:10px;flex-wrap:wrap;margin:0 0 18px;padding:12px;
+  border:3px solid var(--ink);border-radius:14px;background:#fff;box-shadow:5px 5px 0 var(--ink);
+  position:sticky;top:8px;z-index:50
+}
+.project-jumpbar button{
+  border:2px solid var(--ink);border-radius:9px;background:#171622;color:#fff;
+  padding:9px 12px;font-weight:900
+}
+.project-jumpbar button:hover{background:#ffe56d;color:#171622}
+.project-materials-wrap{
+  margin-top:24px;padding:20px;border:4px solid var(--ink);border-radius:22px;
+  background:linear-gradient(135deg,#eafcff,#fff8df);box-shadow:var(--shadow)
+}
+.project-section-heading{margin-bottom:18px}
+.project-section-heading h3{font-size:1.8rem;margin:3px 0 6px}
+.project-section-heading p{margin:0;max-width:900px}
+#projectDaily,#projectOverview,#projectMaterials,#projectCountdown{scroll-margin-top:85px}
+#homeScreen .mode-grid{grid-template-columns:1fr 1fr}
+@media(max-width:800px){#homeScreen .mode-grid{grid-template-columns:1fr}.project-jumpbar{position:static}}
