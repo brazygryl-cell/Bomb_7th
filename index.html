@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>Bomb Squad: Circuit Lab</title>
-  <link rel="stylesheet" href="style.css?v=23" />
+  <link rel="stylesheet" href="style.css?v=24" />
 </head>
 <body>
   <div id="flashLayer"></div><button id="presentationExitBtn" aria-label="Exit presentation">✕ EXIT PRESENTATION</button>
@@ -12,7 +12,7 @@
   <header class="topbar">
     <div>
       <p class="eyebrow">MS. CJ • 7TH GRADE COMPUTER LITERACY</p>
-      <div class="title-row"><h1>BOMB SQUAD: CIRCUIT LAB</h1><span class="build-badge">V23 • CLASSROOM MODE</span></div>
+      <div class="title-row"><h1>BOMB SQUAD: CIRCUIT LAB</h1><span class="build-badge">V24 • HARDWARE READY</span></div>
     </div>
     <div class="top-actions"><button id="globalFullscreenBtn" class="sound-toggle">⛶ PRESENTATION</button><button id="soundToggle" class="sound-toggle" aria-pressed="true">🔊 SOUNDS ON</button><div class="status-wrap"><span id="statusDot"></span><span id="systemStatus">SYSTEM SAFE</span></div></div>
   </header>
@@ -83,6 +83,72 @@
           <strong>PROJECT PROTOCOL</strong>
           <small>[ PHASE 1 ACTIVE ] Research • Blueprint • Build • Defuse</small>
         </button>
+        <button class="mode-card materials-mode" id="openMaterials">
+          <span class="mode-icon">🧰</span>
+          <strong>MATERIALS INTEL</strong>
+          <small>[ FIRST LOOK ] What each part is • What it does • What we use first</small>
+        </button>
+      </div>
+    </section>
+
+    <section id="materialsScreen" class="screen">
+      <div class="screen-title">
+        <button class="back-home">← HOME</button>
+        <div><p class="kicker">HARDWARE ORIENTATION</p><h2>Meet Your Circuit Kit</h2></div>
+      </div>
+
+      <div class="materials-intro">
+        <div>
+          <span class="materials-badge">TOMORROW'S FIRST LOOK</span>
+          <h3>You are not expected to use everything at once.</h3>
+          <p>The kit contains parts for many different electronics projects. For our Stink Alarm, we will begin with only the core pieces and add advanced components later.</p>
+        </div>
+        <div class="first-build-flow">
+          <span>9V BATTERY</span><b>→</b><span>POWER MODULE</span><b>→</b><span>BREADBOARD</span><b>→</b><span>RESISTOR</span><b>→</b><span>LED</span>
+        </div>
+      </div>
+
+      <div class="materials-section">
+        <h3>USE FIRST — BUILD DAY 1</h3>
+        <div class="materials-grid">
+          <article class="material-card core"><h4>🔋 9V Battery</h4><p>Our portable energy source. The battery itself does <b>not</b> plug directly into the breadboard.</p><small>We have EBL 9V alkaline batteries.</small></article>
+          <article class="material-card core"><h4>🔌 9V Battery Clip + DC Plug</h4><p>Snaps onto the 9V battery. The barrel plug goes into the breadboard power-supply module.</p><small>2.1 × 5.5 mm male DC plug.</small></article>
+          <article class="material-card core"><h4>⚡ Power Supply Module</h4><p>Plugs into the breadboard and sends regulated power to the + and − rails. We will use the module rather than feeding 9V directly to LEDs.</p></article>
+          <article class="material-card core"><h4>🧱 Breadboard</h4><p>The reusable building surface. Hidden metal strips connect certain holes into <b>nodes</b>. The long side rails distribute + and − power.</p></article>
+          <article class="material-card core"><h4>〰️ Jumper Wires</h4><p>Make electrical connections between nodes. The kit includes pre-shaped breadboard wires, and we also have flexible Dupont wires.</p><small>MM = male/male, MF = male/female, FF = female/female. Breadboards mostly use male ends.</small></article>
+          <article class="material-card core"><h4>💡 LEDs</h4><p>Visual outputs. Your kit has red, green, yellow, white, blue, and one RGB LED. LEDs have polarity and must face the correct direction.</p><small>Long leg usually = anode (+); short leg usually = cathode (−).</small></article>
+          <article class="material-card core"><h4>🛡️ Resistors</h4><p>Limit current and protect components. We will place a resistor in series with each basic LED circuit.</p><small>Your kit includes a large resistor assortment.</small></article>
+          <article class="material-card core"><h4>🔘 Push Buttons</h4><p>Momentary inputs. Pressing the button changes whether a path is open or closed.</p></article>
+          <article class="material-card core"><h4>🔊 Active Buzzer</h4><p>An audible output. Give it the correct DC power and it produces a tone on its own.</p><small>This is the easiest buzzer for our alarm path.</small></article>
+        </div>
+      </div>
+
+      <div class="materials-section advanced-section">
+        <h3>USE LATER — AFTER THE BASIC CIRCUIT WORKS</h3>
+        <div class="materials-grid">
+          <article class="material-card advanced"><h4>⏱️ NE555 Timer IC</h4><p>This is the separate BOJACK DIP-8 chip pack. It can create a delay or repeating pulse. The chip straddles the breadboard's center gap so its eight pins remain on separate nodes.</p><small>We add this only after the base alarm is stable.</small></article>
+          <article class="material-card advanced"><h4>🔊 Passive Buzzer</h4><p>Unlike the active buzzer, it needs a changing/pulsing signal to make a useful tone. This becomes more useful with a timer or control circuit.</p></article>
+          <article class="material-card advanced"><h4>🎛️ Potentiometer</h4><p>An adjustable resistor. Turning it changes resistance and can be used to vary timing or another circuit behavior.</p></article>
+          <article class="material-card advanced"><h4>🌤️ Photoresistor</h4><p>A light-sensitive resistor. Its resistance changes with light level, so it can act as a sensor/input.</p></article>
+          <article class="material-card advanced"><h4>🌡️ Thermistor</h4><p>A temperature-sensitive resistor. Its resistance changes as temperature changes.</p></article>
+          <article class="material-card advanced"><h4>🧪 Capacitors</h4><p>Temporarily store electrical charge. The kit includes ceramic and electrolytic capacitors. Capacitors are especially important when creating a 555-timer delay.</p></article>
+          <article class="material-card advanced"><h4>➡️ Diodes</h4><p>Allow current to flow mainly in one direction. An LED is also a type of diode, but these diodes do not produce light.</p></article>
+          <article class="material-card advanced"><h4>🔀 NPN Transistors (PN2222)</h4><p>Electronic switches/amplifiers. A small control signal can control a larger current path.</p></article>
+          <article class="material-card advanced"><h4>🧠 74HC595 IC</h4><p>A shift-register chip used to control multiple outputs with fewer control lines. It is included in the kit, but it is <b>not required</b> for our Stink Alarm.</p></article>
+          <article class="material-card advanced"><h4>🔗 40-Pin Header / 4N35</h4><p>Extra electronics parts for other projects. The pin header creates connector pins; the 4N35 is an optocoupler used to electrically isolate signals.</p><small>Interesting, but not needed for our first build.</small></article>
+        </div>
+      </div>
+
+      <div class="materials-rules">
+        <h3>BEFORE YOU BUILD</h3>
+        <div class="rules-grid">
+          <div><b>1.</b> Do not dump the entire kit onto the table.</div>
+          <div><b>2.</b> Take only the component your team is currently testing.</div>
+          <div><b>3.</b> Power stays OFF while you move components.</div>
+          <div><b>4.</b> LEDs always get a resistor.</div>
+          <div><b>5.</b> Check polarity before powering.</div>
+          <div><b>6.</b> Test one subsystem at a time.</div>
+        </div>
       </div>
     </section>
 
@@ -233,6 +299,6 @@
   <audio id="garyAudio" src="sounds/bomb_strapped.mp3" preload="metadata"></audio>
   <audio id="factoryAudio" src="sounds/bomb_factory.mp3" preload="auto"></audio>
 
-  <script src="script.js?v=23"></script>
+  <script src="script.js?v=24"></script>
 </body>
 </html>
