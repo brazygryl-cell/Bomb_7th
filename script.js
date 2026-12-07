@@ -658,7 +658,10 @@ function init(){
   const openProject=$("#openProject");
   if(openProject) openProject.addEventListener("click",()=>show("#projectScreen"));
 
-  $$(".back-home").forEach(btn=>btn.addEventListener("click",()=>show("#homeScreen")));
+  const openMaterials=$("#openMaterials");
+  if(openMaterials) openMaterials.addEventListener("click",()=>show("#materialsScreen"));
+
+  $(".back-home").forEach(btn=>btn.addEventListener("click",()=>show("#homeScreen")));
 
   const back=$("#backToDays");
   if(back) back.addEventListener("click",()=>{ stopLessonTimer(); show("#lessonMenu"); });
