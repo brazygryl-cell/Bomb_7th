@@ -304,7 +304,7 @@ function renderOMV(index=0){
   if(eq) eq.textContent=d.eq;
   if(verify) verify.textContent=d.verify;
   if(standards) standards.innerHTML="<ul>"+d.standards.map(x=>"<li>"+x+"</li>").join("")+"</ul>";
-  $(".omv-day").forEach((b,i)=>b.classList.toggle("active",i===index));
+  $$(".omv-day").forEach((b,i)=>b.classList.toggle("active",i===index));
 }
 
 let projectDefault=60;
@@ -622,7 +622,7 @@ function init(){
   buildDayMenu();
   renderOMV(0);
 
-  $(".omv-day").forEach((btn,i)=>btn.addEventListener("click",()=>renderOMV(i)));
+  $$(".omv-day").forEach((btn,i)=>btn.addEventListener("click",()=>renderOMV(i)));
 
   const revealCountdown=$("#revealCountdownBtn");
   if(revealCountdown) revealCountdown.addEventListener("click",()=>{
@@ -637,7 +637,7 @@ function init(){
     if(!unlocked) renderProjectTimer();
   });
 
-  $("[data-project-time]").forEach(btn=>btn.addEventListener("click",()=>{
+  $$("[data-project-time]").forEach(btn=>btn.addEventListener("click",()=>{
     projectDefault=Number(btn.dataset.projectTime)||60;
     projectRemaining=projectDefault;
     renderProjectTimer();
@@ -661,7 +661,7 @@ function init(){
   const openMaterials=$("#openMaterials");
   if(openMaterials) openMaterials.addEventListener("click",()=>show("#materialsScreen"));
 
-  $(".back-home").forEach(btn=>btn.addEventListener("click",()=>show("#homeScreen")));
+  $$(".back-home").forEach(btn=>btn.addEventListener("click",()=>show("#homeScreen")));
 
   const back=$("#backToDays");
   if(back) back.addEventListener("click",()=>{ stopLessonTimer(); show("#lessonMenu"); });
