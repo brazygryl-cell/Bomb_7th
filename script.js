@@ -656,10 +656,12 @@ function init(){
   if(openLessons) openLessons.addEventListener("click",()=>{ uiSound("warning"); show("#lessonMenu"); });
 
   const openProject=$("#openProject");
-  if(openProject) openProject.addEventListener("click",()=>show("#projectScreen"));
+  if(openProject) openProject.addEventListener("click",()=>{ show("#projectScreen"); renderOMV(0); });
 
-  const openMaterials=$("#openMaterials");
-  if(openMaterials) openMaterials.addEventListener("click",()=>show("#materialsScreen"));
+  $("[data-scroll-target]").forEach(btn=>btn.addEventListener("click",()=>{
+    const target=document.getElementById(btn.dataset.scrollTarget);
+    if(target) target.scrollIntoView({behavior:"smooth",block:"start"});
+  }));
 
   $$(".back-home").forEach(btn=>btn.addEventListener("click",()=>show("#homeScreen")));
 
