@@ -251,6 +251,138 @@ const lessons = [
 ];
 
 
+
+const omvDays = [
+  {
+    title:"MONDAY • DECEMBER 7",
+    standards:["8.1.8.CS.2 — Design a system that combines hardware and software components.","8.2.8.ED.2 — Use the design process to solve a problem.","8.2.8.ED.4 — Investigate a malfunctioning system and develop a solution."],
+    objective:"I can use breadboard nodes and power rails correctly to build and test a basic LED circuit from my team's approved blueprint.",
+    mission:"Set up power, verify + / − rails, and build a stable LED + resistor subsystem. Do not advance until the first subsystem works consistently.",
+    eq:"How do breadboard nodes and power rails allow components to form a complete circuit?",
+    verify:"Your team can identify the rails, trace the current path, explain LED polarity, and demonstrate a working LED circuit."
+  },
+  {
+    title:"TUESDAY • DECEMBER 8",
+    standards:["8.1.8.CS.2 — Design a system that combines hardware and software components.","8.1.8.CS.3 — Justify design decisions and system trade-offs.","8.2.8.ED.3 — Develop a solution using models and testing."],
+    objective:"I can add a switch or push button and explain how an input changes the state of my circuit.",
+    mission:"Add the input/control component to yesterday's verified LED subsystem. Trace what changes when the circuit opens and closes.",
+    eq:"How can an input control what an electronic system does?",
+    verify:"The switch/button consistently changes the output, and every team member can trace the open and closed current paths."
+  },
+  {
+    title:"WEDNESDAY • DECEMBER 9",
+    standards:["8.1.8.CS.2 — Design a system that combines hardware and software components.","8.1.8.CS.3 — Justify design decisions and system trade-offs.","8.2.8.ED.4 — Diagnose and repair a malfunctioning system."],
+    objective:"I can add an audible output and combine tested subsystems into a complete alarm path.",
+    mission:"Test the buzzer separately first. Then combine input + LED + buzzer according to the blueprint and begin the team test log.",
+    eq:"Why do engineers test subsystems before combining them into a larger system?",
+    verify:"The buzzer works independently, the combined alarm path works, and the team can identify each input, output, node, and branch."
+  },
+  {
+    title:"THURSDAY • DECEMBER 10",
+    standards:["8.1.8.CS.2 — Design a system that combines hardware and software components.","8.1.8.CS.3 — Justify design decisions and system trade-offs.","8.2.8.ED.3 / ED.4 — Test, evaluate, troubleshoot, and revise a solution."],
+    objective:"I can create a functional defuse path and add timing/control logic only after my base alarm circuit is stable.",
+    mission:"Verify the base circuit, build the real defuse connection, and then begin 555 timer integration for approved teams.",
+    eq:"How can one control point change the behavior of an entire alarm system?",
+    verify:"The alarm activates normally, the correct defuse connection stops it, and the team can explain exactly what electrical path was interrupted."
+  },
+  {
+    title:"FRIDAY • DECEMBER 11",
+    standards:["8.1.8.CS.3 — Justify design decisions and system trade-offs.","8.2.8.ED.3 — Communicate and test a proposed solution.","8.2.8.ED.4 — Diagnose, repair, and revise a malfunctioning system."],
+    objective:"I can troubleshoot Version 1 systematically and revise my circuit using evidence from testing.",
+    mission:"Run the full system audit: Power → LED → Switch → Buzzer → Alarm Path → Timer → Defuse. Add decoys only after the real circuit passes.",
+    eq:"How do engineers use evidence to improve a prototype instead of guessing?",
+    verify:"Your test log shows PASS/FIX evidence, your blueprint matches the physical circuit, and your team's real defuse path works reliably."
+  }
+];
+
+function renderOMV(index=0){
+  const d=omvDays[index] || omvDays[0];
+  const title=$("#omvDayTitle"), obj=$("#omvObjective"), mission=$("#omvMission"), eq=$("#omvEQ"), verify=$("#omvVerify"), standards=$("#omvStandards");
+  if(title) title.textContent=d.title;
+  if(obj) obj.textContent=d.objective;
+  if(mission) mission.textContent=d.mission;
+  if(eq) eq.textContent=d.eq;
+  if(verify) verify.textContent=d.verify;
+  if(standards) standards.innerHTML="<ul>"+d.standards.map(x=>"<li>"+x+"</li>").join("")+"</ul>";
+  $(".omv-day").forEach((b,i)=>b.classList.toggle("active",i===index));
+}
+
+let projectDefault=60;
+let projectRemaining=60;
+let projectInterval=null;
+let projectArmed=false;
+
+function renderProjectTimer(){
+  const d=$("#projectTimerDisplay");
+  if(d) d.textContent=fmt(projectRemaining);
+}
+function stopProjectTimer(){
+  if(projectInterval) clearInterval(projectInterval);
+  projectInterval=null;
+}
+function resetProjectTimer(){
+  stopProjectTimer();
+  projectArmed=false;
+  projectRemaining=projectDefault;
+  renderProjectTimer();
+  const status=$("#systemStatus"), dot=$("#statusDot");
+  if(status) status.textContent="SYSTEM SAFE";
+  if(dot) dot.style.background="var(--green)";
+}
+function armProjectTimer(){
+  stopProjectTimer();
+  projectArmed=true;
+  const status=$("#systemStatus"), dot=$("#statusDot");
+  if(status) status.textContent="ALARM ARMED";
+  if(dot) dot.style.background="var(--red)";
+  uiSound("alarm");
+  const startedAt=performance.now();
+  const starting=projectRemaining;
+  projectInterval=setInterval(()=>{
+    const elapsed=(performance.now()-startedAt)/1000;
+    projectRemaining=Math.max(0,starting-elapsed);
+    renderProjectTimer();
+    if(projectRemaining<=0){
+      stopProjectTimer();
+      projectArmed=false;
+      document.body.classList.add("mega-shake");
+      const flash=$("#flashLayer");
+      if(flash){ flash.className="flash"; setTimeout(()=>flash.className="",1000); }
+      uiSound("alarm");
+      if(status) status.textContent="SYSTEM DETONATED";
+      setTimeout(()=>document.body.classList.remove("mega-shake"),1500);
+    }
+  },100);
+}
+function projectWrongWire(){
+  projectRemaining=Math.max(0,projectRemaining-5);
+  renderProjectTimer();
+  uiSound("wrong");
+  document.body.classList.add("shake");
+  setTimeout(()=>document.body.classList.remove("shake"),650);
+  if(projectRemaining<=0 && projectArmed){ stopProjectTimer(); projectArmed=false; }
+}
+function projectDefused(){
+  stopProjectTimer();
+  projectArmed=false;
+  uiSound("success");
+  const flash=$("#flashLayer");
+  if(flash){ flash.className="green"; setTimeout(()=>flash.className="",1000); }
+  const status=$("#systemStatus"), dot=$("#statusDot");
+  if(status) status.textContent="SYSTEM DEFUSED";
+  if(dot) dot.style.background="var(--green)";
+}
+function manualDetonate(){
+  stopProjectTimer();
+  projectRemaining=0;
+  renderProjectTimer();
+  uiSound("alarm");
+  document.body.classList.add("mega-shake");
+  const flash=$("#flashLayer");
+  if(flash){ flash.className="flash"; setTimeout(()=>flash.className="",1000); }
+  setTimeout(()=>document.body.classList.remove("mega-shake"),1500);
+}
+
 function ensureAudio(){
   if(!soundsEnabled) return;
   try{
@@ -488,6 +620,37 @@ function init(){
   if(g) g.volume=1;
   if(f) f.volume=1;
   buildDayMenu();
+  renderOMV(0);
+
+  $(".omv-day").forEach((btn,i)=>btn.addEventListener("click",()=>renderOMV(i)));
+
+  const revealCountdown=$("#revealCountdownBtn");
+  if(revealCountdown) revealCountdown.addEventListener("click",()=>{
+    const console=$("#projectConsole");
+    const unlocked=console && console.classList.contains("countdown-unlocked");
+    if(console){
+      console.classList.toggle("countdown-unlocked",!unlocked);
+      console.classList.toggle("countdown-locked",unlocked);
+    }
+    revealCountdown.classList.toggle("unlocked",!unlocked);
+    revealCountdown.textContent=!unlocked ? "🔓 HIDE PROJECT COUNTDOWN" : "🔒 REVEAL PROJECT COUNTDOWN";
+    if(!unlocked) renderProjectTimer();
+  });
+
+  $("[data-project-time]").forEach(btn=>btn.addEventListener("click",()=>{
+    projectDefault=Number(btn.dataset.projectTime)||60;
+    projectRemaining=projectDefault;
+    renderProjectTimer();
+  }));
+  $("#projectArm")?.addEventListener("click",armProjectTimer);
+  $("#projectWrong")?.addEventListener("click",projectWrongWire);
+  $("#projectDefuse")?.addEventListener("click",projectDefused);
+  $("#projectReset")?.addEventListener("click",resetProjectTimer);
+  $("#manualDetonate")?.addEventListener("click",manualDetonate);
+  $("#playFactory")?.addEventListener("click",()=>{
+    const f=$("#factoryAudio");
+    if(f && soundsEnabled){ try{ f.currentTime=0; f.play().catch(()=>{}); }catch(e){} }
+  });
 
   const openLessons=$("#openLessons");
   if(openLessons) openLessons.addEventListener("click",()=>{ uiSound("warning"); show("#lessonMenu"); });
@@ -559,9 +722,20 @@ function init(){
 
   resetLessonTimer();
   document.addEventListener("keydown",(e)=>{
+    if(["INPUT","TEXTAREA","SELECT"].includes(document.activeElement?.tagName)) return;
+
+    const project=$("#projectScreen");
+    if(project && project.classList.contains("active")){
+      const k=e.key.toLowerCase();
+      if(k==="a"){ armProjectTimer(); return; }
+      if(k==="w"){ projectWrongWire(); return; }
+      if(k==="d"){ projectDefused(); return; }
+      if(k==="r"){ resetProjectTimer(); return; }
+      if(k==="2"){ $("#playFactory")?.click(); return; }
+    }
+
     const deck=$("#lessonDeck");
     if(!deck || !deck.classList.contains("active")) return;
-    if(["INPUT","TEXTAREA","SELECT"].includes(document.activeElement?.tagName)) return;
 
     if(e.key==="ArrowRight" || e.key==="ArrowDown"){
       e.preventDefault();
