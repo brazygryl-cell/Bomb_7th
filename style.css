@@ -603,6 +603,58 @@ body.app-presentation #homeScreen .omv-card{min-height:145px}
 .project-section-heading{margin-bottom:18px}
 .project-section-heading h3{font-size:1.8rem;margin:3px 0 6px}
 .project-section-heading p{margin:0;max-width:900px}
-#projectDaily,#projectOverview,#projectMaterials,#projectCountdown{scroll-margin-top:85px}
 #homeScreen .mode-grid{grid-template-columns:1fr 1fr}
 @media(max-width:800px){#homeScreen .mode-grid{grid-template-columns:1fr}.project-jumpbar{position:static}}
+
+
+/* ---- V26 PROJECT DECK ---- */
+#projectScreen .project-pane{display:none}
+#projectScreen .project-pane.active{display:block}
+#projectScreen #projectOverview.project-pane.active{display:grid}
+#projectScreen #projectMaterials.project-pane.active{display:block}
+#projectScreen #projectCountdown.project-pane.active{display:block}
+.project-jumpbar{
+  position:static;
+  margin-bottom:22px;
+}
+.project-view-btn.active{
+  background:#ffe56d !important;
+  color:#171622 !important;
+  box-shadow:3px 3px 0 var(--ink)
+}
+#projectDaily .omv-panel{margin-top:0}
+#projectOverview{
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:18px;
+}
+#projectOverview .project-card{min-height:220px}
+#projectMaterials{
+  margin-top:0;
+}
+.materials-step-tabs{
+  display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 20px
+}
+.materials-step-btn{
+  border:3px solid var(--ink);border-radius:10px;padding:10px 14px;
+  background:#fff;color:#171622;font-weight:950;box-shadow:3px 3px 0 var(--ink)
+}
+.materials-step-btn.active{
+  background:#171622;color:#fff
+}
+.materials-subpane{display:none}
+.materials-subpane.active{display:block}
+#materialsCore .materials-section{margin-bottom:0}
+#materialsAdvanced .materials-section{margin-top:0}
+#materialsRules .materials-rules{margin-top:0}
+body.app-presentation #projectScreen.active{
+  padding:10px 18px 30px;
+}
+body.app-presentation #projectScreen .project-jumpbar{
+  position:sticky;top:8px;
+}
+body.app-presentation #projectScreen .project-pane.active{
+  max-width:1400px;margin:0 auto;
+}
+@media(max-width:900px){
+  #projectOverview{grid-template-columns:1fr}
+}
