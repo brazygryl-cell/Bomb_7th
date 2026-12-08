@@ -233,7 +233,9 @@
           <article class="material-card core"><h4>🔌 9V Battery Clip + DC Plug</h4><p>Snaps onto the 9V battery. The barrel plug goes into the breadboard power-supply module.</p><small>2.1 × 5.5 mm male DC plug.</small></article>
           <article class="material-card core"><h4>⚡ Power Supply Module</h4><p>Plugs into the breadboard and sends regulated power to the + and − rails. We will use the module rather than feeding 9V directly to LEDs.</p></article>
           <article class="material-card core"><h4>🧱 Breadboard</h4><p>The reusable building surface. Hidden metal strips connect certain holes into <b>nodes</b>. The long side rails distribute + and − power.</p></article>
-          <article class="material-card core"><h4>〰️ Jumper Wires</h4><p>Make electrical connections between nodes. The kit includes pre-shaped breadboard wires, and we also have flexible Dupont wires.</p><small>MM = male/male, MF = male/female, FF = female/female. Breadboards mostly use male ends.</small></article>
+          <article class="material-card core"><h4>〰️ Breadboard Jumper Wires</h4><p>Short wires used to make electrical connections between breadboard nodes. These are the main wires we will use during early builds.</p><small>Breadboards use male pin ends that push directly into the holes.</small></article>
+          <article class="material-card core"><h4>🌈 Solderless Jumper Wires</h4><p>Pre-cut, pre-bent wires designed for temporary breadboard connections. <b>Solderless</b> means we can build and change the circuit without melting metal or making permanent connections.</p><small>Choose the shortest wire that reaches cleanly from one node to another.</small></article>
+          <article class="material-card core"><h4>↔️ Dupont Wires</h4><p>Flexible jumper wires used when we need to connect breadboards or exposed pins.</p><small>MM = male/male, MF = male/female, FF = female/female.</small></article>
           <article class="material-card core"><h4>💡 LEDs</h4><p>Visual outputs. Your kit has red, green, yellow, white, blue, and one RGB LED. LEDs have polarity and must face the correct direction.</p><small>Long leg usually = anode (+); short leg usually = cathode (−).</small></article>
           <article class="material-card core"><h4>🛡️ Resistors</h4><p>Limit current and protect components. We will place a resistor in series with each basic LED circuit.</p><small>Your kit includes a large resistor assortment.</small></article>
           <article class="material-card core"><h4>🔘 Push Buttons</h4><p>Momentary inputs. Pressing the button changes whether a path is open or closed.</p></article>
@@ -251,7 +253,8 @@
           <article class="material-card advanced"><h4>🎛️ Potentiometer</h4><p>An adjustable resistor. Turning it changes resistance and can be used to vary timing or another circuit behavior.</p></article>
           <article class="material-card advanced"><h4>🌤️ Photoresistor</h4><p>A light-sensitive resistor. Its resistance changes with light level, so it can act as a sensor/input.</p></article>
           <article class="material-card advanced"><h4>🌡️ Thermistor</h4><p>A temperature-sensitive resistor. Its resistance changes as temperature changes.</p></article>
-          <article class="material-card advanced"><h4>🧪 Capacitors</h4><p>Temporarily store electrical charge. The kit includes ceramic and electrolytic capacitors. Capacitors are especially important when creating a 555-timer delay.</p></article>
+          <article class="material-card advanced"><h4>🧪 Ceramic Capacitors</h4><p>Small-value capacitors that temporarily store electrical charge. They are <b>not polarized</b>, so either leg can face either direction.</p><small>Your kit includes 10 pF and 22 pF ceramic capacitors.</small></article>
+          <article class="material-card advanced"><h4>⚫ Electrolytic Capacitors</h4><p>Larger-value capacitors used for timing and charge storage. These <b>are polarized</b>, so + and − direction matters.</p><small>Your kit includes 10 µF and 100 µF electrolytic capacitors. The 100 µF part is useful for a more noticeable 555-timer delay.</small></article>
           <article class="material-card advanced"><h4>➡️ Diodes</h4><p>Allow current to flow mainly in one direction. An LED is also a type of diode, but these diodes do not produce light.</p></article>
           <article class="material-card advanced"><h4>🔀 NPN Transistors (PN2222)</h4><p>Electronic switches/amplifiers. A small control signal can control a larger current path.</p></article>
           <article class="material-card advanced"><h4>🧠 74HC595 IC</h4><p>A shift-register chip used to control multiple outputs with fewer control lines. It is included in the kit, but it is <b>not required</b> for our Stink Alarm.</p></article>
@@ -316,6 +319,6 @@
   <audio id="garyAudio" src="sounds/bomb_strapped.mp3" preload="metadata"></audio>
   <audio id="factoryAudio" src="sounds/bomb_factory.mp3" preload="auto"></audio>
 
-  <script src="script.js?v=26"></script>
+  <script src="script.js?v=27"></script>
 </body>
 </html>
