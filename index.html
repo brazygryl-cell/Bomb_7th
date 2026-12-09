@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>Bomb Squad: Circuit Lab</title>
-  <link rel="stylesheet" href="style.css?v=29" />
+  <link rel="stylesheet" href="style.css?v=30" />
 </head>
 <body>
   <div id="flashLayer"></div><button id="presentationExitBtn" aria-label="Exit presentation">✕ EXIT PRESENTATION</button>
@@ -291,8 +291,10 @@
             <article class="where-card"><h4>⚡ Power Supply Module</h4><p><b>Connects to:</b> the end of the breadboard power rails.</p><p>Its pins line up with the breadboard's + and − rail connections. Turn power OFF while inserting or moving it.</p></article>
             <article class="where-card"><h4>〰 Breadboard / Solderless Wires</h4><p><b>Connect to:</b> breadboard holes.</p><p>Push the metal ends into the correct nodes. Use the shortest clean route that reaches. These wires are removable—no soldering.</p></article>
             <article class="where-card"><h4>↔ Dupont Wires</h4><p><b>Connect to:</b> breadboard holes or exposed pins, depending on the end.</p><p>Male ends push into breadboards. Female ends slide over exposed header/module pins.</p></article>
-            <article class="where-card"><h4>💡 LED + Resistor</h4><p><b>Connect to:</b> separate breadboard nodes in the circuit path.</p><p>The LED needs correct polarity and a resistor in series. Do not place both LED legs in the same connected node.</p></article>
+            <article class="where-card"><h4>💡 LED + Resistor</h4><p><b>Connect like this:</b> + rail → resistor → LED → − rail.</p><p>Long LED leg = <b>anode (+)</b>. Short leg = <b>cathode (−)</b>. Put the two LED legs in <b>different breadboard nodes</b>. The resistor can go before or after the LED as long as it is in series with it.</p><p><b>First test:</b> Power OFF → place resistor + LED → check polarity → Power ON.</p></article>
             <article class="where-card"><h4>🔘 Push Button</h4><p><b>Connects across:</b> separate breadboard nodes so pressing it changes the path.</p><p>Use it as an input/control—not as a power source.</p></article>
+            <article class="where-card"><h4>🔊 Active Buzzer</h4><p><b>Connect like this:</b> + rail → buzzer (+) → buzzer (−) → − rail.</p><p>Use the <b>active buzzer</b> for the basic alarm because it makes sound when given steady DC power. Check the + and − markings before powering.</p><p><b>With a button:</b> + rail → button → buzzer (+) → buzzer (−) → − rail.</p></article>
+
             <article class="where-card"><h4>⏱ NE555 Timer</h4><p><b>Connects across:</b> the breadboard center trench.</p><p>Four pins stay on one side and four on the other so the pins do not accidentally share the same node.</p></article>
             <article class="where-card"><h4>⚫ Electrolytic Capacitor</h4><p><b>Connects to:</b> timing/control nodes.</p><p>Polarity matters. Check + / − orientation before powering the circuit.</p></article>
           </div>
@@ -372,6 +374,6 @@
   <audio id="garyAudio" src="sounds/bomb_strapped.mp3" preload="metadata"></audio>
   <audio id="factoryAudio" src="sounds/bomb_factory.mp3" preload="auto"></audio>
 
-  <script src="script.js?v=29"></script>
+  <script src="script.js?v=30"></script>
 </body>
 </html>
