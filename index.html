@@ -213,7 +213,8 @@
         <div class="materials-step-tabs">
           <button class="materials-step-btn active" data-material-view="materialsCore">1 • STARTING PARTS</button>
           <button class="materials-step-btn" data-material-view="materialsAdvanced">2 • LATER PARTS</button>
-          <button class="materials-step-btn" data-material-view="materialsRules">3 • BUILD RULES</button>
+          <button class="materials-step-btn" data-material-view="materialsConnect">3 • WHAT GOES WHERE?</button>
+          <button class="materials-step-btn" data-material-view="materialsRules">4 • BUILD RULES</button>
         </div>
       <div class="materials-subpane active" id="materialsCore"><div class="materials-intro">
         <div>
@@ -263,6 +264,58 @@
       </div>
 
       </div>
+
+      <div class="materials-subpane" id="materialsConnect">
+        <div class="connection-guide">
+          <div class="connection-hero">
+            <span class="materials-badge">FIRST-TIME SETUP GUIDE</span>
+            <h3>WHAT GOES WHERE?</h3>
+            <p>Use this tab when you know what a part is, but you are not sure <b>where it physically connects</b>.</p>
+          </div>
+
+          <div class="power-chain">
+            <div class="power-step"><span class="step-num">1</span><b>9V BATTERY</b><small>Energy source</small></div>
+            <div class="power-arrow">→</div>
+            <div class="power-step"><span class="step-num">2</span><b>BATTERY SNAP</b><small>Snap the two metal terminals onto the 9V battery</small></div>
+            <div class="power-arrow">→</div>
+            <div class="power-step"><span class="step-num">3</span><b>DC BARREL PLUG</b><small>The round male plug goes into the power module</small></div>
+            <div class="power-arrow">→</div>
+            <div class="power-step"><span class="step-num">4</span><b>POWER MODULE</b><small>Module plugs into the breadboard power-rail end</small></div>
+            <div class="power-arrow">→</div>
+            <div class="power-step"><span class="step-num">5</span><b>+ / − RAILS</b><small>Power is distributed along the breadboard rails</small></div>
+          </div>
+
+          <div class="where-grid">
+            <article class="where-card"><h4>🔋 9V Battery</h4><p><b>Connects to:</b> the black 9V battery snap.</p><p>Match the two snap terminals and press them together firmly. The battery does <b>not</b> plug directly into the breadboard.</p></article>
+            <article class="where-card"><h4>🔌 Battery Snap + DC Plug</h4><p><b>Connects to:</b> battery on one end, power module on the other.</p><p>The red/black wires stay attached to the snap. The silver barrel plug goes into the round DC jack on the power-supply module.</p></article>
+            <article class="where-card"><h4>⚡ Power Supply Module</h4><p><b>Connects to:</b> the end of the breadboard power rails.</p><p>Its pins line up with the breadboard's + and − rail connections. Turn power OFF while inserting or moving it.</p></article>
+            <article class="where-card"><h4>〰 Breadboard / Solderless Wires</h4><p><b>Connect to:</b> breadboard holes.</p><p>Push the metal ends into the correct nodes. Use the shortest clean route that reaches. These wires are removable—no soldering.</p></article>
+            <article class="where-card"><h4>↔ Dupont Wires</h4><p><b>Connect to:</b> breadboard holes or exposed pins, depending on the end.</p><p>Male ends push into breadboards. Female ends slide over exposed header/module pins.</p></article>
+            <article class="where-card"><h4>💡 LED + Resistor</h4><p><b>Connect to:</b> separate breadboard nodes in the circuit path.</p><p>The LED needs correct polarity and a resistor in series. Do not place both LED legs in the same connected node.</p></article>
+            <article class="where-card"><h4>🔘 Push Button</h4><p><b>Connects across:</b> separate breadboard nodes so pressing it changes the path.</p><p>Use it as an input/control—not as a power source.</p></article>
+            <article class="where-card"><h4>⏱ NE555 Timer</h4><p><b>Connects across:</b> the breadboard center trench.</p><p>Four pins stay on one side and four on the other so the pins do not accidentally share the same node.</p></article>
+            <article class="where-card"><h4>⚫ Electrolytic Capacitor</h4><p><b>Connects to:</b> timing/control nodes.</p><p>Polarity matters. Check + / − orientation before powering the circuit.</p></article>
+          </div>
+
+          <div class="kit-extra-wrap">
+            <article class="kit-extra kit-side">
+              <h3>📦 CAME IN THE ELECTRONICS KIT</h3>
+              <p>Breadboard • power-supply module • LEDs • resistor assortment • push buttons • active buzzer • passive buzzer • breadboard jumper wires • solderless jumper wires • capacitors • photoresistors • thermistor • potentiometer • diodes • PN2222 transistors • 74HC595 • 4N35 • 40-pin header • RGB LED</p>
+            </article>
+            <article class="kit-extra extra-side">
+              <h3>➕ MS. CJ ADDED FOR OUR PROJECT</h3>
+              <p><b>9V alkaline batteries</b> • <b>9V snap-to-2.1 × 5.5 mm DC barrel adapters</b> • extra flexible Dupont jumper wires • separate <b>BOJACK NE555 DIP-8 timer chips</b>.</p>
+              <p>These extras let each group power a breadboard, build cleaner connections, and add the timer portion of the Stink Alarm.</p>
+            </article>
+          </div>
+
+          <div class="connection-warning">
+            <b>⚠️ BEFORE YOU TURN POWER ON</b>
+            <span>Battery → snap adapter → power module → breadboard rails. Check + / −, LED polarity, capacitor polarity, and resistor placement first.</span>
+          </div>
+        </div>
+      </div>
+
       <div class="materials-subpane" id="materialsRules">
       <div class="materials-rules">
         <h3>BEFORE YOU BUILD</h3>
@@ -319,6 +372,6 @@
   <audio id="garyAudio" src="sounds/bomb_strapped.mp3" preload="metadata"></audio>
   <audio id="factoryAudio" src="sounds/bomb_factory.mp3" preload="auto"></audio>
 
-  <script src="script.js?v=27"></script>
+  <script src="script.js?v=28"></script>
 </body>
 </html>
