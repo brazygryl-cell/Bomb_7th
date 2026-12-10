@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>Bomb Squad: Circuit Lab</title>
-  <link rel="stylesheet" href="style.css?v=31" />
+  <link rel="stylesheet" href="style.css?v=32" />
 </head>
 <body>
   <div id="flashLayer"></div><button id="presentationExitBtn" aria-label="Exit presentation">✕ EXIT PRESENTATION</button>
@@ -286,56 +286,85 @@
           </div>
 
 
+          
           <div class="connection-diagrams">
             <section class="diagram-block">
-              <h3>1 • POWER SETUP</h3>
-              <div class="diagram-flow">
-                <div class="diagram-node"><b>9V BATTERY</b><span>energy source</span></div>
-                <div class="diagram-arrow">→</div>
-                <div class="diagram-node"><b>BATTERY SNAP</b><span>clips onto 9V terminals</span></div>
-                <div class="diagram-arrow">→</div>
-                <div class="diagram-node"><b>DC BARREL PLUG</b><span>round plug</span></div>
-                <div class="diagram-arrow">→</div>
-                <div class="diagram-node"><b>POWER MODULE</b><span>plugs into breadboard</span></div>
-                <div class="diagram-arrow">→</div>
-                <div class="diagram-node rails"><b>+ / − RAILS</b><span>power runs along the sides</span></div>
+              <h3>STEP 1 • BUILD THE REAL CIRCUIT FIRST</h3>
+              <div class="simple-build-grid">
+                <div class="simple-build-card">
+                  <h4>POWER</h4>
+                  <div class="path-label">9V battery → battery snap → DC plug → power module → + / − rails</div>
+                </div>
+                <div class="simple-build-card">
+                  <h4>LED PATH</h4>
+                  <div class="path-label">+ rail → resistor → LED → − rail</div>
+                  <p>Long LED leg = +. Short LED leg = −.</p>
+                </div>
+                <div class="simple-build-card">
+                  <h4>BUZZER PATH</h4>
+                  <div class="path-label">+ rail → button → active buzzer → − rail</div>
+                  <p>Use the active buzzer for the first alarm build.</p>
+                </div>
               </div>
-              <div class="diagram-note danger-note">⚠️ The 9V battery does NOT plug directly into the breadboard.</div>
+              <div class="diagram-note danger-note">Do NOT add decoy wires yet. First prove that the real alarm path works.</div>
             </section>
 
             <section class="diagram-block">
-              <h3>2 • LED + RESISTOR</h3>
-              <div class="mini-breadboard">
-                <div class="rail red-rail">+ RAIL</div>
-                <div class="circuit-row">
-                  <span class="wire red-wire"></span>
-                  <span class="component resistor-symbol">RESISTOR</span>
-                  <span class="wire"></span>
-                  <span class="component led-symbol">LED<br><small>long leg = +</small></span>
-                  <span class="wire blue-wire"></span>
-                </div>
-                <div class="rail blue-rail">− RAIL</div>
+              <h3>STEP 2 • IDENTIFY THE REAL DEFUSE POINT</h3>
+              <div class="defuse-map">
+                <span class="def-node power">+ RAIL</span>
+                <span class="def-arrow">→</span>
+                <span class="def-node control">BUTTON</span>
+                <span class="def-arrow">→</span>
+                <span class="def-node real">REAL DEFUSE CONNECTION</span>
+                <span class="def-arrow">→</span>
+                <span class="def-node output">BUZZER / LED</span>
+                <span class="def-arrow">→</span>
+                <span class="def-node ground">− RAIL</span>
               </div>
-              <div class="path-label">+ rail → resistor → LED → − rail</div>
-              <div class="diagram-note">Put the two LED legs in <b>different breadboard nodes</b>. The resistor may be before or after the LED as long as it is in series.</div>
+              <div class="diagram-note">The real defuse point should interrupt the actual alarm path. Removing or opening that one connection should stop the alarm.</div>
             </section>
 
             <section class="diagram-block">
-              <h3>3 • ACTIVE BUZZER</h3>
-              <div class="mini-breadboard">
-                <div class="rail red-rail">+ RAIL</div>
-                <div class="circuit-row">
-                  <span class="wire red-wire"></span>
-                  <span class="component buzzer-symbol">ACTIVE BUZZER<br><small>+ &nbsp;&nbsp; −</small></span>
-                  <span class="wire blue-wire"></span>
-                </div>
-                <div class="rail blue-rail">− RAIL</div>
+              <h3>STEP 3 • ADD DECOYS AFTER THE REAL CIRCUIT WORKS</h3>
+              <div class="decoy-grid">
+                <article class="decoy-card">
+                  <h4>🪤 Decoy Type 1: Extra Wire to an Unused Node</h4>
+                  <p>Run a jumper wire from a busy area of the board to a node that does not affect the alarm path.</p>
+                  <small>Looks important, but removing it changes nothing.</small>
+                </article>
+                <article class="decoy-card">
+                  <h4>🪤 Decoy Type 2: Parallel-Looking Branch</h4>
+                  <p>Add a wire branch that appears to lead toward an output but ends on an isolated node or non-critical path.</p>
+                  <small>It should be electrically harmless.</small>
+                </article>
+                <article class="decoy-card">
+                  <h4>🪤 Decoy Type 3: Extra Jumper Crossing the Board</h4>
+                  <p>Use a longer jumper that crosses over the board so the layout looks more complex, but keep its endpoints on harmless nodes.</p>
+                  <small>Visual confusion only—do not short + to −.</small>
+                </article>
+                <article class="decoy-card">
+                  <h4>🪤 Decoy Type 4: Duplicate-Looking Route</h4>
+                  <p>Place two nearby wires where one is part of the true alarm path and the other is not.</p>
+                  <small>The builder team must still be able to explain which one matters and why.</small>
+                </article>
               </div>
-              <div class="path-label">+ rail → buzzer (+) → buzzer (−) → − rail</div>
-              <div class="diagram-note">For button control: <b>+ rail → button → buzzer (+) → buzzer (−) → − rail</b>.</div>
+              <div class="diagram-note"><b>GOOD DECOY:</b> confusing to trace, but safe and logically testable. <b>BAD DECOY:</b> random wiring, loose wires, hidden shorts, or anything that makes the circuit unreliable.</div>
+            </section>
+
+            <section class="diagram-block">
+              <h3>HOW TO USE EXTRA WIRES WITHOUT MAKING A MESS</h3>
+              <div class="wire-rules">
+                <div><b>1.</b> Keep the real circuit working first.</div>
+                <div><b>2.</b> Add only 2–4 decoy wires.</div>
+                <div><b>3.</b> Never connect + rail directly to − rail.</div>
+                <div><b>4.</b> Do not place decoys where they accidentally share the same node as the real path.</div>
+                <div><b>5.</b> Use different wire lengths/colors to make tracing harder.</div>
+                <div><b>6.</b> Your team must be able to explain every decoy to Ms. CJ.</div>
+              </div>
             </section>
           </div>
-          <div class="where-grid">
+<div class="where-grid">
             <article class="where-card"><h4>🔋 9V Battery</h4><p><b>Connects to:</b> the black 9V battery snap.</p><p>Match the two snap terminals and press them together firmly. The battery does <b>not</b> plug directly into the breadboard.</p></article>
             <article class="where-card"><h4>🔌 Battery Snap + DC Plug</h4><p><b>Connects to:</b> battery on one end, power module on the other.</p><p>The red/black wires stay attached to the snap. The silver barrel plug goes into the round DC jack on the power-supply module.</p></article>
             <article class="where-card"><h4>⚡ Power Supply Module</h4><p><b>Connects to:</b> the end of the breadboard power rails.</p><p>Its pins line up with the breadboard's + and − rail connections. Turn power OFF while inserting or moving it.</p></article>
@@ -424,6 +453,6 @@
   <audio id="garyAudio" src="sounds/bomb_strapped.mp3" preload="metadata"></audio>
   <audio id="factoryAudio" src="sounds/bomb_factory.mp3" preload="auto"></audio>
 
-  <script src="script.js?v=31"></script>
+  <script src="script.js?v=32"></script>
 </body>
 </html>
