@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>Bomb Squad: Circuit Lab</title>
-  <link rel="stylesheet" href="style.css?v=32" />
+  <link rel="stylesheet" href="style.css?v=33" />
 </head>
 <body>
   <div id="flashLayer"></div><button id="presentationExitBtn" aria-label="Exit presentation">✕ EXIT PRESENTATION</button>
@@ -352,6 +352,67 @@
               <div class="diagram-note"><b>GOOD DECOY:</b> confusing to trace, but safe and logically testable. <b>BAD DECOY:</b> random wiring, loose wires, hidden shorts, or anything that makes the circuit unreliable.</div>
             </section>
 
+
+            <section class="diagram-block">
+              <h3>STEP 4 • ADD THE NE555 TIMER AFTER THE BASE ALARM WORKS</h3>
+              <div class="timer-layout">
+                <div class="timer-chip-card">
+                  <h4>WHERE THE CHIP GOES</h4>
+                  <div class="timer-chip-diagram">
+                    <div class="chip-side left">
+                      <span>1 • GND</span>
+                      <span>2 • TRIGGER</span>
+                      <span>3 • OUTPUT</span>
+                      <span>4 • RESET</span>
+                    </div>
+                    <div class="chip-body">NE555<br><small>notch / dot = top</small></div>
+                    <div class="chip-side right">
+                      <span>8 • VCC</span>
+                      <span>7 • DISCHARGE</span>
+                      <span>6 • THRESHOLD</span>
+                      <span>5 • CONTROL</span>
+                    </div>
+                  </div>
+                  <p><b>Place the NE555 across the breadboard center trench.</b> Four pins stay on one side, four on the other. Do not place all eight pins in one connected section.</p>
+                </div>
+
+                <div class="timer-chip-card">
+                  <h4>POWER CONNECTIONS FIRST</h4>
+                  <div class="timer-path-list">
+                    <div><b>Pin 8 (VCC)</b> → + rail</div>
+                    <div><b>Pin 1 (GND)</b> → − rail</div>
+                    <div><b>Pin 4 (RESET)</b> → + rail</div>
+                  </div>
+                  <p>These three connections power and enable the timer before you build the timing network.</p>
+                </div>
+
+                <div class="timer-chip-card">
+                  <h4>TIMING NETWORK</h4>
+                  <div class="timer-path-list">
+                    <div><b>Pin 2 (TRIGGER)</b> → input/button path</div>
+                    <div><b>Pins 6 & 7</b> → resistor/capacitor timing network</div>
+                    <div><b>Capacitor</b> → timing node and − rail</div>
+                    <div><b>Pin 3 (OUTPUT)</b> → LED/buzzer control path</div>
+                  </div>
+                  <p>The resistor and capacitor determine how quickly the timer changes state.</p>
+                </div>
+              </div>
+
+              <div class="timer-flow">
+                <span>BUTTON / TRIGGER</span><b>→</b>
+                <span>NE555 TIMER</span><b>→</b>
+                <span>PIN 3 OUTPUT</span><b>→</b>
+                <span>LED / BUZZER</span>
+              </div>
+
+              <div class="diagram-note">
+                <b>BEGINNER RULE:</b> Do not add the 555 until the normal LED + button + active buzzer circuit works. Add the timer as a new control stage, then test one connection at a time.
+              </div>
+              <div class="diagram-note danger-note">
+                ⚠️ Check the chip orientation before power. Use the notch or dot to identify Pin 1, then count the pins correctly around the chip.
+              </div>
+            </section>
+
             <section class="diagram-block">
               <h3>HOW TO USE EXTRA WIRES WITHOUT MAKING A MESS</h3>
               <div class="wire-rules">
@@ -453,6 +514,6 @@
   <audio id="garyAudio" src="sounds/bomb_strapped.mp3" preload="metadata"></audio>
   <audio id="factoryAudio" src="sounds/bomb_factory.mp3" preload="auto"></audio>
 
-  <script src="script.js?v=32"></script>
+  <script src="script.js?v=33"></script>
 </body>
 </html>
