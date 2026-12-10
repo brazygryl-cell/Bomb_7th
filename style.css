@@ -777,3 +777,38 @@ body.app-presentation #projectScreen .project-pane.active{
 @media(max-width:850px){
   .simple-build-grid,.decoy-grid,.wire-rules{grid-template-columns:1fr}
 }
+
+
+/* ---- V33 NE555 TIMER GUIDE ---- */
+.timer-layout{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.timer-chip-card{
+  border:3px solid var(--ink);border-radius:13px;padding:15px;background:#f8f6ff;
+  box-shadow:3px 3px 0 var(--ink)
+}
+.timer-chip-card h4{margin:0 0 10px}
+.timer-chip-card p{line-height:1.42;margin:10px 0 0}
+.timer-chip-diagram{
+  display:grid;grid-template-columns:1fr 110px 1fr;gap:8px;align-items:stretch;
+  padding:10px;border:2px solid #7165b5;border-radius:10px;background:#fff
+}
+.chip-side{display:grid;gap:6px}
+.chip-side span{padding:6px 7px;border:1px solid #9ca3af;border-radius:6px;background:#f3f4f6;font-size:.8rem;font-weight:800}
+.chip-body{
+  display:grid;place-items:center;text-align:center;border:3px solid #171622;border-radius:9px;
+  background:#242330;color:#fff;font-weight:950;min-height:150px
+}
+.chip-body small{font-size:.7rem;color:#d7d3ff}
+.timer-path-list{display:grid;gap:8px}
+.timer-path-list div{padding:9px;border:2px solid #9ca3af;border-radius:8px;background:#fff}
+.timer-flow{
+  margin-top:14px;display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;
+  padding:13px;border:3px solid var(--ink);border-radius:12px;background:#fff4b8
+}
+.timer-flow span{padding:9px 11px;border:2px solid var(--ink);border-radius:8px;background:#fff;font-weight:950}
+.timer-flow b{font-size:1.4rem;color:#5339b8}
+@media(max-width:900px){
+  .timer-layout{grid-template-columns:1fr}
+}
+@media(max-width:650px){
+  .timer-chip-diagram{grid-template-columns:1fr}
+}
