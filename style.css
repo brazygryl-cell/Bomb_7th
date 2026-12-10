@@ -758,3 +758,22 @@ body.app-presentation #projectScreen .project-pane.active{
   .circuit-row{flex-wrap:wrap;gap:6px}
   .wire{width:45px}
 }
+
+
+/* ---- V32 SIMPLIFIED BUILD + DECOY GUIDE ---- */
+.simple-build-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.simple-build-card{border:3px solid var(--ink);border-radius:13px;padding:14px;background:#fafafa}
+.simple-build-card h4{margin:0 0 8px}
+.simple-build-card p{margin:8px 0 0;line-height:1.4}
+.defuse-map{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;padding:12px}
+.def-node{padding:11px 13px;border:3px solid var(--ink);border-radius:10px;font-weight:950;background:#fff}
+.def-node.power{background:#ffe3e3}.def-node.control{background:#fff4b8}.def-node.real{background:#dff7f2;border-color:#15815d}.def-node.output{background:#e9e4ff}.def-node.ground{background:#e3efff}
+.def-arrow{font-size:1.5rem;font-weight:950;color:#5339b8}
+.decoy-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.decoy-card{padding:15px;border:3px solid var(--ink);border-radius:13px;background:#fffdf4;box-shadow:3px 3px 0 var(--ink)}
+.decoy-card h4{margin:0 0 8px}.decoy-card p{margin:0 0 7px;line-height:1.42}.decoy-card small{font-weight:800;color:#5f5540}
+.wire-rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.wire-rules div{padding:11px;border:2px solid #4f5f6c;border-radius:9px;background:#f7fbff}
+@media(max-width:850px){
+  .simple-build-grid,.decoy-grid,.wire-rules{grid-template-columns:1fr}
+}
