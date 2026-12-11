@@ -812,3 +812,24 @@ body.app-presentation #projectScreen .project-pane.active{
 @media(max-width:650px){
   .timer-chip-diagram{grid-template-columns:1fr}
 }
+
+
+/* ---- V34 EXPANDED 555 QUICK GUIDE ---- */
+.timer-explain{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+.timer-big-card{
+  padding:15px;border:3px solid var(--ink);border-radius:13px;background:#fffdf4;
+  box-shadow:3px 3px 0 var(--ink)
+}
+.timer-big-card h4{margin:0 0 8px}.timer-big-card p{margin:6px 0;line-height:1.45}
+.quick-555-build{
+  margin-top:14px;padding:16px;border:3px solid var(--ink);border-radius:14px;background:#eef8ff
+}
+.quick-555-build h4{margin:0 0 10px}
+.quick-steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.quick-steps div{padding:10px;border:2px solid #8aa4b7;border-radius:8px;background:#fff}
+.timer-formula{
+  padding:9px;border:2px solid #6d55d9;border-radius:8px;background:#f3efff;font-family:"Courier New",monospace
+}
+@media(max-width:850px){
+  .timer-explain,.quick-steps{grid-template-columns:1fr}
+}
