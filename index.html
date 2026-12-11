@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>Bomb Squad: Circuit Lab</title>
-  <link rel="stylesheet" href="style.css?v=33" />
+  <link rel="stylesheet" href="style.css?v=34" />
 </head>
 <body>
   <div id="flashLayer"></div><button id="presentationExitBtn" aria-label="Exit presentation">✕ EXIT PRESENTATION</button>
@@ -354,10 +354,23 @@
 
 
             <section class="diagram-block">
-              <h3>STEP 4 • ADD THE NE555 TIMER AFTER THE BASE ALARM WORKS</h3>
+              <h3>STEP 4 • NE555 TIMER — QUICK USE GUIDE</h3>
+
+              <div class="timer-explain">
+                <div class="timer-big-card">
+                  <h4>WHAT THE 555 ACTUALLY DOES</h4>
+                  <p>The NE555 is a small control chip that can <b>wait</b>, <b>pulse</b>, or repeatedly switch an output ON and OFF. It does not show a countdown by itself. It changes the electrical signal that controls the LED or buzzer.</p>
+                </div>
+                <div class="timer-big-card">
+                  <h4>THE TWO MODES WE CARE ABOUT</h4>
+                  <p><b>Delay / One-Shot:</b> one trigger causes one timed output.</p>
+                  <p><b>Pulse / Repeating:</b> the output repeatedly switches ON and OFF.</p>
+                </div>
+              </div>
+
               <div class="timer-layout">
                 <div class="timer-chip-card">
-                  <h4>WHERE THE CHIP GOES</h4>
+                  <h4>1 • PUT THE CHIP IN CORRECTLY</h4>
                   <div class="timer-chip-diagram">
                     <div class="chip-side left">
                       <span>1 • GND</span>
@@ -373,43 +386,69 @@
                       <span>5 • CONTROL</span>
                     </div>
                   </div>
-                  <p><b>Place the NE555 across the breadboard center trench.</b> Four pins stay on one side, four on the other. Do not place all eight pins in one connected section.</p>
+                  <p>Place the chip <b>across the breadboard center trench</b>. Four pins stay on the left side and four pins stay on the right side.</p>
                 </div>
 
                 <div class="timer-chip-card">
-                  <h4>POWER CONNECTIONS FIRST</h4>
+                  <h4>2 • POWER THE TIMER</h4>
                   <div class="timer-path-list">
                     <div><b>Pin 8 (VCC)</b> → + rail</div>
                     <div><b>Pin 1 (GND)</b> → − rail</div>
                     <div><b>Pin 4 (RESET)</b> → + rail</div>
                   </div>
-                  <p>These three connections power and enable the timer before you build the timing network.</p>
+                  <p>If these three are wrong, the timer will not behave correctly.</p>
                 </div>
 
                 <div class="timer-chip-card">
-                  <h4>TIMING NETWORK</h4>
+                  <h4>3 • CONNECT THE CONTROL SIDE</h4>
                   <div class="timer-path-list">
-                    <div><b>Pin 2 (TRIGGER)</b> → input/button path</div>
-                    <div><b>Pins 6 & 7</b> → resistor/capacitor timing network</div>
-                    <div><b>Capacitor</b> → timing node and − rail</div>
-                    <div><b>Pin 3 (OUTPUT)</b> → LED/buzzer control path</div>
+                    <div><b>Pin 2 (TRIGGER)</b> → button / trigger path</div>
+                    <div><b>Pins 6 & 7</b> → resistor + capacitor timing network</div>
+                    <div><b>Pin 3 (OUTPUT)</b> → LED or buzzer control path</div>
                   </div>
-                  <p>The resistor and capacitor determine how quickly the timer changes state.</p>
+                  <p>Pin 3 is the important output pin. That is where the timer sends its ON/OFF signal.</p>
+                </div>
+              </div>
+
+              <div class="quick-555-build">
+                <h4>FASTEST CLASSROOM BUILD ORDER</h4>
+                <div class="quick-steps">
+                  <div><b>1.</b> Make sure LED + button + active buzzer already work WITHOUT the timer.</div>
+                  <div><b>2.</b> Insert the NE555 across the center gap.</div>
+                  <div><b>3.</b> Connect Pin 8 to +, Pin 1 to −, and Pin 4 to +.</div>
+                  <div><b>4.</b> Connect Pin 2 to the trigger/button path.</div>
+                  <div><b>5.</b> Add the timing resistor and capacitor to Pins 6/7.</div>
+                  <div><b>6.</b> Send Pin 3 to the LED/buzzer control path.</div>
+                  <div><b>7.</b> Power ON and test ONE change at a time.</div>
                 </div>
               </div>
 
               <div class="timer-flow">
                 <span>BUTTON / TRIGGER</span><b>→</b>
-                <span>NE555 TIMER</span><b>→</b>
+                <span>PIN 2</span><b>→</b>
+                <span>NE555</span><b>→</b>
                 <span>PIN 3 OUTPUT</span><b>→</b>
                 <span>LED / BUZZER</span>
               </div>
 
+              <div class="timer-explain">
+                <div class="timer-big-card">
+                  <h4>WHAT CHANGES THE TIME?</h4>
+                  <p>The <b>resistor + capacitor</b> control timing. Larger resistance or capacitance generally creates a longer timing interval.</p>
+                  <p class="timer-formula"><b>Approx. delay:</b> Time ≈ 1.1 × R × C</p>
+                </div>
+                <div class="timer-big-card">
+                  <h4>EXAMPLE</h4>
+                  <p><b>100 kΩ resistor + 100 µF capacitor ≈ 11 seconds</b> in a basic one-shot timing setup.</p>
+                  <p>Use this as a starting point, then test and adjust.</p>
+                </div>
+              </div>
+
               <div class="diagram-note">
-                <b>BEGINNER RULE:</b> Do not add the 555 until the normal LED + button + active buzzer circuit works. Add the timer as a new control stage, then test one connection at a time.
+                <b>QUICK TROUBLESHOOT:</b> No output? Check Pin 8 power, Pin 1 ground, Pin 4 reset, chip orientation, capacitor polarity, and Pin 3 output path.
               </div>
               <div class="diagram-note danger-note">
-                ⚠️ Check the chip orientation before power. Use the notch or dot to identify Pin 1, then count the pins correctly around the chip.
+                ⚠️ Power OFF before moving the NE555, capacitor, or timing wires. Check the notch/dot before powering.
               </div>
             </section>
 
@@ -514,6 +553,6 @@
   <audio id="garyAudio" src="sounds/bomb_strapped.mp3" preload="metadata"></audio>
   <audio id="factoryAudio" src="sounds/bomb_factory.mp3" preload="auto"></audio>
 
-  <script src="script.js?v=33"></script>
+  <script src="script.js?v=34"></script>
 </body>
 </html>
