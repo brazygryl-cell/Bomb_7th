@@ -260,7 +260,43 @@ const lessons = [
 {type:"Notes",title:"Advanced Parts • Know Them, Don’t Grab Them Yet",html:"<div class='note-grid'><div class='note-card'><b>☀ Photoresistor</b><br>Changes resistance with light.</div><div class='note-card'><b>🌡 Thermistor</b><br>Changes resistance with temperature.</div><div class='note-card'><b>PN2222 Transistor</b><br>An electronically controlled switch.</div><div class='note-card'><b>4N35 Optocoupler</b><br>Transfers a signal while electrically isolating two circuit sections.</div><div class='note-card'><b>74HC595 IC</b><br>A digital shift-register chip used to control multiple outputs.</div><div class='note-card'><b>RGB LED</b><br>One LED package with red, green, and blue channels.</div></div><div class='fun-tip'>🚦 These are extension parts. Your team earns access after the basic POWER → LED → SWITCH → BUZZER circuit works.</div>"},
 {type:"Activity",title:"Hardware Sort & First Build",html:"<div class='note-card activity'><ol><li>Identify each part Ms. CJ places at your table.</li><li>Sort the parts into: <b>POWER, PATH, CONTROL, PROTECTION, OUTPUT, TIMING, ADVANCED.</b></li><li>Show Ms. CJ your sort before wiring anything.</li><li>Then build only: <b>power → resistor → LED → return path.</b></li><li>After the LED works, add the push button.</li></ol></div>",timer:true},
 {type:"Exit Ticket",title:"Hardware Check",html:"<div class='note-card exit'><p>Name one component from each category:</p><p><b>Power • Path • Control • Protection • Output • Timing</b></p><p>Then explain what <b>solderless</b> means in a breadboard circuit.</p></div>",timer:true}
-]}
+,
+{date:"MON • DEC 14",topic:"Final Documentation: Make the Build Match the Plan",slides:[
+{type:"Bell Ringer",title:"Could another engineer rebuild this?",html:"<p>Look at your team's original blueprint and your actual breadboard.</p><p>Write down <b>two things that changed</b> during building and testing.</p>",timer:true},
+{type:"Objective",title:"Today's Mission",html:"<div class='note-card'><b>I can</b> document my final alarm system using accurate vocabulary, a labeled schematic/blueprint, component roles, and evidence from testing.</div>"},
+{type:"Notes",title:"Your final documentation must match reality",html:"<div class='note-grid'><div class='note-card'><b>Project Purpose</b><br>What was your alarm designed to do?</div><div class='note-card'><b>Input / Control</b><br>What starts, stops, or changes the system?</div><div class='note-card'><b>Outputs</b><br>What produces light or sound?</div><div class='note-card'><b>Real Defuse Path</b><br>Which connection actually stops the alarm?</div><div class='note-card'><b>Decoys</b><br>Which wires look important but do not control the real alarm path?</div><div class='note-card'><b>Testing Evidence</b><br>What failed, what changed, and what worked after revision?</div></div>"},
+{type:"Activity",title:"Final Blueprint + Build Documentation",html:"<div class='note-card activity'><ol><li>Update your blueprint so it matches the <b>actual breadboard</b>.</li><li>Label power source, +/− rails, LED, resistor, button/switch, buzzer, 555 timer if used, real defuse point, and decoys.</li><li>Create a component list.</li><li>Write at least two build changes and explain why they happened.</li><li>Have one random teammate trace the current path for Ms. CJ.</li></ol></div>",timer:true},
+{type:"Exit Ticket",title:"Documentation Check",html:"<div class='note-card exit'>One change our team made from the original design was ___ because ___.</div>",timer:true}
+]},
+{date:"TUE • DEC 15",topic:"Technical Writing: Explain How It Works",slides:[
+{type:"Bell Ringer",title:"Which explanation proves understanding?",html:"<p>A: “The buzzer turns on.”</p><p>B: “When the button closes the path, current reaches the buzzer and activates the alarm output.”</p><p>Which response is stronger? Why?</p>",timer:true},
+{type:"Objective",title:"Today's Mission",html:"<div class='note-card'><b>I can</b> write a clear technical explanation of how my circuit works and explain how troubleshooting improved our design.</div>"},
+{type:"Notes",title:"Technical writing answers WHAT + HOW + WHY",html:"<div class='copy-block'><span class='copy-label'>WRITE LIKE AN ENGINEER</span><ul><li><b>WHAT:</b> Name the component or event.</li><li><b>HOW:</b> Explain what happens electrically.</li><li><b>WHY:</b> Explain why that component or change matters.</li><li>Use cause/effect language: <b>When ___ happens, current ___, causing ___.</b></li></ul></div>"},
+{type:"Activity",title:"Write Your Project Explanation",html:"<div class='note-card activity'><p>Teams draft writing for:</p><ol><li>Project goal</li><li>How the alarm works</li><li>Component jobs</li><li>555 timer/timing if used</li><li>Real defuse logic</li><li>How decoys create confusion safely</li><li>Biggest troubleshooting problem</li><li>Evidence used to fix it</li><li>Final revision</li><li>What the team learned</li></ol><p><b>Individual requirement:</b> Every student writes one paragraph explaining one subsystem or component.</p></div>",timer:true},
+{type:"Exit Ticket",title:"Explain It Without Saying 'It Makes It Work'",html:"<div class='note-card exit'>Choose one component and explain exactly what it does in your circuit.</div>",timer:true}
+]},
+{date:"WED • DEC 16",topic:"Presentation Build & Rehearsal",slides:[
+{type:"Bell Ringer",title:"What makes a presentation prove knowledge?",html:"<p>List two things a strong engineering presentation should show besides pictures.</p>",timer:true},
+{type:"Objective",title:"Today's Mission",html:"<div class='note-card'><b>I can</b> create and rehearse a presentation that uses visuals, technical vocabulary, and evidence to explain my team's engineering process.</div>"},
+{type:"Notes",title:"Required Presentation Sections",html:"<div class='note-grid'><div class='note-card'>1 • Project / Team</div><div class='note-card'>2 • Goal</div><div class='note-card'>3 • Final Blueprint / Schematic</div><div class='note-card'>4 • Components & Jobs</div><div class='note-card'>5 • How the Alarm Works</div><div class='note-card'>6 • 555 Timer / Timing if Used</div><div class='note-card'>7 • Real Defuse Path</div><div class='note-card'>8 • Decoys</div><div class='note-card'>9 • Troubleshooting Evidence</div><div class='note-card'>10 • Changes from Original Plan</div><div class='note-card'>11 • Final Learning</div></div>"},
+{type:"Activity",title:"Build, Divide Roles, Rehearse",html:"<div class='note-card activity'><ol><li>Finish slides/poster.</li><li>Assign technical speaking roles.</li><li>Every student must explain something substantial.</li><li>Rehearse once without stopping.</li><li>Partner team asks one technical question.</li><li>Revise confusing sections before class ends.</li></ol><p><b>Rule:</b> Slides support the speaker. Do not read paragraphs from the screen.</p></div>",timer:true},
+{type:"Exit Ticket",title:"Speaking Responsibility",html:"<div class='note-card exit'>My section is ___. The most important thing my audience must understand is ___.</div>",timer:true}
+]},
+{date:"THU • DEC 17",topic:"Engineering Presentations & Circuit Defense",slides:[
+{type:"Bell Ringer",title:"Presentation Ready?",html:"<p>Check: schematic, final circuit, speaking roles, troubleshooting evidence, defuse explanation, and decoys.</p>",timer:true},
+{type:"Objective",title:"Today's Mission",html:"<div class='note-card'><b>I can</b> present and defend how my circuit works using technical vocabulary, diagrams, and testing evidence.</div>"},
+{type:"Notes",title:"Be Ready for Individual Defense Questions",html:"<div class='note-grid'><div class='note-card'><b>Trace the current path.</b></div><div class='note-card'><b>Why is the resistor there?</b></div><div class='note-card'><b>Which connection actually stops the alarm?</b></div><div class='note-card'><b>What happens if this component is removed?</b></div><div class='note-card'><b>How does the 555 affect the output?</b></div><div class='note-card'><b>Which wires are decoys and why are they safe?</b></div></div>"},
+{type:"Activity",title:"Presentation Day • Round 1",html:"<div class='note-card activity'><p>Present your final circuit, schematic, component functions, defuse logic, decoys, troubleshooting process, and revisions.</p><p><b>Audience:</b> Record one technical idea learned from each presenting team.</p><p><b>Important:</b> Ms. CJ may ask any team member a circuit-defense question.</p></div>"},
+{type:"Exit Ticket",title:"Audience Learning",html:"<div class='note-card exit'>One technical idea I learned from another team was ___.</div>",timer:true}
+]},
+{date:"FRI • DEC 18",topic:"Final Presentations, Reflection & Project Closeout",slides:[
+{type:"Bell Ringer",title:"Original Plan vs. Final Build",html:"<p>Compare your first blueprint to your finished circuit.</p><p>What is the biggest difference?</p>",timer:true},
+{type:"Objective",title:"Today's Mission",html:"<div class='note-card'><b>I can</b> reflect on how research, planning, building, testing, troubleshooting, revision, and communication shaped my final solution.</div>"},
+{type:"Activity",title:"Presentation Day • Round 2",html:"<div class='note-card activity'><p>Remaining teams present and complete individual circuit-defense questions.</p><p>Completed teams begin the individual reflection.</p></div>"},
+{type:"Notes",title:"Final Engineering Reflection",html:"<div class='note-card'><ol><li>What was your original idea?</li><li>What changed?</li><li>What failed?</li><li>How did your team troubleshoot it?</li><li>What evidence helped you fix it?</li><li>Which component do you understand best now?</li><li>What would you redesign next time?</li><li>What did <b>you personally</b> contribute?</li></ol></div>"},
+{type:"Notes",title:"The Engineering Process You Actually Used",html:"<div class='circuit-example'><div class='flow-node'>RESEARCH</div><div class='flow-arrow'>→</div><div class='flow-node'>PLAN</div><div class='flow-arrow'>→</div><div class='flow-node'>BUILD</div><div class='flow-arrow'>→</div><div class='flow-node'>TEST</div><div class='flow-arrow'>→</div><div class='flow-node'>TROUBLESHOOT</div><div class='flow-arrow'>→</div><div class='flow-node'>REVISE</div><div class='flow-arrow'>→</div><div class='flow-node'>COMMUNICATE</div></div>"},
+{type:"Exit Ticket",title:"Project Closeout",html:"<div class='note-card exit'>Before this unit I thought ___. Now I understand ___.</div>",timer:true}
+]}]}
 
 ];
 
@@ -268,46 +304,46 @@ const lessons = [
 
 const omvDays = [
   {
-    title:"MONDAY • DECEMBER 7",
-    standards:["8.1.8.CS.2 — Design a system that combines hardware and software components.","8.2.8.ED.2 — Use the design process to solve a problem.","8.2.8.ED.4 — Investigate a malfunctioning system and develop a solution."],
-    objective:"I can use breadboard nodes and power rails correctly to build and test a basic LED circuit from my team's approved blueprint.",
-    mission:"Set up power, verify + / − rails, and build a stable LED + resistor subsystem. Do not advance until the first subsystem works consistently.",
-    eq:"How do breadboard nodes and power rails allow components to form a complete circuit?",
-    verify:"Your team can identify the rails, trace the current path, explain LED polarity, and demonstrate a working LED circuit."
+    title:"MONDAY • DECEMBER 14",
+    standards:["8.1.8.CS.2 — Design a system that combines hardware and software components.","8.1.8.CS.3 — Justify design decisions and system trade-offs.","8.2.8.ED.3 — Develop and communicate a solution using models, testing, and revision."],
+    objective:"I can document my final alarm system using accurate vocabulary, a labeled schematic/blueprint, component roles, and evidence from testing.",
+    mission:"Update the final blueprint so it matches the actual breadboard. Label the real current path, defuse connection, decoys, components, and build changes.",
+    eq:"How can documentation help another engineer understand and reproduce a circuit?",
+    verify:"Your blueprint matches the physical build, your component list is complete, and a random team member can trace the current path."
   },
   {
-    title:"TUESDAY • DECEMBER 8",
-    standards:["8.1.8.CS.2 — Design a system that combines hardware and software components.","8.1.8.CS.3 — Justify design decisions and system trade-offs.","8.2.8.ED.3 — Develop a solution using models and testing."],
-    objective:"I can add a switch or push button and explain how an input changes the state of my circuit.",
-    mission:"Add the input/control component to yesterday's verified LED subsystem. Trace what changes when the circuit opens and closes.",
-    eq:"How can an input control what an electronic system does?",
-    verify:"The switch/button consistently changes the output, and every team member can trace the open and closed current paths."
+    title:"TUESDAY • DECEMBER 15",
+    standards:["8.1.8.CS.3 — Justify design decisions and explain system trade-offs.","8.2.8.ED.3 — Communicate design solutions using evidence.","8.2.8.ED.4 — Analyze malfunction, testing, and revision."],
+    objective:"I can write a clear technical explanation of how my circuit works and how troubleshooting improved our design.",
+    mission:"Write the project explanation using WHAT + HOW + WHY. Every student completes one individual technical paragraph.",
+    eq:"How does technical writing prove that we understand how a system works?",
+    verify:"Your writing accurately uses circuit vocabulary, explains cause/effect, and describes at least one evidence-based revision."
   },
   {
-    title:"WEDNESDAY • DECEMBER 9",
-    standards:["8.1.8.CS.2 — Design a system that combines hardware and software components.","8.1.8.CS.3 — Justify design decisions and system trade-offs.","8.2.8.ED.4 — Diagnose and repair a malfunctioning system."],
-    objective:"I can add an audible output and combine tested subsystems into a complete alarm path.",
-    mission:"Test the buzzer separately first. Then combine input + LED + buzzer according to the blueprint and begin the team test log.",
-    eq:"Why do engineers test subsystems before combining them into a larger system?",
-    verify:"The buzzer works independently, the combined alarm path works, and the team can identify each input, output, node, and branch."
+    title:"WEDNESDAY • DECEMBER 16",
+    standards:["8.1.8.CS.3 — Communicate and justify system design.","8.2.8.ED.3 — Communicate a final solution using models and evidence."],
+    objective:"I can create and rehearse a presentation that uses visuals, technical vocabulary, and evidence to explain my team's engineering process.",
+    mission:"Finish presentation sections, divide technical speaking roles, rehearse, receive peer questions, and revise confusing explanations.",
+    eq:"What makes an engineering presentation demonstrate knowledge instead of simply showing a finished product?",
+    verify:"Every student has a technical speaking role and can answer at least one unannounced question about the circuit."
   },
   {
-    title:"THURSDAY • DECEMBER 10",
-    standards:["8.1.8.CS.2 — Design a system that combines hardware and software components.","8.1.8.CS.3 — Justify design decisions and system trade-offs.","8.2.8.ED.3 / ED.4 — Test, evaluate, troubleshoot, and revise a solution."],
-    objective:"I can create a functional defuse path and add timing/control logic only after my base alarm circuit is stable.",
-    mission:"Verify the base circuit, build the real defuse connection, and then begin 555 timer integration for approved teams.",
-    eq:"How can one control point change the behavior of an entire alarm system?",
-    verify:"The alarm activates normally, the correct defuse connection stops it, and the team can explain exactly what electrical path was interrupted."
+    title:"THURSDAY • DECEMBER 17",
+    standards:["8.1.8.CS.3 — Communicate and justify system design.","8.2.8.ED.3 — Present and evaluate an engineered solution.","8.2.8.ED.4 — Explain testing, failure, and revision."],
+    objective:"I can present and defend how my circuit works using technical vocabulary, diagrams, and testing evidence.",
+    mission:"Present the final system and defend the current path, component choices, defuse logic, decoys, troubleshooting, and revisions.",
+    eq:"How can engineers use evidence to defend the decisions they made during design and testing?",
+    verify:"The team presents clearly and each member can answer an individual circuit-defense question."
   },
   {
-    title:"FRIDAY • DECEMBER 11",
-    standards:["8.1.8.CS.3 — Justify design decisions and system trade-offs.","8.2.8.ED.3 — Communicate and test a proposed solution.","8.2.8.ED.4 — Diagnose, repair, and revise a malfunctioning system."],
-    objective:"I can troubleshoot Version 1 systematically and revise my circuit using evidence from testing.",
-    mission:"Run the full system audit: Power → LED → Switch → Buzzer → Alarm Path → Timer → Defuse. Add decoys only after the real circuit passes.",
-    eq:"How do engineers use evidence to improve a prototype instead of guessing?",
-    verify:"Your test log shows PASS/FIX evidence, your blueprint matches the physical circuit, and your team's real defuse path works reliably."
+    title:"FRIDAY • DECEMBER 18",
+    standards:["8.1.8.CS.3 — Communicate and justify design decisions.","8.2.8.ED.3 — Evaluate and communicate a solution.","8.2.8.ED.4 — Use evidence to describe revision and improvement."],
+    objective:"I can reflect on how research, planning, building, testing, troubleshooting, revision, and communication shaped my final solution.",
+    mission:"Complete remaining presentations, individual defense questions, and the final engineering reflection.",
+    eq:"How does reflection help engineers improve future designs?",
+    verify:"Your final submission includes the circuit, blueprint/schematic, technical writing, presentation evidence, and individual reflection."
   }
-];
+]
 
 function renderOMV(index=0){
   const d=omvDays[index] || omvDays[0];
