@@ -833,3 +833,31 @@ body.app-presentation #projectScreen .project-pane.active{
 @media(max-width:850px){
   .timer-explain,.quick-steps{grid-template-columns:1fr}
 }
+
+
+/* ---- V36 BABY STEP 555 GUIDE ---- */
+.baby-555-intro{
+  padding:14px;border:3px solid var(--ink);border-radius:12px;background:#fff4b8;margin-bottom:14px
+}
+.baby-555-intro p{margin:0;line-height:1.45}
+.baby-steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.baby-step{
+  position:relative;padding:16px 15px 15px 58px;border:3px solid var(--ink);
+  border-radius:14px;background:#fff;box-shadow:3px 3px 0 var(--ink)
+}
+.baby-step h4{margin:0 0 8px}.baby-step p{margin:6px 0;line-height:1.42}
+.baby-num{
+  position:absolute;left:12px;top:12px;width:34px;height:34px;border-radius:50%;
+  display:grid;place-items:center;background:#171622;color:#fff;font-weight:950
+}
+.baby-path{
+  margin:6px 0;padding:8px 10px;border:2px solid #7a6ed0;border-radius:8px;
+  background:#f3efff;text-align:center
+}
+.baby-555-example,.baby-troubleshoot{
+  margin-top:14px;padding:15px;border:3px solid var(--ink);border-radius:13px;background:#eef8ff
+}
+.baby-555-example h4,.baby-troubleshoot h4{margin:0 0 10px}
+@media(max-width:850px){
+  .baby-steps{grid-template-columns:1fr}
+}
