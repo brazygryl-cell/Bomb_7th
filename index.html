@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>Bomb Squad: Circuit Lab</title>
-  <link rel="stylesheet" href="style.css?v=35" />
+  <link rel="stylesheet" href="style.css?v=36" />
 </head>
 <body>
   <div id="flashLayer"></div><button id="presentationExitBtn" aria-label="Exit presentation">✕ EXIT PRESENTATION</button>
@@ -452,7 +452,98 @@
               </div>
             </section>
 
+            
             <section class="diagram-block">
+              <h3>NE555 TIMER • BABY STEP-BY-STEP EXAMPLE</h3>
+              <div class="baby-555-intro">
+                <p><b>Goal:</b> make the timer control when the LED or buzzer turns on/off. Do this only AFTER your normal alarm circuit already works.</p>
+              </div>
+
+              <div class="baby-steps">
+                <article class="baby-step">
+                  <span class="baby-num">1</span>
+                  <h4>Put the chip across the center gap</h4>
+                  <p>Find the small <b>notch or dot</b> on the NE555. That tells you where Pin 1 starts.</p>
+                  <p><b>Important:</b> 4 pins on one side of the trench, 4 pins on the other.</p>
+                </article>
+
+                <article class="baby-step">
+                  <span class="baby-num">2</span>
+                  <h4>Connect the three power pins first</h4>
+                  <div class="baby-path"><b>Pin 8 → + rail</b></div>
+                  <div class="baby-path"><b>Pin 1 → − rail</b></div>
+                  <div class="baby-path"><b>Pin 4 → + rail</b></div>
+                  <p>If these are wrong, stop here and fix them before adding anything else.</p>
+                </article>
+
+                <article class="baby-step">
+                  <span class="baby-num">3</span>
+                  <h4>Add the trigger</h4>
+                  <div class="baby-path"><b>Button / trigger wire → Pin 2</b></div>
+                  <p>Pin 2 is the “start the timer” input.</p>
+                </article>
+
+                <article class="baby-step">
+                  <span class="baby-num">4</span>
+                  <h4>Add the timing parts</h4>
+                  <p>Use one resistor and one electrolytic capacitor.</p>
+                  <div class="baby-path"><b>Pins 6 & 7 → timing resistor/capacitor area</b></div>
+                  <div class="baby-path"><b>Capacitor negative side → − rail</b></div>
+                  <p>Larger resistor/capacitor values usually mean a longer delay.</p>
+                </article>
+
+                <article class="baby-step">
+                  <span class="baby-num">5</span>
+                  <h4>Connect the output</h4>
+                  <div class="baby-path"><b>Pin 3 → LED or active buzzer path</b></div>
+                  <p>Pin 3 is the timer’s output. This is the pin that actually controls what turns on/off.</p>
+                </article>
+
+                <article class="baby-step">
+                  <span class="baby-num">6</span>
+                  <h4>Test in this order</h4>
+                  <ol>
+                    <li>Power OFF.</li>
+                    <li>Check chip direction.</li>
+                    <li>Check Pin 8, Pin 1, Pin 4.</li>
+                    <li>Check capacitor polarity.</li>
+                    <li>Power ON.</li>
+                    <li>Press trigger/button.</li>
+                    <li>Watch Pin 3 output behavior.</li>
+                  </ol>
+                </article>
+              </div>
+
+              <div class="baby-555-example">
+                <h4>SIMPLE EXAMPLE PATH</h4>
+                <div class="timer-flow">
+                  <span>BUTTON</span><b>→</b>
+                  <span>PIN 2</span><b>→</b>
+                  <span>NE555</span><b>→</b>
+                  <span>PIN 3</span><b>→</b>
+                  <span>ACTIVE BUZZER</span>
+                </div>
+                <p>Pressing the button triggers the 555. The 555 changes the signal at Pin 3. Pin 3 then controls the buzzer.</p>
+              </div>
+
+              <div class="baby-troubleshoot">
+                <h4>IF IT DOESN'T WORK, CHECK ONLY THESE 6 THINGS FIRST</h4>
+                <div class="wire-rules">
+                  <div><b>1.</b> Is the chip facing the right direction?</div>
+                  <div><b>2.</b> Pin 8 connected to +?</div>
+                  <div><b>3.</b> Pin 1 connected to −?</div>
+                  <div><b>4.</b> Pin 4 connected to +?</div>
+                  <div><b>5.</b> Is the capacitor polarity correct?</div>
+                  <div><b>6.</b> Is Pin 3 actually connected to the output path?</div>
+                </div>
+              </div>
+
+              <div class="diagram-note danger-note">
+                ⚠️ Change only ONE connection at a time while troubleshooting. Power OFF before moving the chip or capacitor.
+              </div>
+            </section>
+
+<section class="diagram-block">
               <h3>HOW TO USE EXTRA WIRES WITHOUT MAKING A MESS</h3>
               <div class="wire-rules">
                 <div><b>1.</b> Keep the real circuit working first.</div>
@@ -553,6 +644,6 @@
   <audio id="garyAudio" src="sounds/bomb_strapped.mp3" preload="metadata"></audio>
   <audio id="factoryAudio" src="sounds/bomb_factory.mp3" preload="auto"></audio>
 
-  <script src="script.js?v=35"></script>
+  <script src="script.js?v=36"></script>
 </body>
 </html>
