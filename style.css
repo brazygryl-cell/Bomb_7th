@@ -861,3 +861,42 @@ body.app-presentation #projectScreen .project-pane.active{
 @media(max-width:850px){
   .baby-steps{grid-template-columns:1fr}
 }
+
+
+/* ---- V37 EXACT POWER-ON / AUTO-OFF 555 BUILD ---- */
+.exact-555-goal,.parts-check,.exact-wiring-summary{
+  margin:14px 0;padding:15px;border:3px solid var(--ink);border-radius:13px;background:#fffdf4
+}
+.exact-555-goal h4,.parts-check h4,.exact-wiring-summary h4{margin:0 0 10px}
+.parts-chip-grid,.summary-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.parts-chip-grid span,.summary-grid div{
+  padding:9px 10px;border:2px solid #8c8794;border-radius:8px;background:#fff
+}
+.summary-grid div{display:grid;gap:3px}.summary-grid span{font-size:.88rem}
+.exact-pin-map{
+  margin:14px 0;padding:14px;border:3px solid var(--ink);border-radius:13px;background:#eef8ff
+}
+.pinmap-title{text-align:center;font-weight:950;margin-bottom:10px}
+.pinmap-body{display:grid;grid-template-columns:1fr 120px 1fr;gap:9px;align-items:stretch}
+.pin-col{display:grid;gap:6px}
+.pin-col span{padding:8px;border:2px solid #8aa4b7;border-radius:7px;background:#fff}
+.chip-visual{
+  display:grid;place-items:center;text-align:center;background:#242330;color:#fff;
+  border:3px solid var(--ink);border-radius:10px;font-weight:950
+}
+.exact-steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.exact-step{
+  position:relative;padding:16px 15px 15px 58px;border:3px solid var(--ink);
+  border-radius:14px;background:#fff;box-shadow:3px 3px 0 var(--ink)
+}
+.exact-step h4{margin:0 0 8px}.exact-step p{line-height:1.42}
+.wire-line-list{display:grid;gap:6px;margin:8px 0}
+.wire-line-list b{
+  padding:8px 9px;border:2px solid #7a6ed0;border-radius:8px;background:#f3efff
+}
+@media(max-width:850px){
+  .exact-steps,.parts-chip-grid,.summary-grid{grid-template-columns:1fr}
+}
+@media(max-width:650px){
+  .pinmap-body{grid-template-columns:1fr}
+}
