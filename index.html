@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>Bomb Squad: Circuit Lab</title>
-  <link rel="stylesheet" href="style.css?v=36" />
+  <link rel="stylesheet" href="style.css?v=37" />
 </head>
 <body>
   <div id="flashLayer"></div><button id="presentationExitBtn" aria-label="Exit presentation">✕ EXIT PRESENTATION</button>
@@ -453,93 +453,156 @@
             </section>
 
             
-            <section class="diagram-block">
-              <h3>NE555 TIMER • BABY STEP-BY-STEP EXAMPLE</h3>
-              <div class="baby-555-intro">
-                <p><b>Goal:</b> make the timer control when the LED or buzzer turns on/off. Do this only AFTER your normal alarm circuit already works.</p>
+            
+            <section class="diagram-block exact-555">
+              <h3>NE555 TIMER • POWER-ON → WAIT → AUTOMATIC SHUT-OFF</h3>
+
+              <div class="diagram-note danger-note">
+                <b>THIS IS OUR PROJECT BEHAVIOR:</b> Turn the breadboard ON → LED + active buzzer come ON immediately → the 555 counts → LED + buzzer turn OFF automatically.
               </div>
 
-              <div class="baby-steps">
-                <article class="baby-step">
-                  <span class="baby-num">1</span>
-                  <h4>Put the chip across the center gap</h4>
-                  <p>Find the small <b>notch or dot</b> on the NE555. That tells you where Pin 1 starts.</p>
-                  <p><b>Important:</b> 4 pins on one side of the trench, 4 pins on the other.</p>
-                </article>
-
-                <article class="baby-step">
-                  <span class="baby-num">2</span>
-                  <h4>Connect the three power pins first</h4>
-                  <div class="baby-path"><b>Pin 8 → + rail</b></div>
-                  <div class="baby-path"><b>Pin 1 → − rail</b></div>
-                  <div class="baby-path"><b>Pin 4 → + rail</b></div>
-                  <p>If these are wrong, stop here and fix them before adding anything else.</p>
-                </article>
-
-                <article class="baby-step">
-                  <span class="baby-num">3</span>
-                  <h4>Add the trigger</h4>
-                  <div class="baby-path"><b>Button / trigger wire → Pin 2</b></div>
-                  <p>Pin 2 is the “start the timer” input.</p>
-                </article>
-
-                <article class="baby-step">
-                  <span class="baby-num">4</span>
-                  <h4>Add the timing parts</h4>
-                  <p>Use one resistor and one electrolytic capacitor.</p>
-                  <div class="baby-path"><b>Pins 6 & 7 → timing resistor/capacitor area</b></div>
-                  <div class="baby-path"><b>Capacitor negative side → − rail</b></div>
-                  <p>Larger resistor/capacitor values usually mean a longer delay.</p>
-                </article>
-
-                <article class="baby-step">
-                  <span class="baby-num">5</span>
-                  <h4>Connect the output</h4>
-                  <div class="baby-path"><b>Pin 3 → LED or active buzzer path</b></div>
-                  <p>Pin 3 is the timer’s output. This is the pin that actually controls what turns on/off.</p>
-                </article>
-
-                <article class="baby-step">
-                  <span class="baby-num">6</span>
-                  <h4>Test in this order</h4>
-                  <ol>
-                    <li>Power OFF.</li>
-                    <li>Check chip direction.</li>
-                    <li>Check Pin 8, Pin 1, Pin 4.</li>
-                    <li>Check capacitor polarity.</li>
-                    <li>Power ON.</li>
-                    <li>Press trigger/button.</li>
-                    <li>Watch Pin 3 output behavior.</li>
-                  </ol>
-                </article>
-              </div>
-
-              <div class="baby-555-example">
-                <h4>SIMPLE EXAMPLE PATH</h4>
+              <div class="exact-555-goal">
+                <h4>WHAT THE 555 IS DOING</h4>
                 <div class="timer-flow">
-                  <span>BUTTON</span><b>→</b>
-                  <span>PIN 2</span><b>→</b>
-                  <span>NE555</span><b>→</b>
-                  <span>PIN 3</span><b>→</b>
-                  <span>ACTIVE BUZZER</span>
+                  <span>POWER ON</span><b>→</b>
+                  <span>PIN 2 GETS A QUICK START PULSE</span><b>→</b>
+                  <span>PIN 3 GOES HIGH</span><b>→</b>
+                  <span>LED + BUZZER ON</span><b>→</b>
+                  <span>TIMER FINISHES</span><b>→</b>
+                  <span>PIN 3 GOES LOW</span><b>→</b>
+                  <span>LED + BUZZER OFF</span>
                 </div>
-                <p>Pressing the button triggers the 555. The 555 changes the signal at Pin 3. Pin 3 then controls the buzzer.</p>
+              </div>
+
+              <div class="parts-check">
+                <h4>GET ONLY THESE PARTS FIRST</h4>
+                <div class="parts-chip-grid">
+                  <span>1 × NE555</span>
+                  <span>1 × 100 kΩ timing resistor</span>
+                  <span>1 × 100 µF timing capacitor</span>
+                  <span>1 × 10 kΩ start-up resistor</span>
+                  <span>1 × 10 µF start-up capacitor</span>
+                  <span>1 × LED</span>
+                  <span>1 × 220–1 kΩ LED resistor</span>
+                  <span>1 × active buzzer</span>
+                </div>
+                <p><b>Power module:</b> use the <b>5V</b> setting.</p>
+              </div>
+
+              <div class="exact-pin-map">
+                <div class="pinmap-title">555 PIN MAP • NOTCH / DOT AT THE TOP</div>
+                <div class="pinmap-body">
+                  <div class="pin-col">
+                    <span><b>1</b> GND</span>
+                    <span><b>2</b> TRIGGER</span>
+                    <span><b>3</b> OUTPUT</span>
+                    <span><b>4</b> RESET</span>
+                  </div>
+                  <div class="chip-visual">⌒<br>NE555<br><small>straddle center trench</small></div>
+                  <div class="pin-col">
+                    <span><b>8</b> VCC</span>
+                    <span><b>7</b> DISCHARGE</span>
+                    <span><b>6</b> THRESHOLD</span>
+                    <span><b>5</b> CONTROL</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="exact-steps">
+                <article class="exact-step">
+                  <span class="baby-num">1</span>
+                  <h4>PLACE THE 555</h4>
+                  <p>Power OFF. Put the chip across the breadboard center trench. Keep the notch/dot at the top.</p>
+                  <p>Confirm the pin numbers before wiring anything.</p>
+                </article>
+
+                <article class="exact-step">
+                  <span class="baby-num">2</span>
+                  <h4>POWER THE CHIP</h4>
+                  <div class="wire-line-list">
+                    <b>Pin 8 → + rail</b>
+                    <b>Pin 1 → − rail</b>
+                    <b>Pin 4 → + rail</b>
+                  </div>
+                  <p>Leave Pin 5 alone for this first build.</p>
+                </article>
+
+                <article class="exact-step">
+                  <span class="baby-num">3</span>
+                  <h4>MAKE THE 11-SECOND TIMING NODE</h4>
+                  <div class="wire-line-list">
+                    <b>Tie Pin 6 and Pin 7 together.</b>
+                    <b>100 kΩ resistor: + rail → Pins 6/7 node.</b>
+                    <b>100 µF capacitor: positive leg → Pins 6/7 node.</b>
+                    <b>100 µF capacitor: negative leg → − rail.</b>
+                  </div>
+                  <p>This gives roughly <b>11 seconds</b>: 1.1 × 100,000 × 0.0001 ≈ 11 s.</p>
+                </article>
+
+                <article class="exact-step">
+                  <span class="baby-num">4</span>
+                  <h4>MAKE IT START AUTOMATICALLY WHEN POWER TURNS ON</h4>
+                  <div class="wire-line-list">
+                    <b>10 kΩ resistor: + rail → Pin 2.</b>
+                    <b>10 µF capacitor: positive leg → Pin 2.</b>
+                    <b>10 µF capacitor: negative leg → − rail.</b>
+                  </div>
+                  <p>At power-up, Pin 2 briefly starts LOW, which triggers the timer. Then the small capacitor charges and Pin 2 rises HIGH again.</p>
+                </article>
+
+                <article class="exact-step">
+                  <span class="baby-num">5</span>
+                  <h4>CONNECT THE LED TO PIN 3</h4>
+                  <div class="wire-line-list">
+                    <b>Pin 3 → LED resistor → LED long leg (+).</b>
+                    <b>LED short leg (−) → − rail.</b>
+                  </div>
+                  <p>Test the LED by itself first. Turn power ON. It should light immediately, stay on for about 11 seconds, then turn off.</p>
+                </article>
+
+                <article class="exact-step">
+                  <span class="baby-num">6</span>
+                  <h4>ONLY AFTER THE LED WORKS, ADD THE ACTIVE BUZZER</h4>
+                  <div class="wire-line-list">
+                    <b>Pin 3 → active buzzer (+).</b>
+                    <b>Active buzzer (−) → − rail.</b>
+                  </div>
+                  <p>The buzzer and LED now receive the same timed HIGH signal from Pin 3, so both start ON and shut OFF together.</p>
+                </article>
+              </div>
+
+              <div class="exact-wiring-summary">
+                <h4>THE WHOLE BUILD IN ONE PLACE</h4>
+                <div class="summary-grid">
+                  <div><b>1 GND</b><span>→ − rail</span></div>
+                  <div><b>2 TRIGGER</b><span>→ 10 kΩ to + AND 10 µF capacitor to −</span></div>
+                  <div><b>3 OUTPUT</b><span>→ LED/resistor + active buzzer</span></div>
+                  <div><b>4 RESET</b><span>→ + rail</span></div>
+                  <div><b>5 CONTROL</b><span>→ leave unused for first build</span></div>
+                  <div><b>6 THRESHOLD</b><span>→ tie to Pin 7 timing node</span></div>
+                  <div><b>7 DISCHARGE</b><span>→ tie to Pin 6 timing node</span></div>
+                  <div><b>8 VCC</b><span>→ + rail</span></div>
+                </div>
               </div>
 
               <div class="baby-troubleshoot">
-                <h4>IF IT DOESN'T WORK, CHECK ONLY THESE 6 THINGS FIRST</h4>
+                <h4>TEST IT LIKE THIS — DO NOT JUMP AHEAD</h4>
                 <div class="wire-rules">
-                  <div><b>1.</b> Is the chip facing the right direction?</div>
-                  <div><b>2.</b> Pin 8 connected to +?</div>
-                  <div><b>3.</b> Pin 1 connected to −?</div>
-                  <div><b>4.</b> Pin 4 connected to +?</div>
-                  <div><b>5.</b> Is the capacitor polarity correct?</div>
-                  <div><b>6.</b> Is Pin 3 actually connected to the output path?</div>
+                  <div><b>A.</b> Build Pins 1, 4, 8.</div>
+                  <div><b>B.</b> Add Pins 6/7 + 100 kΩ + 100 µF.</div>
+                  <div><b>C.</b> Add Pin 2 + 10 kΩ + 10 µF.</div>
+                  <div><b>D.</b> Add LED to Pin 3.</div>
+                  <div><b>E.</b> Power ON and watch for auto shut-off.</div>
+                  <div><b>F.</b> Only then add the buzzer.</div>
                 </div>
               </div>
 
+              <div class="diagram-note">
+                <b>EXPECTED RESULT:</b> Every time you switch the breadboard power OFF and then back ON, the LED/buzzer should start ON, remain ON during the timing interval, then shut OFF automatically.
+              </div>
+
               <div class="diagram-note danger-note">
-                ⚠️ Change only ONE connection at a time while troubleshooting. Power OFF before moving the chip or capacitor.
+                ⚠️ If it stays ON forever, check Pins 6/7 and the 100 µF capacitor. If it never turns ON, check Pin 2 start-up network, Pins 1/4/8, chip orientation, and Pin 3. Change ONE wire at a time.
               </div>
             </section>
 
@@ -644,6 +707,6 @@
   <audio id="garyAudio" src="sounds/bomb_strapped.mp3" preload="metadata"></audio>
   <audio id="factoryAudio" src="sounds/bomb_factory.mp3" preload="auto"></audio>
 
-  <script src="script.js?v=36"></script>
+  <script src="script.js?v=37"></script>
 </body>
 </html>
