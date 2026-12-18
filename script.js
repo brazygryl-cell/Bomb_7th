@@ -847,3 +847,76 @@ function startAmbientCircuit(){
   },7000);
 }
 document.addEventListener("DOMContentLoaded",()=>{init();startAmbientCircuit();});
+
+
+/* ---- V39 LIVE PRESENTATION SCORE MODE ---- */
+const liveTeams = {
+  jordan:{name:"Jordan Group",members:"Jordan • Kaelani • Misael • Elicer",prior:77},
+  jace:{name:"Jace Group",members:"Kaiden • Jace • Emiliano",prior:80},
+  lindsay:{name:"Lindsay Group",members:"Lindsay • Krysthal • Arilynn • Hayley",prior:77},
+  felix:{name:"Felix Group",members:"Felix • Adrien • Jhamal",prior:73},
+  sumiyah:{name:"Sumiyah Group",members:"Sumiyah • Mahki • Kahri",prior:72},
+  aneal:{name:"Aneal Group",members:"DeLisa • Aneal • Chaz",prior:58}
+};
+const liveScoreState={team:null,scores:{goal:0,components:0,logic:0,revision:0,team:0}};
+const liveOrder=["jordan","jace","lindsay","felix","sumiyah","aneal"];
+
+function updateLiveScore(){
+  const p=Object.values(liveScoreState.scores).reduce((a,b)=>a+b,0);
+  const big=document.querySelector("#presentationScoreBig");
+  const final=document.querySelector("#liveFinalTotal");
+  if(big) big.textContent=p+" /15";
+  if(final){
+    final.textContent=liveScoreState.team ? (liveTeams[liveScoreState.team].prior+p)+" /100" : "— /100";
+  }
+}
+function clearRubricVisuals(){
+  document.querySelectorAll(".score-buttons button").forEach(b=>b.classList.remove("selected-score"));
+}
+function resetLiveScores(){
+  Object.keys(liveScoreState.scores).forEach(k=>liveScoreState.scores[k]=0);
+  clearRubricVisuals(); updateLiveScore();
+  const c=document.querySelector("#scoreCelebration"); if(c) c.textContent="";
+}
+function selectLiveTeam(key){
+  const team=liveTeams[key]; if(!team) return;
+  liveScoreState.team=key; resetLiveScores();
+  document.querySelectorAll(".group-pick").forEach(b=>b.classList.toggle("active",b.dataset.team===key));
+  const n=document.querySelector("#featuredTeamName"),m=document.querySelector("#featuredTeamMembers"),p=document.querySelector("#priorScore");
+  if(n)n.textContent=team.name;
+  if(m)m.textContent=team.members;
+  if(p)p.textContent=team.prior+" /85";
+  const card=document.querySelector("#featuredTeamCard");
+  if(card){ card.classList.remove("spotlight-pop"); void card.offsetWidth; card.classList.add("spotlight-pop"); }
+  playFinalAudio("strapped");
+}
+document.addEventListener("click",e=>{
+  const gp=e.target.closest(".group-pick");
+  if(gp){ selectLiveTeam(gp.dataset.team); return; }
+  const sb=e.target.closest(".score-buttons button");
+  if(sb){
+    const wrap=sb.closest(".score-buttons"), cat=wrap?.dataset.cat;
+    if(!cat) return;
+    liveScoreState.scores[cat]=Number(sb.dataset.score||0);
+    wrap.querySelectorAll("button").forEach(b=>b.classList.toggle("selected-score",b===sb));
+    updateLiveScore();
+  }
+});
+document.addEventListener("DOMContentLoaded",()=>{
+  document.querySelector("#clearLiveScore")?.addEventListener("click",resetLiveScores);
+  document.querySelector("#celebrateScore")?.addEventListener("click",()=>{
+    if(!liveScoreState.team) return;
+    const p=Object.values(liveScoreState.scores).reduce((a,b)=>a+b,0);
+    const total=liveTeams[liveScoreState.team].prior+p;
+    const c=document.querySelector("#scoreCelebration");
+    if(c){
+      c.textContent="⭐ "+liveTeams[liveScoreState.team].name+" LOCKED IN: "+p+"/15 PRESENTATION • "+total+"/100 FINAL";
+      c.classList.remove("celebrate-pop"); void c.offsetWidth; c.classList.add("celebrate-pop");
+    }
+    playFinalAudio("factory");
+  });
+  document.querySelector("#nextTeamBtn")?.addEventListener("click",()=>{
+    const i=liveScoreState.team ? liveOrder.indexOf(liveScoreState.team) : -1;
+    selectLiveTeam(liveOrder[(i+1)%liveOrder.length]);
+  });
+});
