@@ -433,6 +433,17 @@ function manualDetonate(){
   setTimeout(()=>document.body.classList.remove("mega-shake"),1500);
 }
 
+function playFinalAudio(which){
+  if(!soundsEnabled) return;
+  const factory=$("#factoryAudio"), strapped=$("#garyAudio");
+  [factory,strapped].forEach(a=>{ if(a){ a.pause(); a.currentTime=0; } });
+  const target=which==="factory" ? factory : strapped;
+  if(target){ target.volume=.8; target.play().catch(()=>{}); }
+}
+function stopFinalAudio(){
+  [$("#factoryAudio"),$("#garyAudio")].forEach(a=>{ if(a){ a.pause(); a.currentTime=0; } });
+}
+
 function ensureAudio(){
   if(!soundsEnabled) return;
   try{
@@ -698,6 +709,9 @@ function init(){
   $("#projectReset")?.addEventListener("click",resetProjectTimer);
   $("#manualDetonate")?.addEventListener("click",manualDetonate);
   $("#playFactory")?.addEventListener("click",()=>{
+$("#finalBombFactory")?.addEventListener("click",()=>playFinalAudio("factory"));
+$("#finalBombStrapped")?.addEventListener("click",()=>playFinalAudio("strapped"));
+$("#finalStopAudio")?.addEventListener("click",stopFinalAudio);
     const f=$("#factoryAudio");
     if(f && soundsEnabled){ try{ f.currentTime=0; f.play().catch(()=>{}); }catch(e){} }
   });
