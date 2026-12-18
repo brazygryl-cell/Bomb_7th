@@ -900,3 +900,64 @@ body.app-presentation #projectScreen .project-pane.active{
 @media(max-width:650px){
   .pinmap-body{grid-template-columns:1fr}
 }
+
+
+/* ---- V38 FINAL PROJECT / PRESENTATION DAY ---- */
+.final-day-hero{
+  display:flex;justify-content:space-between;gap:20px;align-items:center;
+  padding:24px;border:4px solid var(--ink);border-radius:18px;background:#fff4b8;
+  box-shadow:6px 6px 0 var(--ink);margin-bottom:18px
+}
+.final-day-hero h2{margin:4px 0 8px;font-size:clamp(1.8rem,4vw,3.2rem)}
+.final-day-badge{
+  min-width:145px;text-align:center;padding:20px 12px;border:4px solid var(--ink);
+  border-radius:50%;background:#ff6b6b;font-weight:950;font-size:1.15rem
+}
+.spongebob-audio-bar{
+  display:flex;justify-content:space-between;align-items:center;gap:16px;
+  padding:16px 18px;margin:16px 0;border:3px solid var(--ink);border-radius:14px;
+  background:#d8f7ff
+}
+.spongebob-audio-bar h3{margin:2px 0}
+.audio-chaos-buttons{display:flex;flex-wrap:wrap;gap:8px}
+.audio-chaos-buttons button{font-weight:900;padding:10px 14px}
+.final-day-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.final-card{
+  position:relative;padding:18px 18px 16px 60px;border:3px solid var(--ink);
+  border-radius:15px;background:#fff;box-shadow:4px 4px 0 var(--ink)
+}
+.final-card h3{margin:0 0 8px}
+.final-card li{margin:5px 0}
+.final-step{
+  position:absolute;left:14px;top:14px;width:34px;height:34px;border-radius:50%;
+  display:grid;place-items:center;background:#171622;color:#fff;font-weight:950
+}
+.defense-question-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:10px}
+.defense-question-list span{padding:8px;border:2px solid #888;border-radius:8px;background:#f6f4ff}
+.presentation-scoreboard{
+  margin:18px 0;padding:18px;border:4px solid var(--ink);border-radius:16px;background:#edf9ef
+}
+.scoreboard-head{display:flex;justify-content:space-between;align-items:center}
+.scoreboard-head h3{margin:0}.score-total{font-size:2.2rem;font-weight:950}
+.score-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;margin-top:12px}
+.score-grid div{padding:11px;border:2px solid #718071;border-radius:9px;background:#fff;display:grid;gap:5px}
+.score-grid b{font-size:1.1rem}
+.project-day-teams,.audience-rules,.final-reflection-box{
+  margin:18px 0;padding:18px;border:3px solid var(--ink);border-radius:14px;background:#fff
+}
+.project-day-teams h3,.audience-rules h3,.final-reflection-box h3{margin-top:0}
+.team-check-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.team-check-grid div{display:flex;justify-content:space-between;gap:12px;padding:10px;border:2px solid #999;border-radius:8px}
+.team-check-grid span{white-space:nowrap;font-family:monospace}
+.audience-rule-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.audience-rule-grid div{padding:12px;border:2px solid #999;border-radius:9px;background:#fffdf4;display:grid;gap:5px}
+.final-reflection-box{background:#f4efff}
+@media(max-width:900px){
+  .final-day-grid,.team-check-grid{grid-template-columns:1fr}
+  .score-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .audience-rule-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .final-day-hero,.spongebob-audio-bar{align-items:flex-start;flex-direction:column}
+}
+@media(max-width:600px){
+  .score-grid,.audience-rule-grid,.defense-question-list{grid-template-columns:1fr}
+}
