@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>Bomb Squad: Circuit Lab</title>
-  <link rel="stylesheet" href="style.css?v=38" />
+  <link rel="stylesheet" href="style.css?v=39" />
 </head>
 <body>
   <div id="flashLayer"></div><button id="presentationExitBtn" aria-label="Exit presentation">✕ EXIT PRESENTATION</button>
@@ -12,7 +12,7 @@
   <header class="topbar">
     <div>
       <p class="eyebrow">MS. CJ • 7TH GRADE COMPUTER LITERACY</p>
-      <div class="title-row"><h1>BOMB SQUAD: CIRCUIT LAB</h1><span class="build-badge">V38 • FINAL PROJECT DAY</span></div>
+      <div class="title-row"><h1>BOMB SQUAD: CIRCUIT LAB</h1><span class="build-badge">V39 • LIVE SCORE MODE</span></div>
     </div>
     <div class="top-actions"><button id="globalFullscreenBtn" class="sound-toggle">⛶ PRESENTATION</button><button id="soundToggle" class="sound-toggle" aria-pressed="true">🔊 SOUNDS ON</button><div class="status-wrap"><span id="statusDot"></span><span id="systemStatus">SYSTEM SAFE</span></div></div>
   </header>
@@ -741,6 +741,81 @@
           </article>
         </section>
 
+        <section class="live-showcase">
+          <div class="showcase-header">
+            <div>
+              <p class="kicker">LIVE TEAM SPOTLIGHT</p>
+              <h3>WHO'S AT THE FRONT?</h3>
+            </div>
+            <div class="showcase-total-wrap">
+              <span>FINAL PROJECT SCORE</span>
+              <strong id="liveFinalTotal">— /100</strong>
+            </div>
+          </div>
+
+          <div class="group-picker" id="groupPicker">
+            <button class="group-pick" data-team="jordan">Jordan Group</button>
+            <button class="group-pick" data-team="jace">Jace Group</button>
+            <button class="group-pick" data-team="lindsay">Lindsay Group</button>
+            <button class="group-pick" data-team="felix">Felix Group</button>
+            <button class="group-pick" data-team="sumiyah">Sumiyah Group</button>
+            <button class="group-pick" data-team="aneal">Aneal Group</button>
+          </div>
+
+          <div class="featured-team-card" id="featuredTeamCard">
+            <div class="featured-team-copy">
+              <span class="now-presenting">🎤 NOW PRESENTING</span>
+              <h2 id="featuredTeamName">Select a group</h2>
+              <p id="featuredTeamMembers">Choose a team above to put them on the big screen.</p>
+              <div class="prior-score-chip">POINTS BEFORE PRESENTATION: <b id="priorScore">— /85</b></div>
+            </div>
+            <div class="presentation-score-live">
+              <span>PRESENTATION</span>
+              <strong id="presentationScoreBig">0 /15</strong>
+              <button id="clearLiveScore">RESET SCORE</button>
+            </div>
+          </div>
+
+          <div class="live-rubric-grid" id="liveRubric">
+            <article class="live-rubric-item">
+              <div><b>Goal + Purpose</b><span>Clear explanation of what the system does</span></div>
+              <div class="score-buttons" data-cat="goal">
+                <button data-score="0">0</button><button data-score="1">1</button><button data-score="2">2</button><button data-score="3">3</button>
+              </div>
+            </article>
+            <article class="live-rubric-item">
+              <div><b>Components + Vocabulary</b><span>Correctly names and explains components</span></div>
+              <div class="score-buttons" data-cat="components">
+                <button data-score="0">0</button><button data-score="1">1</button><button data-score="2">2</button><button data-score="3">3</button>
+              </div>
+            </article>
+            <article class="live-rubric-item">
+              <div><b>Circuit + Defuse Logic</b><span>Accurately traces and explains the working path</span></div>
+              <div class="score-buttons" data-cat="logic">
+                <button data-score="0">0</button><button data-score="1">1</button><button data-score="2">2</button><button data-score="3">3</button>
+              </div>
+            </article>
+            <article class="live-rubric-item">
+              <div><b>Troubleshooting + Revision</b><span>Explains a problem, fix, and major change</span></div>
+              <div class="score-buttons" data-cat="revision">
+                <button data-score="0">0</button><button data-score="1">1</button><button data-score="2">2</button><button data-score="3">3</button>
+              </div>
+            </article>
+            <article class="live-rubric-item">
+              <div><b>Team Explanation</b><span>Every member contributes meaningful knowledge</span></div>
+              <div class="score-buttons" data-cat="team">
+                <button data-score="0">0</button><button data-score="1">1</button><button data-score="2">2</button><button data-score="3">3</button>
+              </div>
+            </article>
+          </div>
+
+          <div class="showcase-actions">
+            <button id="celebrateScore">⭐ LOCK IN SCORE</button>
+            <button id="nextTeamBtn">➡ NEXT GROUP</button>
+          </div>
+          <div id="scoreCelebration" class="score-celebration" aria-live="polite"></div>
+        </section>
+
         <section class="presentation-scoreboard">
           <div class="scoreboard-head">
             <div>
@@ -831,6 +906,6 @@
   <audio id="garyAudio" src="sounds/bomb_strapped.mp3" preload="metadata"></audio>
   <audio id="factoryAudio" src="sounds/bomb_factory.mp3" preload="auto"></audio>
 
-  <script src="script.js?v=38"></script>
+  <script src="script.js?v=39"></script>
 </body>
 </html>
