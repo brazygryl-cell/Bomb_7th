@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>Bomb Squad: Circuit Lab</title>
-  <link rel="stylesheet" href="style.css?v=37" />
+  <link rel="stylesheet" href="style.css?v=38" />
 </head>
 <body>
   <div id="flashLayer"></div><button id="presentationExitBtn" aria-label="Exit presentation">✕ EXIT PRESENTATION</button>
@@ -12,7 +12,7 @@
   <header class="topbar">
     <div>
       <p class="eyebrow">MS. CJ • 7TH GRADE COMPUTER LITERACY</p>
-      <div class="title-row"><h1>BOMB SQUAD: CIRCUIT LAB</h1><span class="build-badge">V26 • PROJECT DECK</span></div>
+      <div class="title-row"><h1>BOMB SQUAD: CIRCUIT LAB</h1><span class="build-badge">V38 • FINAL PROJECT DAY</span></div>
     </div>
     <div class="top-actions"><button id="globalFullscreenBtn" class="sound-toggle">⛶ PRESENTATION</button><button id="soundToggle" class="sound-toggle" aria-pressed="true">🔊 SOUNDS ON</button><div class="status-wrap"><span id="statusDot"></span><span id="systemStatus">SYSTEM SAFE</span></div></div>
   </header>
@@ -138,7 +138,7 @@
 <section class="omv-panel" aria-label="Daily classroom mission view">
     <div class="omv-head">
       <div>
-        <p class="kicker">DAILY CLASSROOM DISPLAY // WEEK OF DEC. 7</p>
+        <p class="kicker">DAILY CLASSROOM DISPLAY // WEEK OF DEC. 14</p>
         <h3>OBJECTIVE • MISSION • VERIFICATION</h3>
       </div>
       <div class="omv-day-controls" aria-label="Choose instructional day">
@@ -668,45 +668,169 @@
       </section>
 
       <div class="project-pane" id="projectCountdown">
-      <div class="project-day-gate">
-        <div>
-          <p class="kicker">PROJECT DAY CONTROL</p>
-          <h3>Countdown Console Locked</h3>
-          <p>Keep the tournament timer hidden during normal build days. Reveal it only when teams are ready for the defusal challenge.</p>
-        </div>
-        <button id="revealCountdownBtn" class="reveal-countdown">🔒 REVEAL PROJECT COUNTDOWN</button>
-      </div>
-
-      <div class="project-console countdown-locked" id="projectConsole">
-        <div>
-          <p class="kicker">TOURNAMENT CONSOLE</p>
-          <div class="timer-display huge" id="projectTimerDisplay">01:00</div>
-          <div class="preset-row">
-            <button data-project-time="30">30 SEC</button><button data-project-time="45">45 SEC</button>
-            <button data-project-time="60">60 SEC</button><button data-project-time="90">90 SEC</button>
+        <section class="final-day-hero">
+          <div>
+            <p class="kicker">FRIDAY • DECEMBER 18 • FINAL PROJECT DAY</p>
+            <h2>STINK ALARM: FINAL DEFUSAL + PRESENTATIONS</h2>
+            <p>Today you are not building. Today you are proving that you understand what you built.</p>
           </div>
-          <div class="console-row">
-            <button id="projectArm" class="danger">ARM</button>
-            <button id="projectWrong">WRONG WIRE -5</button>
-            <button id="projectDefuse" class="success">DEFUSED</button>
-            <button id="projectReset">RESET</button>
+          <div class="final-day-badge">FINAL 15 POINTS</div>
+        </section>
+
+        <section class="spongebob-audio-bar">
+          <div>
+            <p class="kicker">SPONGEBOB AUDIO CONTROL</p>
+            <h3>Presentation Day Soundboard</h3>
           </div>
+          <div class="audio-chaos-buttons">
+            <button id="finalBombFactory">🏭 BOMB FACTORY</button>
+            <button id="finalBombStrapped">💣 BOMB STRAPPED</button>
+            <button id="finalStopAudio">⏹ STOP AUDIO</button>
+          </div>
+        </section>
+
+        <section class="final-day-grid">
+          <article class="final-card">
+            <span class="final-step">01</span>
+            <h3>SET UP</h3>
+            <ul>
+              <li>Place your breadboard where everyone can see it.</li>
+              <li>Have your final blueprint / schematic available.</li>
+              <li>Open your presentation.</li>
+              <li>Know who is explaining each section.</li>
+              <li>Do not touch another team's circuit until instructed.</li>
+            </ul>
+          </article>
+
+          <article class="final-card">
+            <span class="final-step">02</span>
+            <h3>PRESENT • 3–5 MINUTES</h3>
+            <ul>
+              <li>State the goal of your alarm system.</li>
+              <li>Identify at least <b>5 components</b> and explain their jobs.</li>
+              <li>Trace the real circuit path from power to output.</li>
+              <li>Explain your button / control logic.</li>
+              <li>Explain your 555 timer if your group used one.</li>
+              <li>Show the real defuse path and explain the decoys.</li>
+            </ul>
+          </article>
+
+          <article class="final-card">
+            <span class="final-step">03</span>
+            <h3>PROVE THE ENGINEERING</h3>
+            <ul>
+              <li>Explain one problem your group ran into.</li>
+              <li>Explain what you changed to fix it.</li>
+              <li>Identify one major difference between the original blueprint and final build.</li>
+              <li>If your build changed, tell us <b>why</b>. Changes are expected — unexplained changes are not.</li>
+            </ul>
+          </article>
+
+          <article class="final-card">
+            <span class="final-step">04</span>
+            <h3>DEFEND YOUR CIRCUIT</h3>
+            <p>Ms. CJ may ask <b>any team member</b> a question. You should be able to explain your own circuit without relying on one person.</p>
+            <div class="defense-question-list">
+              <span>Trace the current path.</span>
+              <span>What does this resistor do?</span>
+              <span>Which wire actually defuses the alarm?</span>
+              <span>Which wires are decoys?</span>
+              <span>What happens if this component is removed?</span>
+              <span>What does your 555 timer control?</span>
+            </div>
+          </article>
+        </section>
+
+        <section class="presentation-scoreboard">
+          <div class="scoreboard-head">
+            <div>
+              <p class="kicker">PRESENTATION + TEAM EXPLANATION</p>
+              <h3>15 POINT RUBRIC</h3>
+            </div>
+            <div class="score-total">/15</div>
+          </div>
+          <div class="score-grid">
+            <div><b>3 pts</b><span>Project goal + system purpose clearly explained</span></div>
+            <div><b>3 pts</b><span>Components identified with correct vocabulary</span></div>
+            <div><b>3 pts</b><span>Circuit path / timer / defuse logic explained accurately</span></div>
+            <div><b>3 pts</b><span>Problem, troubleshooting, and revision explained</span></div>
+            <div><b>3 pts</b><span>Every member contributes meaningful knowledge</span></div>
+          </div>
+        </section>
+
+        <section class="project-day-teams">
+          <h3>TEAM CHECK</h3>
+          <div class="team-check-grid">
+            <div><b>Jordan • Kaelani • Misael • Elicer</b><span>READY □ &nbsp; PRESENTED □</span></div>
+            <div><b>Kaiden • Jace • Emiliano</b><span>READY □ &nbsp; PRESENTED □</span></div>
+            <div><b>Lindsay • Krysthal • Arilynn • Hayley</b><span>READY □ &nbsp; PRESENTED □</span></div>
+            <div><b>Felix • Adrien • Jhamal</b><span>READY □ &nbsp; PRESENTED □</span></div>
+            <div><b>Sumiyah • Mahki • Kahri</b><span>READY □ &nbsp; PRESENTED □</span></div>
+            <div><b>DeLisa • Aneal • Chaz</b><span>READY □ &nbsp; PRESENTED □</span></div>
+          </div>
+        </section>
+
+        <section class="audience-rules">
+          <h3>WHILE ANOTHER TEAM IS PRESENTING</h3>
+          <div class="audience-rule-grid">
+            <div>👀 <b>Watch.</b><span>No side conversations.</span></div>
+            <div>🧠 <b>Listen for logic.</b><span>Could you trace their circuit?</span></div>
+            <div>❓ <b>Ask useful questions.</b><span>Not “why did you do that?” with no actual question lol.</span></div>
+            <div>📝 <b>Record one thing.</b><span>Write one technical idea you learned.</span></div>
+          </div>
+        </section>
+
+        <section class="final-reflection-box">
+          <p class="kicker">WHEN YOUR TEAM IS DONE</p>
+          <h3>FINAL REFLECTION</h3>
+          <ol>
+            <li>What changed the most from your original blueprint?</li>
+            <li>What was your hardest circuit problem?</li>
+            <li>How did your team fix it?</li>
+            <li>Which component do you understand best now?</li>
+            <li>If you rebuilt this tomorrow, what would you change?</li>
+          </ol>
+        </section>
+
+        <div class="project-day-gate">
+          <div>
+            <p class="kicker">DEFUSAL CHALLENGE CONTROL</p>
+            <h3>Ready to Run the Circuit Challenge?</h3>
+            <p>Reveal the countdown only when the presenting team is ready and the circuit has been checked.</p>
+          </div>
+          <button id="revealCountdownBtn" class="reveal-countdown">🔒 REVEAL DEFUSAL TIMER</button>
         </div>
 
-        <div class="chaos-box">
-          <h3>Teacher Chaos Buttons</h3>
-          <button id="playFactory">🏭 BOMB FACTORY</button>
-          <button id="manualDetonate">☠ DETONATE</button>
-          <p>Keyboard: <b>A</b> arm • <b>W</b> wrong wire • <b>D</b> defuse • <b>R</b> reset • <b>2</b> bomb factory</p>
+        <div class="project-console countdown-locked" id="projectConsole">
+          <div>
+            <p class="kicker">TOURNAMENT CONSOLE</p>
+            <div class="timer-display huge" id="projectTimerDisplay">01:00</div>
+            <div class="preset-row">
+              <button data-project-time="30">30 SEC</button><button data-project-time="45">45 SEC</button>
+              <button data-project-time="60">60 SEC</button><button data-project-time="90">90 SEC</button>
+            </div>
+            <div class="console-row">
+              <button id="projectArm" class="danger">ARM</button>
+              <button id="projectWrong">WRONG WIRE -5</button>
+              <button id="projectDefuse" class="success">DEFUSED</button>
+              <button id="projectReset">RESET</button>
+            </div>
+          </div>
+
+          <div class="chaos-box">
+            <h3>Ms. CJ Chaos Controls</h3>
+            <button id="playFactory">🏭 BOMB FACTORY</button>
+            <button id="manualDetonate">☠ DETONATE</button>
+            <p>Keyboard: <b>A</b> arm • <b>W</b> wrong wire • <b>D</b> defuse • <b>R</b> reset • <b>2</b> bomb factory</p>
+          </div>
         </div>
-      </div>
-      </div>
+      </div></div>
     </section>
   </main>
 
   <audio id="garyAudio" src="sounds/bomb_strapped.mp3" preload="metadata"></audio>
   <audio id="factoryAudio" src="sounds/bomb_factory.mp3" preload="auto"></audio>
 
-  <script src="script.js?v=37"></script>
+  <script src="script.js?v=38"></script>
 </body>
 </html>
