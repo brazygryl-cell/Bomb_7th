@@ -434,11 +434,28 @@ function manualDetonate(){
 }
 
 function playFinalAudio(which){
-  if(!soundsEnabled) return;
+  if(!soundsEnabled){
+    soundsEnabled=true;
+    const toggle=$("#soundToggle");
+    if(toggle){
+      toggle.setAttribute("aria-pressed","true");
+      toggle.textContent="🔊 SOUNDS ON";
+    }
+  }
+  ensureAudio();
   const factory=$("#factoryAudio"), strapped=$("#garyAudio");
   [factory,strapped].forEach(a=>{ if(a){ a.pause(); a.currentTime=0; } });
   const target=which==="factory" ? factory : strapped;
-  if(target){ target.volume=.8; target.play().catch(()=>{}); }
+  if(!target) return;
+  try{
+    target.muted=false;
+    target.volume=1;
+    target.currentTime=0;
+    const promise=target.play();
+    if(promise) promise.catch(err=>console.warn("Final project audio blocked:",err));
+  }catch(e){
+    console.warn("Final project audio error:",e);
+  }
 }
 function stopFinalAudio(){
   [$("#factoryAudio"),$("#garyAudio")].forEach(a=>{ if(a){ a.pause(); a.currentTime=0; } });
@@ -709,12 +726,27 @@ function init(){
   $("#projectReset")?.addEventListener("click",resetProjectTimer);
   $("#manualDetonate")?.addEventListener("click",manualDetonate);
   $("#playFactory")?.addEventListener("click",()=>{
-$("#finalBombFactory")?.addEventListener("click",()=>playFinalAudio("factory"));
-$("#finalBombStrapped")?.addEventListener("click",()=>playFinalAudio("strapped"));
-$("#finalStopAudio")?.addEventListener("click",stopFinalAudio);
     const f=$("#factoryAudio");
-    if(f && soundsEnabled){ try{ f.currentTime=0; f.play().catch(()=>{}); }catch(e){} }
+    if(f && soundsEnabled){
+      try{
+        ensureAudio();
+        f.pause();
+        f.currentTime=0;
+        f.volume=1;
+        f.play().catch(err=>console.warn("Factory audio blocked:",err));
+      }catch(e){ console.warn("Factory audio error:",e); }
+    }
   });
+
+  $("#finalBombFactory")?.addEventListener("click",()=>{
+    ensureAudio();
+    playFinalAudio("factory");
+  });
+  $("#finalBombStrapped")?.addEventListener("click",()=>{
+    ensureAudio();
+    playFinalAudio("strapped");
+  });
+  $("#finalStopAudio")?.addEventListener("click",stopFinalAudio);
 
   const openLessons=$("#openLessons");
   if(openLessons) openLessons.addEventListener("click",()=>{ uiSound("warning"); show("#lessonMenu"); });
