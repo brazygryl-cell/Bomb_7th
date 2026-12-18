@@ -961,3 +961,98 @@ body.app-presentation #projectScreen .project-pane.active{
 @media(max-width:600px){
   .score-grid,.audience-rule-grid,.defense-question-list{grid-template-columns:1fr}
 }
+
+
+/* ---- V39 LIVE PRESENTATION SCORE MODE ---- */
+#projectCountdown{
+  background:
+    radial-gradient(circle at 10% 0%,rgba(255,230,76,.22),transparent 28%),
+    radial-gradient(circle at 95% 10%,rgba(54,214,255,.18),transparent 25%);
+}
+.final-day-hero{
+  overflow:hidden;position:relative;
+  background:linear-gradient(135deg,#fff46b 0 28%,#fff 28% 55%,#70e7ff 55% 100%);
+}
+.final-day-hero:after{
+  content:"⚡  💣  🔌  💡  ⚡";position:absolute;right:2%;bottom:-8px;
+  font-size:2.4rem;opacity:.16;transform:rotate(-6deg);letter-spacing:10px
+}
+.live-showcase{
+  margin:20px 0;padding:20px;border:5px solid #171622;border-radius:22px;
+  background:linear-gradient(135deg,#fff7a8,#fff 35%,#d6f8ff 72%,#ffd3ec);
+  box-shadow:8px 8px 0 #171622;position:relative;overflow:hidden
+}
+.live-showcase:before{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:.14;
+  background-image:radial-gradient(#171622 1.2px,transparent 1.2px);
+  background-size:18px 18px
+}
+.live-showcase>*{position:relative}
+.showcase-header{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.showcase-header h3{font-size:2rem;margin:2px 0}
+.showcase-total-wrap{
+  min-width:190px;padding:12px 18px;text-align:center;border:4px solid #171622;
+  border-radius:16px;background:#111;color:#fff;box-shadow:4px 4px 0 #ffcf33
+}
+.showcase-total-wrap span{display:block;font-size:.75rem;font-weight:900;letter-spacing:.1em}
+.showcase-total-wrap strong{display:block;font-size:2rem;margin-top:2px}
+.group-picker{
+  display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:16px 0
+}
+.group-pick{
+  min-height:58px;border:3px solid #171622;border-radius:12px;background:#fff;
+  font-weight:950;cursor:pointer;box-shadow:2px 2px 0 #171622
+}
+.group-pick:hover,.group-pick.active{transform:translateY(-2px);background:#ffed63}
+.group-pick.active{box-shadow:4px 4px 0 #ff6b9f}
+.featured-team-card{
+  display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center;
+  padding:20px;border:4px solid #171622;border-radius:18px;background:#171622;color:white
+}
+.now-presenting{font-weight:950;color:#ffed63;letter-spacing:.12em}
+.featured-team-card h2{font-size:clamp(2rem,5vw,4.6rem);line-height:.92;margin:8px 0}
+.featured-team-card p{font-size:1.2rem;margin:0 0 12px}
+.prior-score-chip{display:inline-block;background:#fff;color:#171622;padding:8px 12px;border-radius:999px;font-weight:900}
+.presentation-score-live{
+  min-width:180px;text-align:center;padding:18px;border:4px solid white;border-radius:18px;background:#ff4e87
+}
+.presentation-score-live span{display:block;font-weight:900;letter-spacing:.08em}
+.presentation-score-live strong{display:block;font-size:2.6rem;margin:6px 0}
+.presentation-score-live button{font-weight:900}
+.live-rubric-grid{display:grid;gap:9px;margin-top:14px}
+.live-rubric-item{
+  display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;
+  padding:12px 14px;border:3px solid #171622;border-radius:12px;background:rgba(255,255,255,.94)
+}
+.live-rubric-item b{font-size:1.08rem}.live-rubric-item span{display:block;font-size:.9rem}
+.score-buttons{display:flex;gap:6px}
+.score-buttons button{
+  width:44px;height:44px;border:3px solid #171622;border-radius:50%;background:white;
+  font-weight:950;font-size:1rem;cursor:pointer
+}
+.score-buttons button:hover{transform:scale(1.08)}
+.score-buttons button.selected-score{
+  background:#38dc8d;box-shadow:0 0 0 3px #b9ffe0 inset;transform:scale(1.08)
+}
+.showcase-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:14px}
+.showcase-actions button{padding:12px 18px;font-weight:950;border-width:3px}
+#celebrateScore{background:#ffed63}#nextTeamBtn{background:#70e7ff}
+.score-celebration{
+  min-height:0;text-align:center;font-size:1.2rem;font-weight:950;margin-top:10px
+}
+.spotlight-pop{animation:spotlightPop .45s ease}
+.celebrate-pop{animation:celebratePop .65s ease}
+@keyframes spotlightPop{0%{transform:scale(.97) rotate(-.4deg)}65%{transform:scale(1.015) rotate(.2deg)}100%{transform:scale(1)}}
+@keyframes celebratePop{0%{transform:scale(.6);opacity:0}60%{transform:scale(1.08);opacity:1}100%{transform:scale(1)}}
+.spongebob-audio-bar{
+  background:linear-gradient(90deg,#f9ef62,#69d9f3,#ff9fd0);
+  box-shadow:4px 4px 0 #171622
+}
+.audio-chaos-buttons button{border:3px solid #171622;border-radius:12px;box-shadow:2px 2px 0 #171622}
+@media(max-width:1100px){.group-picker{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:760px){
+  .featured-team-card,.live-rubric-item{grid-template-columns:1fr}
+  .presentation-score-live{min-width:0}
+  .group-picker{grid-template-columns:repeat(2,1fr)}
+  .showcase-header{align-items:flex-start;flex-direction:column}
+}
