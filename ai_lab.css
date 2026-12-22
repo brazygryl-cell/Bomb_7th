@@ -257,3 +257,8 @@ body[data-week="7"] .lesson-art-label{background:#111;color:#fff}
 @media(max-width:1050px){
   .lesson-art-rail{width:100%}
 }
+
+/* Decorative chaos must never intercept navigation. */
+.madness-shell::before,.madness-shell::after,.chaos-sticker,.floating-chip,.micro-window,.slop-collage,.scan-line,.error-tag,.sticky-note,.lesson-stage::after{pointer-events:none!important}
+.weekly-nav-grid,.lab-card-grid,.hero-actions{position:relative;z-index:10;pointer-events:auto}
+.week-tile,.lab-card,.hero-actions button,.bottom-command-strip button{pointer-events:auto;touch-action:manipulation}
