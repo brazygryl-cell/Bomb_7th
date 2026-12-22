@@ -326,3 +326,20 @@ body[data-week="6"] .lesson-stage{border-top:6px solid #7963ba}
 body[data-week="7"] .lesson-stage{border-top:3px solid #111}
 @media(max-width:1000px){.madness-top{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}.mission-zone{grid-column:1/-1}.progress-track{grid-template-columns:repeat(5,minmax(0,1fr))}}
 @media(max-width:650px){.madness-top,.week-hero-strip,.day-grid{grid-template-columns:1fr}.mission-zone{grid-template-columns:1fr}.lesson-art-rail{float:none;width:min(100%,240px);margin:0 0 12px}.progress-track{grid-template-columns:repeat(3,minmax(0,1fr))}.image-strip{grid-template-columns:1fr}.title-glow{font-size:clamp(2.5rem,10vw,4rem)}}
+
+/* MLM11: deliberately excessive decoration, never over interactive text */
+.madness-shell{background-image:repeating-linear-gradient(45deg,#ff00c31c 0 2px,transparent 2px 9px),radial-gradient(circle at 15% 15%,#ff00c366,transparent 35%),radial-gradient(circle at 85% 70%,#00eeff55,transparent 35%);border:3px dashed #ffeb38}
+.chaos-sticker{display:inline-flex;position:static;transform:rotate(var(--r));margin:5px 7px 8px;max-width:100%;font-size:.68rem;animation:stickerBuzz 1.6s infinite alternate}
+.chaos-marquee{box-shadow:0 0 20px #faff00,0 0 0 3px #ff00d4}
+.madness-top{border:3px solid #00f5ff;box-shadow:inset 0 0 18px #ff00c8,0 0 15px #00efff;padding:6px}
+.title-zone{background:repeating-conic-gradient(from 20deg at 50% 50%,#ff00c322 0deg 12deg,#00eaff22 12deg 24deg,transparent 24deg 36deg)}
+.title-glow{text-shadow:0 2px #fff,0 5px #00dfff,0 8px #ff00b7,0 11px #7b3cff,0 14px #111,0 0 24px #00f0ff,0 0 42px #ff00cc}
+.floating-chip{border-color:#111;box-shadow:3px 3px #111,0 0 10px #ff00cf;transform:rotate(-3deg)}
+.week-tile{box-shadow:inset 0 0 0 3px #ffffff88,3px 3px #111,0 0 10px #00efff66}
+.lab-card{box-shadow:inset 0 0 0 3px #ffffff88,4px 4px #111,0 0 12px #ff00c866}
+body[data-week="1"] .lesson-stage{background:repeating-linear-gradient(135deg,#ffffff08 0 2px,transparent 2px 13px),radial-gradient(circle at 95% 10%,#a500a577,transparent 45%),linear-gradient(145deg,#12132b,#25204b);border:5px solid #ff40c6;box-shadow:0 0 0 3px #00eaff inset,0 0 22px #00ddff,6px 6px 0 #111}
+body[data-week="1"] .lesson-stage .section-label{background:#faff35;box-shadow:3px 3px #ff00bd,0 0 12px #00eaff}
+body[data-week="1"] .lesson-stage h2{text-shadow:2px 2px #a8008e}
+body[data-week="1"] .lesson-art-rail{border-color:#00eaff;box-shadow:4px 4px #ff00bd,0 0 12px #00eaff}
+body[data-week="2"] .lesson-stage{background:radial-gradient(circle at 95% 10%,#ff9f4333,transparent 40%),linear-gradient(145deg,#12132b,#25204b)}
+@media(prefers-reduced-motion:reduce){.chaos-sticker,.chaos-marquee span{animation:none}}
