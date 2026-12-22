@@ -350,9 +350,19 @@ function sectionsFor(day){
   {label:"EXIT TICKET",title:"Prove what you learned.",html:"<p class='big-prompt'>"+day.exit+"</p><div class='work-box'><b>Materials:</b> "+day.materials+"</div>"}
  ];
 }
+const lessonAlerts=[
+["⚠ GENERATION.EXE NOT RESPONDING","CONFIDENCE: 999% / EVIDENCE: ???","429 TOO MANY REQUESTS","EXTRA LEGS ENABLED","SOURCE: TRUST ME BRO","404: RESTRAINT NOT FOUND"],
+["TRAINING IN PROGRESS","WARNING: TEST DATA LOCKED","OVERFITTING RISK","ACCURACY ≠ CONFIDENCE"],
+["DIAGNOSTIC MODE","BIAS AUDIT REQUIRED","LABEL MISMATCH"],
+["HUMAN REVIEW ACTIVE","VERIFY BEFORE APPROVAL"],
+["DATA QUALITY CHECK","REVIEW MISSING VALUES"],
+["GRAPH AUDIT • CHECK AXES"],
+["Human review • Evidence required"]
+];
 function renderLesson(){
  const day=weeks[currentWeek].days[currentDay], secs=sectionsFor(day), sec=secs[currentSection];
  $("#lessonDate").textContent=day.date;$("#lessonTopic").textContent=day.topic;$("#sectionLabel").textContent=sec.label;$("#lessonTitle").textContent=sec.title;$("#lessonContent").innerHTML=sec.html;
+ $("#lessonOverload").innerHTML=lessonAlerts[currentWeek].map(t=>"<span>"+t+"</span>").join("");
  $("#sectionCount").textContent=(currentSection+1)+" / "+secs.length;
  const track=$("#progressTrack");track.innerHTML="";
  secs.forEach((s,i)=>{const b=document.createElement("button");b.className="progress-step"+(i===currentSection?" active":i<currentSection?" complete":"");b.innerHTML="<span>"+(sectionMeta[i]?.[0]||"•")+"</span>"+(sectionMeta[i]?.[1]||s.label);b.onclick=()=>{currentSection=i;renderLesson()};track.appendChild(b)});
@@ -412,6 +422,16 @@ $("#timerStartBtn").onclick=()=>{if(timerInterval){clearInterval(timerInterval);
 
 document.addEventListener("keydown",e=>{if(e.key==="ArrowRight"&&$("#lessonScreen").classList.contains("active"))$("#nextSectionBtn").click();if(e.key==="ArrowLeft"&&$("#lessonScreen").classList.contains("active"))$("#prevSectionBtn").click();if(e.key.toLowerCase()==="t")$("#teacherBtn").click();if(e.key.toLowerCase()==="f")$("#presentBtn").click()});
 
+function buildVocabulary(){
+ const seen=new Set();
+ $("#unitVocab").innerHTML=weeks.map(w=>{
+ const terms=[];
+ w.days.forEach(d=>d.vocab.forEach(v=>{const key=v[0].trim().toLowerCase();if(!seen.has(key)){seen.add(key);terms.push(v)}}));
+ return "<section class='unit-vocab-group'><h3>Week "+w.num+" • "+w.name+"</h3><dl>"+terms.map(v=>"<dt>"+v[0]+"</dt><dd>"+v[1]+"</dd>").join("")+"</dl></section>";
+ }).join("");
+}
+$("#vocabBtn").onclick=()=>{buildVocabulary();show("#vocabScreen")};
+$("#vocabHomeBtn").onclick=()=>show("#homeScreen");
 buildHome();
 setWorld(0);
 bindWeekJumpButtons();
