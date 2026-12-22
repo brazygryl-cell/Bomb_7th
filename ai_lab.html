@@ -3,227 +3,124 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>AI LAB: Train It. Test It. Trust It?</title>
-  <link rel="stylesheet" href="ai_lab.css?v=2">
+  <title>AI Lab • Train It. Test It. Trust It?</title>
+  <link rel="stylesheet" href="ai_lab.css?v=3">
 </head>
 <body>
-  <div class="screen-chaos" aria-hidden="true"><span class="float f1">🤖</span><span class="float f2">📊</span><span class="float f3">⚡</span><span class="float f4">🧠</span><span class="float f5">💾</span><span class="float f6">🕵️</span></div>
-  <div class="live-ticker" id="liveTicker">MODEL BOOTING...</div>
-  <div class="noise"></div>
-  <header class="lab-topbar">
+  <header class="topbar">
     <div>
       <p class="eyebrow">MS. CJ • 7TH GRADE COMPUTER LITERACY</p>
-      <h1>AI LAB <span>// TRAIN IT. TEST IT. TRUST IT?</span></h1>
+      <h1>AI LAB <span>Train It. Test It. Trust It?</span></h1>
     </div>
     <div class="top-actions">
-      <a class="home-btn" href="index.html">← CIRCUIT LAB</a>
+      <a href="index.html">← CIRCUIT LAB</a>
       <button id="fullscreenBtn">⛶ PRESENT</button>
     </div>
   </header>
 
   <main>
-    <section class="hero">
+    <section class="home-hero">
       <div class="hero-copy">
-        <p class="kicker">NEW UNIT // AI + MACHINE LEARNING + DATA</p>
-        <h2>YOU ARE THE ALGORITHM.</h2>
-        <p>Before a computer can “learn,” somebody has to give it data, examples, rules, and a way to test whether it actually works.</p>
-        <div class="hero-badges" id="heroBadges">
-          <span>🧠 HUMAN AI</span>
-          <span>🗂 TRAINING DATA</span>
-          <span>🚑 MODEL ER</span>
-          <span>📊 DATA DETECTIVES</span>
-          <span>🕵️ GRAPH CRIME</span>
+        <p class="kicker">AI + MACHINE LEARNING + DATA VISUALIZATION</p>
+        <h2>AI CAN LOOK CONFIDENT… AND STILL BE WRONG.</h2>
+        <p class="hero-text">This unit is about learning how AI uses data, where it messes up, how graphs can mislead us, and how to test a “smart” system instead of automatically trusting it.</p>
+        <div class="unit-path">
+          <span>1 TRAIN</span><b>→</b><span>2 TEST</span><b>→</b><span>3 CHECK DATA</span><b>→</b><span>4 VISUALIZE</span><b>→</b><span>5 QUESTION IT</span>
         </div>
       </div>
-      <div class="lab-meter">
-        <span>MODEL STATUS</span>
-        <strong id="modelStatus">UNTRAINED</strong>
-        <div class="meter"><i id="meterFill"></i></div>
-        <small id="meterText">Complete challenges to increase model confidence.</small>
+
+      <div class="ai-fail-card">
+        <img src="images/ai_lab_genai_fail.webp" alt="Generated AI classroom image with intentionally strange details">
+        <div class="fail-overlay">
+          <p class="kicker">GEN-AI CHECK</p>
+          <h3>WHAT LOOKS WRONG?</h3>
+          <p>Find at least <b>3 weird, impossible, or misleading details</b>. This image was generated on purpose for our unit.</p>
+          <button id="revealFailBtn">REVEAL WHY THIS MATTERS</button>
+          <div id="failReveal" class="fail-reveal hidden">AI can produce polished-looking output without actually “knowing” whether every detail makes sense. Looking professional is not the same as being accurate.</div>
+        </div>
       </div>
     </section>
 
-    <section class="pulse-board">
-      <div class="pulse-card"><span>LIVE SIGNAL</span><strong id="pulseSignal">TRAINING DATA DETECTED</strong></div>
-      <div class="pulse-card"><span>ACTIVE TASK</span><strong id="pulseTask">CLASSIFY SOMETHING</strong></div>
-      <div class="pulse-card"><span>ALERT LEVEL</span><strong id="pulseAlert">LOW CHAOS</strong></div>
-      <div class="pulse-card"><span>MODEL MOOD</span><strong id="pulseMood">CONFUSED 🤨</strong></div>
+    <section class="unit-dashboard">
+      <div class="dashboard-card"><span>UNIT LENGTH</span><strong>6 WEEKS</strong></div>
+      <div class="dashboard-card"><span>MAIN MODE</span><strong>HANDS-ON</strong></div>
+      <div class="dashboard-card"><span>FINAL PROJECT</span><strong>AI BOOTH</strong></div>
+      <div class="dashboard-card"><span>RULE #1</span><strong>QUESTION THE OUTPUT</strong></div>
     </section>
 
-    <nav class="unit-nav">
-      <button data-jump="#roadmap">UNIT MAP</button>
-      <button data-jump="#humanAI">HUMAN AI</button>
-      <button data-jump="#modelER">MODEL ER</button>
-      <button data-jump="#dataLab">DATA LAB</button>
-      <button data-jump="#graphCrime">GRAPH CRIME</button>
-      <button data-jump="#finalProject">FINAL PROJECT</button>
-    </nav>
-
-    <section id="roadmap" class="panel">
-      <div class="section-head">
+    <section class="lesson-browser">
+      <div class="browser-head">
         <div>
-          <p class="kicker">6-WEEK MISSION MAP</p>
-          <h2>TOUCH IT → SORT IT → TEST IT → GRAPH IT → BUILD IT</h2>
+          <p class="kicker">DAILY LESSONS</p>
+          <h2>CLICK A WEEK → CLICK A DAY</h2>
         </div>
-        <span class="stamp">HANDS-ON FIRST</span>
+        <div class="progress-chip" id="weekLabel">WEEK 1 • AI IS NOT MAGIC</div>
       </div>
-      <div class="week-grid">
-        <article><span>WEEK 1</span><h3>Human AI</h3><p>Sort mystery cards, discover hidden rules, and become a classifier.</p><b>Mission: Crack the Pattern</b></article>
-        <article><span>WEEK 2</span><h3>Train the Model</h3><p>Create training cards for another team. Then test whether they actually learned your pattern.</p><b>Mission: Beat the Test Set</b></article>
-        <article><span>WEEK 3</span><h3>Model ER</h3><p>Diagnose biased, incomplete, or badly labeled datasets and repair the “sick” AI.</p><b>Mission: Save the Model</b></article>
-        <article><span>WEEK 4</span><h3>Data Detective</h3><p>Collect class data, clean mistakes, calculate patterns, and decide what the evidence really says.</p><b>Mission: Find the Signal</b></article>
-        <article><span>WEEK 5</span><h3>Graph Crime Scene</h3><p>Investigate misleading graphs and rebuild them so the data tells the truth.</p><b>Mission: Fix the Evidence</b></article>
-        <article><span>WEEK 6</span><h3>Build an AI Booth</h3><p>Design an interactive recommendation or classification system and defend its data.</p><b>Mission: Launch the Model</b></article>
+
+      <div class="week-tabs" id="weekTabs">
+        <button class="week-tab active" data-week="1">WEEK 1</button>
+        <button class="week-tab" data-week="2">WEEK 2</button>
+        <button class="week-tab" data-week="3">WEEK 3</button>
+        <button class="week-tab" data-week="4">WEEK 4</button>
+        <button class="week-tab" data-week="5">WEEK 5</button>
+        <button class="week-tab" data-week="6">WEEK 6</button>
+      </div>
+
+      <div class="day-grid" id="dayGrid"></div>
+
+      <section class="day-deck" id="dayDeck">
+        <div class="day-title-row">
+          <div>
+            <p class="kicker" id="dayDate">MONDAY</p>
+            <h2 id="dayTitle">AI OR NOT?</h2>
+            <p id="dayGoal" class="day-goal"></p>
+          </div>
+          <div class="day-badge" id="dayBadge">DAY 1</div>
+        </div>
+
+        <div class="lesson-flow">
+          <article class="lesson-card bell"><span>🔔 BELL RINGER</span><p id="bellRinger"></p></article>
+          <article class="lesson-card ido"><span>I DO</span><p id="iDo"></p></article>
+          <article class="lesson-card wedo"><span>WE DO</span><p id="weDo"></p></article>
+          <article class="lesson-card youdo"><span>YOU DO • HANDS-ON</span><p id="youDo"></p></article>
+          <article class="lesson-card cfu"><span>✅ CFU</span><p id="cfu"></p></article>
+          <article class="lesson-card exit"><span>🚪 EXIT TICKET</span><p id="exitTicket"></p></article>
+        </div>
+
+        <div class="hands-on-strip">
+          <b>MATERIALS / SETUP:</b>
+          <span id="materials"></span>
+        </div>
+      </section>
+    </section>
+
+    <section class="unit-map">
+      <div class="section-head">
+        <div><p class="kicker">THE BIG PICTURE</p><h2>WHAT EACH WEEK IS BUILDING TOWARD</h2></div>
+      </div>
+      <div class="map-grid">
+        <article><b>W1</b><h3>AI Is Not Magic</h3><p>Human classifiers, features, labels, predictions.</p></article>
+        <article><b>W2</b><h3>Train the Model</h3><p>Training vs. testing data and accuracy.</p></article>
+        <article><b>W3</b><h3>Model ER</h3><p>Bias, bad labels, missing data, unfair predictions.</p></article>
+        <article><b>W4</b><h3>Data Detective</h3><p>Collect, clean, organize, calculate, interpret.</p></article>
+        <article><b>W5</b><h3>Graph Crime Scene</h3><p>Choose good visuals and expose misleading ones.</p></article>
+        <article><b>W6</b><h3>AI Booth</h3><p>Build and demo a recommendation/classification system.</p></article>
       </div>
     </section>
 
-    <section id="humanAI" class="panel challenge-panel">
-      <div class="section-head">
-        <div><p class="kicker">TRAINING ZONE</p><h2>HUMAN AI: CRACK THE CLASSIFIER</h2></div>
-        <span class="mission-chip">LIVE MINI LAB</span>
+    <section class="final-project">
+      <div>
+        <p class="kicker">FINAL PROJECT</p>
+        <h2>BUILD AN AI BOOTH</h2>
+        <p>Teams create an interactive smart system classmates can test. It must use training data, features, test examples, an accuracy check, two data visualizations, and a bias/error warning.</p>
       </div>
-      <p class="big-copy">Study the labeled examples. Figure out the hidden pattern. Then classify the mystery creature.</p>
-
-      <div class="training-board">
-        <div class="training-card safe"><span>TRAINING</span><div class="creature">🦋</div><b>SAFE</b><small>Wings • small • no horns</small></div>
-        <div class="training-card danger"><span>TRAINING</span><div class="creature">🐲</div><b>DANGER</b><small>Wings • horns • large</small></div>
-        <div class="training-card safe"><span>TRAINING</span><div class="creature">🐸</div><b>SAFE</b><small>No wings • small • no horns</small></div>
-        <div class="training-card danger"><span>TRAINING</span><div class="creature">🦬</div><b>DANGER</b><small>No wings • horns • large</small></div>
-      </div>
-
-      <div class="mystery-box">
-        <div>
-          <p class="kicker">TEST DATA</p>
-          <div class="mystery-creature">🦌</div>
-          <h3>Wings: NO • Horns: YES • Size: MEDIUM</h3>
-          <p>Based only on the training examples, what would your model predict?</p>
-        </div>
-        <div class="choice-stack">
-          <button class="predict-btn" data-predict="safe">✅ SAFE</button>
-          <button class="predict-btn" data-predict="danger">⚠️ DANGER</button>
-          <div id="predictionResult" class="result-box">Choose a prediction.</div>
-        </div>
-      </div>
-
-      <div class="teacher-prompt">
-        <b>MS. CJ PAUSE:</b> “Okay… but what if all of our horned examples were large? Did the model actually learn that horns matter, or are we guessing?”
-      </div>
-    </section>
-
-    <section id="modelER" class="panel">
-      <div class="section-head">
-        <div><p class="kicker">MODEL ER // EMERGENCY CASE FILE</p><h2>THE AI IS MAKING BAD DECISIONS.</h2></div>
-        <span class="stamp danger-stamp">DIAGNOSE IT</span>
-      </div>
-      <div class="case-file">
-        <div class="case-title">
-          <span>CASE #203</span>
-          <h3>“The model says everyone who wears glasses is good at math.”</h3>
-        </div>
-        <div class="data-cards">
-          <div>👓 Student A<br><b>High Score</b></div>
-          <div>👓 Student B<br><b>High Score</b></div>
-          <div>👓 Student C<br><b>High Score</b></div>
-          <div>👓 Student D<br><b>High Score</b></div>
-          <div>❓ No other examples</div>
-        </div>
-        <div class="diagnosis-grid">
-          <button class="diagnosis" data-answer="wrong">The computer is broken.</button>
-          <button class="diagnosis" data-answer="right">The training data is too small and biased.</button>
-          <button class="diagnosis" data-answer="wrong">Glasses cause higher scores.</button>
-          <button class="diagnosis" data-answer="wrong">The graph needs more colors.</button>
-        </div>
-        <div id="diagnosisResult" class="result-box">Select the best diagnosis.</div>
-      </div>
-    </section>
-
-    <section id="dataLab" class="panel">
-      <div class="section-head">
-        <div><p class="kicker">DATA DETECTIVE LAB</p><h2>RAW DATA IS MESSY. CLEAN IT.</h2></div>
-        <span class="mission-chip">CLASSROOM MISSION</span>
-      </div>
-      <div class="lab-columns">
-        <article class="task-card">
-          <span>STEP 1</span><h3>COLLECT</h3>
-          <p>Pick one harmless class question:</p>
-          <ul><li>Favorite game genre</li><li>Music vs. silence while working</li><li>Preferred project type</li><li>Best school lunch category</li></ul>
-        </article>
-        <article class="task-card">
-          <span>STEP 2</span><h3>CLEAN</h3>
-          <p>Find duplicates, blanks, inconsistent spellings, impossible values, and responses that do not fit the question.</p>
-        </article>
-        <article class="task-card">
-          <span>STEP 3</span><h3>ANALYZE</h3>
-          <p>Calculate totals, percentages, most common responses, and any patterns you notice.</p>
-        </article>
-        <article class="task-card">
-          <span>STEP 4</span><h3>VISUALIZE</h3>
-          <p>Choose a graph that actually fits the type of data instead of picking one because it looks cool.</p>
-        </article>
-      </div>
-      <div class="data-vault">
-        <b>DATA VAULT RULE:</b> “If the data is wrong, your graph can be beautiful and your conclusion can still be wrong.”
-      </div>
-    </section>
-
-    <section id="graphCrime" class="panel challenge-panel">
-      <div class="section-head">
-        <div><p class="kicker">GRAPH CRIME SCENE</p><h2>WHAT'S WRONG WITH THIS GRAPH?</h2></div>
-        <span class="stamp">CASE OPEN</span>
-      </div>
-      <div class="crime-scene">
-        <div class="fake-chart">
-          <h3>STUDENTS WHO LIKE CODING</h3>
-          <div class="axis-label">100</div>
-          <div class="bar-row"><span>Class A</span><i style="height:72%"></i><b>98</b></div>
-          <div class="bar-row"><span>Class B</span><i style="height:28%"></i><b>96</b></div>
-          <div class="cropped-axis">Y-AXIS STARTS AT 95 😭</div>
-        </div>
-        <div class="crime-options">
-          <p>Choose the crime:</p>
-          <button class="crime-choice" data-crime="wrong">The bars should be purple.</button>
-          <button class="crime-choice" data-crime="right">The y-axis is cropped, making a 2-point difference look huge.</button>
-          <button class="crime-choice" data-crime="wrong">Bar charts cannot use percentages.</button>
-          <button class="crime-choice" data-crime="wrong">Class B needs more students.</button>
-          <div id="crimeResult" class="result-box">Investigate the evidence.</div>
-        </div>
-      </div>
-    </section>
-
-    <section id="finalProject" class="panel final-project">
-      <div class="section-head">
-        <div><p class="kicker">FINAL MISSION</p><h2>BUILD AN AI BOOTH</h2></div>
-        <span class="stamp launch">TECH EXPO</span>
-      </div>
-      <p class="big-copy">Your group will create an interactive “smart system” that classmates can actually test.</p>
-      <div class="booth-grid">
-        <article><div>🎮</div><h3>Game Match AI</h3><p>Recommend a game type using player preferences.</p></article>
-        <article><div>🐶</div><h3>Pet Match AI</h3><p>Match a fictional family with a pet using lifestyle features.</p></article>
-        <article><div>🎬</div><h3>Movie Mood AI</h3><p>Use mood and genre preferences to recommend a movie category.</p></article>
-        <article><div>📨</div><h3>Spam Detector</h3><p>Classify fictional messages as spam or not spam.</p></article>
-        <article><div>🌦️</div><h3>Weather Outfit AI</h3><p>Recommend clothing based on temperature, rain, and wind.</p></article>
-        <article><div>🎧</div><h3>Music Match AI</h3><p>Classify songs by mood, tempo, and genre.</p></article>
-      </div>
-
-      <div class="project-requirements">
-        <h3>YOUR BOOTH MUST SHOW:</h3>
-        <div class="req-grid">
-          <span>1. Problem</span><span>2. Training Data</span><span>3. Features + Labels</span><span>4. Test Data</span>
-          <span>5. Accuracy</span><span>6. Two Visualizations</span><span>7. Bias / Error Warning</span><span>8. Live Demo</span>
-        </div>
-      </div>
-
-      <div class="expo-flow">
-        <b>VISITOR FLOW:</b>
-        <span>ANSWER QUESTIONS</span><i>→</i><span>MODEL PREDICTS</span><i>→</i><span>CHECK RESULT</span><i>→</i><span>RATE THE MODEL</span>
+      <div class="project-examples">
+        <span>🎮 Game Match</span><span>🐶 Pet Match</span><span>🎬 Movie Mood</span><span>📨 Spam Detector</span><span>🌦️ Outfit AI</span><span>🎧 Music Match</span>
       </div>
     </section>
   </main>
 
-  <footer>
-    <b>MS. CJ // AI LAB</b>
-    <span>Train it. Test it. Question it.</span>
-  </footer>
-  <script src="ai_lab.js?v=2"></script>
+  <footer><b>MS. CJ • AI LAB</b><span>Train it. Test it. Question it.</span></footer>
+  <script src="ai_lab.js?v=3"></script>
 </body>
 </html>
