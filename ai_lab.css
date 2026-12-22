@@ -367,3 +367,13 @@ body[data-week="1"] .lesson-stage{background-image:repeating-linear-gradient(0de
 body[data-week="1"] .lesson-stage .section-label{box-shadow:4px 4px #ff00bd,0 0 15px #00eaff}
 @media(max-width:650px){#homeScreen .chaos-sticker,#homeScreen .micro-window{position:static;display:inline-block;width:auto;margin:3px}#homeScreen .title-zone{min-height:0}}
 @media(prefers-reduced-motion:reduce){#homeScreen .title-glow{animation:none}}
+
+/* MLM14: temporary text-only artwork slots and substantial instructional notes */
+.image-strip,.slop-collage,.week-visual-frame,.lesson-art-rail{display:none!important}
+.week-hero-strip{grid-template-columns:1fr!important}
+#homeScreen .mascot-frame{background:repeating-linear-gradient(135deg,#170025 0 15px,#39005b 15px 30px);display:grid;place-items:center}
+#homeScreen .mascot-frame:before{content:"⚠ AI OUTPUT UNDER REVIEW";font-size:clamp(1.3rem,3vw,2.6rem);font-weight:1000;text-align:center;color:#faff35;text-shadow:3px 3px #ff00c8;padding:30px}
+.teacher-notes{padding:18px 22px;margin:12px 0 24px;border:3px solid var(--world);border-left-width:9px;background:#fff;color:#171721;border-radius:10px}
+.teacher-notes h3{margin:0 0 8px;font-size:1.2rem;text-transform:uppercase;letter-spacing:.04em}
+.teacher-notes p{font-size:clamp(1.05rem,1.7vw,1.4rem);line-height:1.65;margin:0}
+body[data-week="1"] .teacher-notes{box-shadow:4px 4px #ff00bd,0 0 12px #00eaff}
