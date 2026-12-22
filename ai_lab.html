@@ -4,9 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>AI LAB: Train It. Test It. Trust It?</title>
-  <link rel="stylesheet" href="ai_lab.css?v=1">
+  <link rel="stylesheet" href="ai_lab.css?v=2">
 </head>
 <body>
+  <div class="screen-chaos" aria-hidden="true"><span class="float f1">🤖</span><span class="float f2">📊</span><span class="float f3">⚡</span><span class="float f4">🧠</span><span class="float f5">💾</span><span class="float f6">🕵️</span></div>
+  <div class="live-ticker" id="liveTicker">MODEL BOOTING...</div>
   <div class="noise"></div>
   <header class="lab-topbar">
     <div>
@@ -25,7 +27,7 @@
         <p class="kicker">NEW UNIT // AI + MACHINE LEARNING + DATA</p>
         <h2>YOU ARE THE ALGORITHM.</h2>
         <p>Before a computer can “learn,” somebody has to give it data, examples, rules, and a way to test whether it actually works.</p>
-        <div class="hero-badges">
+        <div class="hero-badges" id="heroBadges">
           <span>🧠 HUMAN AI</span>
           <span>🗂 TRAINING DATA</span>
           <span>🚑 MODEL ER</span>
@@ -39,6 +41,13 @@
         <div class="meter"><i id="meterFill"></i></div>
         <small id="meterText">Complete challenges to increase model confidence.</small>
       </div>
+    </section>
+
+    <section class="pulse-board">
+      <div class="pulse-card"><span>LIVE SIGNAL</span><strong id="pulseSignal">TRAINING DATA DETECTED</strong></div>
+      <div class="pulse-card"><span>ACTIVE TASK</span><strong id="pulseTask">CLASSIFY SOMETHING</strong></div>
+      <div class="pulse-card"><span>ALERT LEVEL</span><strong id="pulseAlert">LOW CHAOS</strong></div>
+      <div class="pulse-card"><span>MODEL MOOD</span><strong id="pulseMood">CONFUSED 🤨</strong></div>
     </section>
 
     <nav class="unit-nav">
@@ -215,6 +224,6 @@
     <b>MS. CJ // AI LAB</b>
     <span>Train it. Test it. Question it.</span>
   </footer>
-  <script src="ai_lab.js?v=1"></script>
+  <script src="ai_lab.js?v=2"></script>
 </body>
 </html>
