@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#111321">
   <title>Machine Learning Madness • Ms. CJ</title>
-  <link rel="stylesheet" href="ai_lab.css?v=mlm1">
+  <link rel="stylesheet" href="ai_lab.css?v=mlm2">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to lesson</a>
@@ -24,53 +24,102 @@
 
   <main id="main">
     <section class="screen active" id="homeScreen">
-      <div class="hero">
-        <div class="hero-copy">
-          <p class="eyebrow">AI LAB // QUESTION EVERYTHING</p>
-          <h1>Machine Learning Madness.</h1>
-          <p class="hero-lede">Train it. Test it. Graph it. Break it. Fix it. Then decide whether the model deserves your trust.</p>
-          <div class="hero-actions">
-            <button class="primary-btn" id="enterLabBtn">ENTER THE LAB <span>→</span></button>
-            <button class="secondary-btn" id="todayBtn">OPEN WEEK 1 • MONDAY</button>
-          </div>
-          <div class="promise-row">
-            <span>DATA BEFORE HYPE</span><span>TEST BEFORE TRUST</span><span>HUMANS STAY IN CHARGE</span>
-          </div>
+      <section class="madness-shell">
+        <div class="madness-top">
+          <aside class="mascot-zone">
+            <div class="mascot-frame ai-stage week-art-1" id="aiStage" aria-label="Intentionally flawed AI-generated classroom image">
+              <img src="images/ai_lab_genai_fail.webp" alt="Intentionally flawed AI-generated classroom scene">
+              <div class="scan-line"></div>
+              <div class="error-tag tag-one">WHY 6 FINGERS?</div>
+              <div class="error-tag tag-two">FAKE TEXT!</div>
+              <div class="error-tag tag-three">GRAPH = ???</div>
+            </div>
+            <div class="sticky-note">MEET GEN-AI V1.0<br><b>I CAN BE WRONG!</b></div>
+          </aside>
+
+          <section class="title-zone">
+            <div class="title-glow">MACHINE<br>LEARNING<br><span>MADNESS</span></div>
+            <div class="brush-subtitle">Train It. Test It. Trust It?</div>
+            <p class="title-deck">AI • MACHINE LEARNING • DATA • VISUALIZATION</p>
+            <div class="hero-actions compact-actions">
+              <button class="primary-btn" id="enterLabBtn">ENTER THE LAB →</button>
+              <button class="secondary-btn" id="todayBtn">OPEN TODAY'S LESSON</button>
+            </div>
+          </section>
+
+          <aside class="mission-zone">
+            <div class="neon-panel mission-panel">
+              <h3>◎ UNIT MISSION</h3>
+              <label>☑ See how AI learns from data</label>
+              <label>☑ Train + test a model</label>
+              <label>☑ Catch bias + bad labels</label>
+              <label>☑ Expose misleading graphs</label>
+              <label>☑ Build something worth trusting</label>
+            </div>
+            <div class="neon-panel output-panel">
+              <h3>◉ AI OUTPUT EXAMPLE</h3>
+              <div class="fake-screen">
+                <small>AI PREDICTION:</small>
+                <strong>Tomorrow will be<br>90°F AND SNOWY.</strong>
+                <span>❄ ☀</span>
+                <b class="wrong-stamp">WRONG!</b>
+              </div>
+              <p>What's the problem?</p>
+              <label>□ Bad or mixed data</label>
+              <label>□ Not enough examples</label>
+              <label>□ Model can make mistakes</label>
+            </div>
+          </aside>
         </div>
 
-        <div class="ai-stage week-art-1" id="aiStage" aria-label="AI image critique display">
-          <img src="images/ai_lab_genai_fail.webp" alt="Intentionally flawed AI-generated classroom image">
-          <div class="scan-line"></div>
-          <div class="error-tag tag-one">ANATOMY?</div>
-          <div class="error-tag tag-two">TEXT ≠ LANGUAGE</div>
-          <div class="error-tag tag-three">GRAPH LOOKS SMART...</div>
-          <div class="ai-caption">
-            <span id="artWeek">WEEK 1 VISUAL</span>
-            <strong id="artTitle">Generated Fast. Checked Never.</strong>
-            <small id="artSubtitle">Spot what looks polished before you decide whether it makes sense.</small>
+        <section class="weekly-nav-panel">
+          <div class="panel-ribbon"><span>▣ WEEKLY NAVIGATION</span><small>Click a week to open its days, bell ringers, and labs.</small></div>
+          <div class="weekly-nav-grid">
+            <button data-week-jump="0" class="week-tile w1"><span>WEEK 1</span><b>AI OR NOT?</b><small>Human classifier</small></button>
+            <button data-week-jump="1" class="week-tile w2"><span>WEEK 2</span><b>TRAIN IT</b><small>Accuracy + testing</small></button>
+            <button data-week-jump="2" class="week-tile w3"><span>WEEK 3</span><b>MODEL ER</b><small>Bias + bad data</small></button>
+            <button data-week-jump="3" class="week-tile w4"><span>WEEK 4</span><b>HUMAN LOOP</b><small>Revise + verify</small></button>
+            <button data-week-jump="4" class="week-tile w5"><span>WEEK 5</span><b>DATA DETECTIVE</b><small>Collect + analyze</small></button>
+            <button data-week-jump="5" class="week-tile w6"><span>WEEK 6</span><b>GRAPH CRIME</b><small>Spot the lie</small></button>
+            <button data-week-jump="6" class="week-tile w7"><span>WEEK 7</span><b>AI EXPO</b><small>Build + defend</small></button>
           </div>
-        </div>
-      </div>
+        </section>
 
-      <section class="unit-dashboard">
-        <article class="dashboard-card eq-card"><span>ESSENTIAL QUESTION</span><strong>How can we tell when an AI system is useful, misleading, biased, or just confidently wrong?</strong></article>
-        <article class="dashboard-card"><span>FINAL PROJECT</span><strong>Build an AI Booth</strong><small>Training data • test set • accuracy • two visualizations • bias audit • live demo</small></article>
-        <article class="dashboard-card"><span>YOU WILL DO MATH</span><strong>Accuracy + Percentages</strong><small>No “the AI did it” excuses. You will prove what the model did.</small></article>
-        <article class="dashboard-card"><span>YOU WILL DEFEND</span><strong>Your Decisions</strong><small>Every chart, feature, label, and conclusion needs evidence.</small></article>
+        <section class="labs-board">
+          <div class="labs-heading"><span>⚗ THE LABS</span><small>Every major idea becomes something you physically do, test, calculate, or defend.</small></div>
+          <div class="lab-card-grid">
+            <button data-week-jump="0" class="lab-card lc1"><i>01</i><h3>HUMAN AI</h3><div class="mini-art">CARDS → RULE → PREDICTION</div><p>You are the classifier. Sort, infer the rule, and get tested on unseen examples.</p><b>START LAB ▶</b></button>
+            <button data-week-jump="1" class="lab-card lc2"><i>02</i><h3>TRAIN THE MODEL</h3><div class="mini-art">TRAIN ≠ TEST</div><p>Build training data, lock a test set, calculate accuracy, then try to break the rule.</p><b>START LAB ▶</b></button>
+            <button data-week-jump="2" class="lab-card lc3"><i>03</i><h3>MODEL ER</h3><div class="mini-art">BIAS • LABELS • FEATURES</div><p>This model is sick. Diagnose the data problem and write an evidence-based repair plan.</p><b>START LAB ▶</b></button>
+            <button data-week-jump="4" class="lab-card lc4"><i>04</i><h3>DATA DETECTIVE</h3><div class="mini-art">COLLECT → CLEAN → PROVE</div><p>Collect class data, clean the mess, calculate percentages, and defend your claims.</p><b>START LAB ▶</b></button>
+            <button data-week-jump="5" class="lab-card lc5"><i>05</i><h3>GRAPH CRIME</h3><div class="mini-art">AXIS • SCALE • CHERRY-PICK</div><p>Investigate graphs designed to mislead you and rebuild them correctly.</p><b>START LAB ▶</b></button>
+            <button data-week-jump="6" class="lab-card lc6"><i>06</i><h3>AI BOOTH</h3><div class="mini-art">BUILD • TEST • DEFEND</div><p>Create a working smart system with data, visualizations, accuracy, and limitations.</p><b>START LAB ▶</b></button>
+          </div>
+        </section>
+
+        <section class="bottom-command-strip">
+          <div class="progress-console">
+            <span>◎ UNIT PROGRESS</span>
+            <div class="progress-dots"><b>1</b><i></i><b>2</b><i></i><b>3</b><i></i><b>4</b><i></i><b>5</b><i></i><b>6</b><i></i><b>7</b></div>
+          </div>
+          <button class="utility-btn" data-week-jump="0">▤ KEY VOCAB</button>
+          <button class="utility-btn" id="teacherShortcut">▣ RESOURCES</button>
+          <button class="final-project-cta" data-week-jump="6">▶ FINAL PROJECT: BUILD YOUR AI BOOTH</button>
+        </section>
+
+        <section class="evolution-panel">
+          <div>
+            <p class="eyebrow">THE WEBSITE ITSELF IS PART OF THE LESSON</p>
+            <h2>AI SLOP → HUMAN JUDGMENT</h2>
+            <p>Week 1 is deliberately over-generated, oversaturated, and ridiculous. Every week, the design gets cleaner as students learn to critique, edit, verify, and make stronger human decisions.</p>
+          </div>
+          <div class="arc-track">
+            <span class="arc-w1">W1<br>CHAOS</span><i></i><span class="arc-w2">W2<br>TRAIN</span><i></i><span class="arc-w3">W3<br>BIAS</span><i></i><span class="arc-w4">W4<br>REVISE</span><i></i><span class="arc-w5">W5<br>DATA</span><i></i><span class="arc-w6">W6<br>DESIGN</span><i></i><span class="arc-w7">W7<br>HUMAN</span>
+          </div>
+        </section>
+
+        <div id="worldPreview" class="hidden-world-preview"></div>
       </section>
-
-      <section class="visual-arc">
-        <div>
-          <p class="eyebrow">THE WEBSITE CHANGES WITH YOU</p>
-          <h2>From AI Slop → Human Judgment</h2>
-          <p>Early weeks look intentionally over-generated and messy. As the class learns to critique data and output, the site becomes cleaner, calmer, and more human-directed.</p>
-        </div>
-        <div class="arc-track">
-          <span class="arc-w1">W1<br>CHAOS</span><i></i><span class="arc-w2">W2<br>TRAIN</span><i></i><span class="arc-w3">W3<br>BIAS</span><i></i><span class="arc-w4">W4<br>REVISE</span><i></i><span class="arc-w5">W5<br>DATA</span><i></i><span class="arc-w6">W6<br>DESIGN</span><i></i><span class="arc-w7">W7<br>HUMAN</span>
-        </div>
-      </section>
-
-      <div class="world-preview" id="worldPreview"></div>
     </section>
 
     <section class="screen" id="mapScreen">
@@ -133,6 +182,6 @@
   </div>
 
   <div class="live-region" id="liveRegion" aria-live="polite"></div>
-  <script src="ai_lab.js?v=mlm1"></script>
+  <script src="ai_lab.js?v=mlm2"></script>
 </body>
 </html>
