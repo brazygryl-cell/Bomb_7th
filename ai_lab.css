@@ -33,3 +33,12 @@ main{width:min(1180px,92vw);margin:auto;padding:28px 0 60px}
 footer{display:flex;justify-content:space-between;padding:22px 5vw;background:var(--ink);color:white;border-top:5px solid var(--yellow)}
 @media(max-width:900px){.home-hero{grid-template-columns:1fr}.unit-dashboard{grid-template-columns:repeat(2,1fr)}.week-tabs{grid-template-columns:repeat(3,1fr)}.day-grid{grid-template-columns:repeat(2,1fr)}.lesson-flow,.map-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:600px){.topbar,.browser-head,.day-title-row{flex-direction:column}.unit-dashboard,.week-tabs,.day-grid,.lesson-flow,.map-grid{grid-template-columns:1fr}.ai-fail-card img{min-height:320px}}
+
+.fail-actions{display:grid;grid-template-columns:repeat(2,1fr);gap:7px;margin:10px 0}
+.fail-check{padding:8px;border:2px solid var(--ink);border-radius:8px;background:white;font-weight:900;cursor:pointer}
+.fail-check:hover,.fail-check.active{background:var(--yellow);transform:translateY(-1px)}
+.fail-hint{min-height:42px;padding:9px;border:2px dashed var(--ink);border-radius:8px;background:#f6f6ff;font-size:.9rem;font-weight:800;margin-bottom:9px}
+.lesson-launch{display:flex;justify-content:space-between;gap:15px;align-items:center;margin-bottom:18px;padding:13px 15px;border:3px solid var(--ink);border-radius:12px;background:linear-gradient(90deg,var(--pink),#fff,var(--cyan))}
+.lesson-launch span{display:block;font-size:.66rem;font-weight:950;letter-spacing:.13em}.lesson-launch b{display:block;margin-top:4px}
+.lesson-launch button{padding:10px 13px;border:3px solid var(--ink);border-radius:9px;background:var(--yellow);font-weight:950;cursor:pointer;box-shadow:3px 3px 0 var(--ink)}
+@media(max-width:600px){.lesson-launch{flex-direction:column;align-items:stretch}.fail-actions{grid-template-columns:1fr}}
