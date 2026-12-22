@@ -416,3 +416,25 @@ body[data-week="1"] .teacher-notes{box-shadow:4px 4px #ff00bd,0 0 12px #00eaff}
 #homeScreen .neon-panel{border-style:double;border-width:6px}
 @media(max-width:700px){.overload-bank{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.fake-meter i{animation:none}}
+
+/* MLM17: lesson overload fades as human oversight increases */
+.lesson-overload{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 12px;padding:6px;border:2px solid var(--world);background:#fff;color:#111}
+.lesson-overload span{padding:5px 8px;font:700 .72rem monospace}
+body[data-week="1"] .lesson-overload{background:repeating-conic-gradient(#ff00be 0% 25%,#00eaff 0% 50%) 0/14px 14px;border:4px double #faff35;box-shadow:0 0 18px #ff00c8}
+body[data-week="1"] .lesson-overload span{flex:1 1 25%;background:#141026;color:#faff35;border:2px solid #00eaff;box-shadow:3px 3px #ff00c8;transform:rotate(-.6deg)}
+body[data-week="1"] .lesson-overload span:nth-child(even){background:#ff8bd8;color:#111;transform:rotate(.6deg)}
+body[data-week="1"] .lesson-stage{border:7px double #ff40c6;box-shadow:0 0 0 4px #00eaff inset,0 0 22px #00ddff,6px 6px #111}
+body[data-week="1"] .lesson-stage h2{text-shadow:2px 2px #ff00b7,4px 4px #4125ad}
+body[data-week="1"] .progress-step{box-shadow:3px 3px #ff00c8;border-color:#00eaff}
+body[data-week="1"] .lesson-nav button{box-shadow:4px 4px #ff00c8,0 0 10px #00eaff}
+body[data-week="1"] .vocab-card,body[data-week="1"] .work-box{border-color:#ff40c6;box-shadow:3px 3px #00a8ba}
+body[data-week="2"] .lesson-overload{background:#1a1535;color:#fff;border:3px solid #ff9f43}
+body[data-week="2"] .lesson-overload span{border:1px solid #ff9f43}
+body[data-week="3"] .lesson-overload{background:#fff0a8;border-color:#111}
+body[data-week="7"] .lesson-overload{border:0;border-bottom:1px solid #aaa;padding:0;color:#555}
+#vocabScreen{background:#fff;color:#171721;padding:clamp(12px,3vw,32px);border:4px solid #171721;border-radius:16px}
+#unitVocab{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.unit-vocab-group{padding:16px;border:2px solid #171721;border-top:8px solid #926cff;border-radius:10px;min-width:0}
+.unit-vocab-group h3{margin:0 0 12px}
+.unit-vocab-group dl{margin:0}.unit-vocab-group dt{font-weight:900;margin-top:10px;color:#39246b}.unit-vocab-group dd{margin:3px 0 10px;line-height:1.45}
+@media(max-width:700px){#unitVocab{grid-template-columns:1fr}}
