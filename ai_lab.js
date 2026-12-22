@@ -86,3 +86,18 @@ $("#revealFailBtn")?.addEventListener("click",()=>$("#failReveal").classList.tog
 $("#fullscreenBtn")?.addEventListener("click",()=>document.fullscreenElement?document.exitFullscreen?.():document.documentElement.requestFullscreen?.());
 
 renderWeek();
+
+const failHints={
+  hands:"Look closely at the robot's hands and body parts. Generative AI often struggles with anatomy, counts, symmetry, and how parts connect.",
+  text:"Inspect signs, labels, screens, and tiny writing. Generated images can imitate the look of text without consistently producing meaningful words.",
+  objects:"Ask whether every object is physically possible and whether parts connect logically. AI can create an object that looks believable at first glance but makes no sense on inspection.",
+  data:"Charts can look polished while using nonsense labels, impossible scales, or meaningless patterns. A professional-looking graph is not automatically valid evidence."
+};
+$$(".fail-check").forEach(btn=>btn.addEventListener("click",()=>{
+  $$(".fail-check").forEach(b=>b.classList.toggle("active",b===btn));
+  $("#failHint").textContent=failHints[btn.dataset.fail];
+}));
+$("#jumpTodayBtn")?.addEventListener("click",()=>{
+  currentWeek=1;currentDay=0;renderWeek();
+  document.querySelector(".lesson-browser")?.scrollIntoView({behavior:"smooth",block:"start"});
+});
