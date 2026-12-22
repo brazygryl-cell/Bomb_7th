@@ -258,11 +258,12 @@ function setWorld(w){
  $("#statusText").textContent="MODEL STATUS: WEEK "+wk.num+" / 7";
  const stage=$("#aiStage");
  if(stage){
-   stage.className="ai-stage week-art-"+wk.num;
-   $("#artWeek").textContent="WEEK "+wk.num+" VISUAL";
-   $("#artTitle").textContent=wk.art;
-   $("#artSubtitle").textContent=wk.artSub;
+   stage.className="mascot-frame ai-stage week-art-"+wk.num;
  }
+ const artWeek=$("#artWeek"), artTitle=$("#artTitle"), artSubtitle=$("#artSubtitle");
+ if(artWeek) artWeek.textContent="WEEK "+wk.num+" VISUAL";
+ if(artTitle) artTitle.textContent=wk.art;
+ if(artSubtitle) artSubtitle.textContent=wk.artSub;
 }
 function buildHome(){
  const p=$("#worldPreview");p.innerHTML="";
@@ -326,12 +327,29 @@ function renderTeacher(day){
  $("#teacherContent").innerHTML="<div class='work-box'><b>Today:</b> "+day.mission+"</div><h3>Look for</h3><p>Students should justify choices with specific evidence, calculations, examples, or observed errors—not vague opinions.</p><h3>Materials</h3><p>"+(day.materials||"No student instruction.")+"</p><h3>Pressure move</h3><p>Ask: <b>How do you know?</b> Then ask: <b>What would make you change your mind?</b></p>";
 }
 
-$("#enterLabBtn").onclick=()=>{setWorld(0);buildMap();show("#mapScreen")};
-$("#todayBtn").onclick=()=>{setWorld(0);currentDay=0;currentSection=0;renderLesson();show("#lessonScreen")};
-$("#homeBtn").onclick=()=>show("#homeScreen");$("#mapHomeBtn").onclick=()=>show("#homeScreen");$("#backToMapBtn").onclick=()=>{buildMap();show("#mapScreen")};
-$("#nextSectionBtn").onclick=()=>{const n=sectionsFor(weeks[currentWeek].days[currentDay]).length;if(currentSection<n-1){currentSection++;renderLesson()}else{buildMap();show("#mapScreen")}};
-$("#prevSectionBtn").onclick=()=>{if(currentSection>0){currentSection--;renderLesson()}};
-$("#resetGameBtn").onclick=()=>renderLesson();
+$("#enterLabBtn")?.addEventListener("click",()=>{setWorld(0);buildMap();show("#mapScreen")});
+$("#todayBtn")?.addEventListener("click",()=>{setWorld(0);currentDay=0;currentSection=0;renderLesson();show("#lessonScreen")});
+$("#homeBtn")?.addEventListener("click",()=>show("#homeScreen"));
+$("#mapHomeBtn")?.addEventListener("click",()=>show("#homeScreen"));
+$("#backToMapBtn")?.addEventListener("click",()=>{buildMap();show("#mapScreen")});
+$("#nextSectionBtn")?.addEventListener("click",()=>{const n=sectionsFor(weeks[currentWeek].days[currentDay]).length;if(currentSection<n-1){currentSection++;renderLesson()}else{buildMap();show("#mapScreen")}});
+$("#prevSectionBtn")?.addEventListener("click",()=>{if(currentSection>0){currentSection--;renderLesson()}});
+$("#resetGameBtn")?.addEventListener("click",()=>renderLesson());
+
+function bindWeekJumpButtons(){
+  $("[data-week-jump]").forEach(btn=>{
+    if(btn.dataset.bound==="1") return;
+    btn.dataset.bound="1";
+    btn.addEventListener("click",()=>{
+      const w=Number(btn.dataset.weekJump);
+      setWorld(w);
+      currentDay=0;
+      currentSection=0;
+      buildMap();
+      show("#mapScreen");
+    });
+  });
+}
 
 function drawer(id,open){const d=$(id);d.classList.toggle("open",open);d.setAttribute("aria-hidden",String(!open));$("#drawerScrim").hidden=!open}
 $("#teacherBtn").onclick=()=>drawer("#teacherDrawer",true);$("#accessBtn").onclick=()=>drawer("#accessDrawer",true);$$(".close-drawer").forEach(b=>b.onclick=()=>drawer("#"+b.dataset.close,false));$("#drawerScrim").onclick=()=>{$$(".drawer").forEach(d=>d.classList.remove("open"));$("#drawerScrim").hidden=true};
@@ -346,16 +364,8 @@ $("#timerStartBtn").onclick=()=>{if(timerInterval){clearInterval(timerInterval);
 
 document.addEventListener("keydown",e=>{if(e.key==="ArrowRight"&&$("#lessonScreen").classList.contains("active"))$("#nextSectionBtn").click();if(e.key==="ArrowLeft"&&$("#lessonScreen").classList.contains("active"))$("#prevSectionBtn").click();if(e.key.toLowerCase()==="t")$("#teacherBtn").click();if(e.key.toLowerCase()==="f")$("#presentBtn").click()});
 
-buildHome();setWorld(0);
-
-
-$$("[data-week-jump]").forEach(btn=>btn.addEventListener("click",()=>{
-  const w=Number(btn.dataset.weekJump);
-  setWorld(w);
-  currentDay=0;
-  currentSection=0;
-  buildMap();
-  show("#mapScreen");
-}));
+buildHome();
+setWorld(0);
+bindWeekJumpButtons();
 
 $("#teacherShortcut")?.addEventListener("click",()=>drawer("#teacherDrawer",true));
