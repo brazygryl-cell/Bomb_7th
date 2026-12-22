@@ -347,3 +347,15 @@ $("#timerStartBtn").onclick=()=>{if(timerInterval){clearInterval(timerInterval);
 document.addEventListener("keydown",e=>{if(e.key==="ArrowRight"&&$("#lessonScreen").classList.contains("active"))$("#nextSectionBtn").click();if(e.key==="ArrowLeft"&&$("#lessonScreen").classList.contains("active"))$("#prevSectionBtn").click();if(e.key.toLowerCase()==="t")$("#teacherBtn").click();if(e.key.toLowerCase()==="f")$("#presentBtn").click()});
 
 buildHome();setWorld(0);
+
+
+$$("[data-week-jump]").forEach(btn=>btn.addEventListener("click",()=>{
+  const w=Number(btn.dataset.weekJump);
+  setWorld(w);
+  currentDay=0;
+  currentSection=0;
+  buildMap();
+  show("#mapScreen");
+}));
+
+$("#teacherShortcut")?.addEventListener("click",()=>drawer("#teacherDrawer",true));
