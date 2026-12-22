@@ -5,12 +5,12 @@ const sectionMeta=[
 
 const weekVisuals=[
   "images/mlm_slop_dashboard.webp",
-  "images/week2_train.webp",
-  "images/week3_model_er.webp",
-  "images/week4_human_loop.webp",
-  "images/week5_data_detective.webp",
-  "images/week6_graph_crime.webp",
-  "images/week7_ai_expo.webp"
+  "images/week2_train.png",
+  "images/week3_model_er.png",
+  "images/week4_human_loop.png",
+  "images/week5_data_detective.png",
+  "images/week6_graph_crime.png",
+  "images/week7_ai_expo.png"
 ];
 const weekEyebrows=[
   "WEEK 1 // AI CHAOS",
