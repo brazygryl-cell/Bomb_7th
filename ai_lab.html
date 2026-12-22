@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#111321">
   <title>Machine Learning Madness • Ms. CJ</title>
-  <link rel="stylesheet" href="ai_lab.css?v=mlm16">
+  <link rel="stylesheet" href="ai_lab.css?v=mlm17">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to lesson</a>
@@ -122,7 +122,7 @@
             <span>◎ UNIT PROGRESS</span>
             <div class="progress-dots"><b>1</b><i></i><b>2</b><i></i><b>3</b><i></i><b>4</b><i></i><b>5</b><i></i><b>6</b><i></i><b>7</b></div>
           </div>
-          <button class="utility-btn" data-week-jump="0">▤ KEY VOCAB</button>
+          <button class="utility-btn" id="vocabBtn">▤ KEY VOCAB</button>
           <button class="utility-btn" id="teacherShortcut">▣ RESOURCES</button>
           <button class="final-project-cta" data-week-jump="6">▶ FINAL PROJECT: BUILD YOUR AI BOOTH</button>
         </section>
@@ -142,7 +142,8 @@
       </section>
     </section>
 
-    <section class="screen" id="mapScreen">
+    <section class="screen" id="vocabScreen"><div class="screen-heading"><div><p class="eyebrow">UNIT REFERENCE</p><h2>Vocabulary Bank</h2><p>All seven weeks • terms and definitions</p></div><button class="secondary-btn" id="vocabHomeBtn">← HOME</button></div><div id="unitVocab"></div></section>
+<section class="screen" id="mapScreen">
       <section class="week-hero-strip">
         <div class="week-visual-frame">
           
@@ -170,7 +171,7 @@
         <div class="lesson-tools"><button id="timerBtn">◷ 5:00</button><button id="resetGameBtn">↻ Reset</button></div>
       </div>
 
-      <div class="progress-track" id="progressTrack"></div>
+      <div class="lesson-overload" id="lessonOverload"></div><div class="progress-track" id="progressTrack"></div>
 
       <article class="lesson-stage" id="lessonStage">
         <aside class="lesson-art-rail"><div class="lesson-art-label" id="lessonArtLabel"></div></aside>
@@ -215,6 +216,6 @@
   </div>
 
   <div class="live-region" id="liveRegion" aria-live="polite"></div>
-  <script src="ai_lab.js?v=mlm14"></script>
+  <script src="ai_lab.js?v=mlm17"></script>
 </body>
 </html>
