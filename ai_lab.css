@@ -395,3 +395,24 @@ body[data-week="1"] .teacher-notes{box-shadow:4px 4px #ff00bd,0 0 12px #00eaff}
 .error-wall p{margin:0;font-size:.72rem;line-height:1.3}
 .error-wall .error-disclaimer{grid-column:1/-1;background:#111;color:#fff;padding:5px}
 @media(max-width:650px){.error-wall{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* MLM16: maximalist parody dashboard */
+.overload-bank{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;padding:8px;margin:8px 0;background:repeating-conic-gradient(#ff00be 0% 25%,#00eaff 0% 50%) 0/16px 16px;border:4px double #faff35}
+.overload-terminal,.overload-meter{min-width:0;padding:9px;background:#0b0921;color:white;border:3px solid #faff35;box-shadow:4px 4px #111,0 0 15px #ff00cc;font:700 .75rem monospace;overflow-wrap:anywhere}
+.overload-terminal b,.overload-meter b{display:block;color:#faff35;background:#7d006d;padding:5px;margin-bottom:6px}
+.overload-terminal code{display:block;padding:3px;color:#6affb8;border-bottom:1px dashed #605480}
+.overload-terminal code:last-child{color:#ff8bc9}
+.overload-meter label{display:flex;justify-content:space-between;margin:5px 0}
+.overload-meter em{color:#faff35}
+.fake-meter{height:12px;background:#17172a;border:2px solid #fff;overflow:hidden}
+.fake-meter i{display:block;height:100%;width:100%;background:repeating-linear-gradient(45deg,#faff35 0 8px,#ff00c8 8px 16px,#00eaff 16px 24px);background-size:48px 48px;animation:meterMadness 2s linear infinite}
+@keyframes meterMadness{to{background-position:48px 0}}
+.overload-meter strong{display:block;margin-top:7px;color:#ff91e4}
+.overload-ticker{padding:6px;text-align:center;font-weight:1000;font-size:.75rem;color:#111;background:linear-gradient(90deg,#faff35,#ff75cf,#00eaff,#baff44);border:3px solid #111;box-shadow:3px 3px #ff00c8;margin-bottom:8px}
+#homeScreen .error-wall article{background-image:repeating-linear-gradient(0deg,transparent 0 4px,#ffffff09 4px 5px)}
+#homeScreen .labs-board{border-style:double;border-width:7px;box-shadow:0 0 0 3px #faff35,0 0 24px #ff00c8}
+#homeScreen .lab-card .mini-art{background:repeating-linear-gradient(135deg,#17172a 0 9px,#382354 9px 18px);color:#fff;border:3px double #00eaff}
+#homeScreen .week-tile b{text-shadow:1px 1px #ffffff99}
+#homeScreen .neon-panel{border-style:double;border-width:6px}
+@media(max-width:700px){.overload-bank{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.fake-meter i{animation:none}}
