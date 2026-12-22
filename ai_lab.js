@@ -3,6 +3,43 @@ const sectionMeta=[
   ["🔔","BELL RINGER"],["🎯","TARGET"],["🧠","VOCAB"],["👩🏾‍🏫","I DO"],["🤝","WE DO"],["🛠️","YOU DO"],["🎮","LAB / CHALLENGE"],["✅","CFU"],["🚪","EXIT TICKET"]
 ];
 
+const weekVisuals=[
+  "images/mlm_slop_dashboard.webp",
+  "images/week2_train.webp",
+  "images/week3_model_er.webp",
+  "images/week4_human_loop.webp",
+  "images/week5_data_detective.webp",
+  "images/week6_graph_crime.webp",
+  "images/week7_ai_expo.webp"
+];
+const weekEyebrows=[
+  "WEEK 1 // AI CHAOS",
+  "WEEK 2 // TRAINING ROOM",
+  "WEEK 3 // MODEL ER",
+  "WEEK 4 // HUMAN IN THE LOOP",
+  "WEEK 5 // DATA DETECTIVE BUREAU",
+  "WEEK 6 // GRAPH CRIME LAB",
+  "WEEK 7 // HUMAN-CENTERED AI EXPO"
+];
+const weekArtLabels=[
+  "WEEK 1 • RAW AI CHAOS",
+  "WEEK 2 • AI WITH STRUCTURE",
+  "WEEK 3 • DIAGNOSE THE DATA",
+  "WEEK 4 • HUMAN REVISION",
+  "WEEK 5 • DATA FIRST",
+  "WEEK 6 • PURPOSEFUL DESIGN",
+  "WEEK 7 • HUMAN-DIRECTED"
+];
+const weekWorkloadLabels=[
+  ["5 DAYS","CARD SORT","CLASSIFIER","WRITTEN DEFENSE","CFU"],
+  ["4 DAYS + 1 OFF","ACCURACY MATH","TRAIN/TEST","OVERFITTING","EVIDENCE CLAIM"],
+  ["4 DAYS + 1 OFF","BIAS AUDIT","LABEL RESCUE","FEATURE SURGERY","ER ROTATION"],
+  ["5 DAYS","HUMAN REVIEW","PROMPT CLINIC","REVISION","EVIDENCE COURT"],
+  ["5 DAYS","SURVEY DESIGN","CLEANING LOG","PERCENTAGES","DATA STORY"],
+  ["4 DAYS + 1 OFF","GRAPH TYPES","AXIS CRIME","CHERRY-PICKING","REDESIGN"],
+  ["4 DAYS + 1 OFF","DATASET BUILD","TESTING","2 VISUALS","LIVE DEFENSE"]
+];
+
 const weeks=[
 {num:1,name:"AI Is Not Magic",tag:"Spot the nonsense.",color:"#ff7bb8",soft:"#ffe3f0",art:"Generated Fast. Checked Never.",artSub:"Obvious AI weirdness is the hook. Students learn to inspect instead of admire.",days:[
 d("MON • JAN 4","AI OR NOT?","Separate AI, automation, and ordinary software.", "Which uses more 'intelligence': a calculator, autocorrect, Netflix recommendations, or a light switch? Defend one choice.",
@@ -253,6 +290,7 @@ function show(id){$$(".screen").forEach(x=>x.classList.remove("active"));$(id)?.
 function setWorld(w){
  currentWeek=w;
  const wk=weeks[w];
+ document.body.dataset.week=String(wk.num);
  document.documentElement.style.setProperty("--world",wk.color);
  document.documentElement.style.setProperty("--world-soft",wk.soft);
  $("#statusText").textContent="MODEL STATUS: WEEK "+wk.num+" / 7";
@@ -260,6 +298,15 @@ function setWorld(w){
  if(stage){
    stage.className="mascot-frame ai-stage week-art-"+wk.num;
  }
+ const mapArt=$("#weekMapArt"), lessonArt=$("#lessonWeekArt");
+ if(mapArt){ mapArt.hidden=false; mapArt.src=weekVisuals[w]; mapArt.onerror=()=>{mapArt.hidden=true}; }
+ if(lessonArt){ lessonArt.hidden=false; lessonArt.src=weekVisuals[w]; lessonArt.onerror=()=>{lessonArt.hidden=true}; }
+ const heroEyebrow=$("#weekHeroEyebrow"), heroTitle=$("#weekHeroTitle"), heroText=$("#weekHeroText"), artLabel=$("#lessonArtLabel"), workload=$("#weekWorkload");
+ if(heroEyebrow) heroEyebrow.textContent=weekEyebrows[w];
+ if(heroTitle) heroTitle.textContent=wk.name;
+ if(heroText) heroText.textContent=wk.artSub;
+ if(artLabel) artLabel.textContent=weekArtLabels[w];
+ if(workload) workload.innerHTML=weekWorkloadLabels[w].map(x=>"<span>"+x+"</span>").join("");
  const artWeek=$("#artWeek"), artTitle=$("#artTitle"), artSubtitle=$("#artSubtitle");
  if(artWeek) artWeek.textContent="WEEK "+wk.num+" VISUAL";
  if(artTitle) artTitle.textContent=wk.art;
