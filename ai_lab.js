@@ -4,7 +4,7 @@ const sectionMeta=[
 ];
 
 const weekVisuals=[
-  "images/mlm_slop_dashboard.webp",
+  "images/week2_train.png",
   "images/week2_train.png",
   "images/week3_model_er.png",
   "images/week4_human_loop.png",
