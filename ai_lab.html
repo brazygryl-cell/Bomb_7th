@@ -3,135 +3,136 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>AI Lab • Train It. Test It. Trust It?</title>
-  <link rel="stylesheet" href="ai_lab.css?v=4">
+  <meta name="theme-color" content="#111321">
+  <title>Machine Learning Madness • Ms. CJ</title>
+  <link rel="stylesheet" href="ai_lab.css?v=mlm1">
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to lesson</a>
   <header class="topbar">
-    <div>
-      <p class="eyebrow">MS. CJ • 7TH GRADE COMPUTER LITERACY</p>
-      <h1>AI LAB <span>Train It. Test It. Trust It?</span></h1>
-    </div>
+    <button class="brand" id="homeBtn" aria-label="Machine Learning Madness home">
+      <span class="brand-mark">ML</span>
+      <span><small>MS. CJ • 7TH GRADE COMPUTER LITERACY</small><strong>MACHINE LEARNING MADNESS</strong></span>
+    </button>
     <div class="top-actions">
-      <a href="index.html">← CIRCUIT LAB</a>
-      <button id="fullscreenBtn">⛶ PRESENT</button>
+      <div class="status-pill"><span class="status-dot"></span><span id="statusText">MODEL STATUS: UNTRAINED</span></div>
+      <button id="teacherBtn">⌁ Teacher</button>
+      <button id="accessBtn">◐ Access</button>
+      <button id="presentBtn">⛶ Present</button>
     </div>
   </header>
 
-  <main>
-    <section class="home-hero">
-      <div class="hero-copy">
-        <p class="kicker">AI + MACHINE LEARNING + DATA VISUALIZATION</p>
-        <h2>AI CAN LOOK CONFIDENT… AND STILL BE WRONG.</h2>
-        <p class="hero-text">This unit is about learning how AI uses data, where it messes up, how graphs can mislead us, and how to test a “smart” system instead of automatically trusting it.</p>
-        <div class="unit-path">
-          <span>1 TRAIN</span><b>→</b><span>2 TEST</span><b>→</b><span>3 CHECK DATA</span><b>→</b><span>4 VISUALIZE</span><b>→</b><span>5 QUESTION IT</span>
-        </div>
-      </div>
-
-      <div class="ai-fail-card">
-        <img src="images/ai_lab_genai_fail.webp" alt="Generated AI classroom image with intentionally strange details">
-        <div class="fail-overlay">
-          <p class="kicker">GEN-AI CHECK</p>
-          <h3>WHAT LOOKS WRONG?</h3>
-          <p>Find at least <b>3 weird, impossible, or misleading details</b>. This image was generated on purpose for our unit.</p>
-          <div class="fail-actions">
-            <button class="fail-check" data-fail="hands">👋 HANDS / BODY</button>
-            <button class="fail-check" data-fail="text">🔤 TEXT / LABELS</button>
-            <button class="fail-check" data-fail="objects">🧩 OBJECTS / LOGIC</button>
-            <button class="fail-check" data-fail="data">📊 DATA / CHARTS</button>
+  <main id="main">
+    <section class="screen active" id="homeScreen">
+      <div class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">AI LAB // QUESTION EVERYTHING</p>
+          <h1>Machine Learning Madness.</h1>
+          <p class="hero-lede">Train it. Test it. Graph it. Break it. Fix it. Then decide whether the model deserves your trust.</p>
+          <div class="hero-actions">
+            <button class="primary-btn" id="enterLabBtn">ENTER THE LAB <span>→</span></button>
+            <button class="secondary-btn" id="todayBtn">OPEN WEEK 1 • MONDAY</button>
           </div>
-          <div id="failHint" class="fail-hint">Tap a category after your group finds an example.</div>
-          <button id="revealFailBtn">WHY ARE WE STARTING HERE?</button>
-          <div id="failReveal" class="fail-reveal hidden">AI can produce polished-looking output without actually “knowing” whether every detail makes sense. Looking professional is not the same as being accurate. This entire unit is about learning to check the data, test the result, and question confident-looking output.</div>
+          <div class="promise-row">
+            <span>DATA BEFORE HYPE</span><span>TEST BEFORE TRUST</span><span>HUMANS STAY IN CHARGE</span>
+          </div>
+        </div>
+
+        <div class="ai-stage week-art-1" id="aiStage" aria-label="AI image critique display">
+          <img src="images/ai_lab_genai_fail.webp" alt="Intentionally flawed AI-generated classroom image">
+          <div class="scan-line"></div>
+          <div class="error-tag tag-one">ANATOMY?</div>
+          <div class="error-tag tag-two">TEXT ≠ LANGUAGE</div>
+          <div class="error-tag tag-three">GRAPH LOOKS SMART...</div>
+          <div class="ai-caption">
+            <span id="artWeek">WEEK 1 VISUAL</span>
+            <strong id="artTitle">Generated Fast. Checked Never.</strong>
+            <small id="artSubtitle">Spot what looks polished before you decide whether it makes sense.</small>
+          </div>
         </div>
       </div>
-    </section>
 
-    <section class="unit-dashboard">
-      <div class="dashboard-card"><span>UNIT LENGTH</span><strong>6 WEEKS</strong></div>
-      <div class="dashboard-card"><span>MAIN MODE</span><strong>HANDS-ON</strong></div>
-      <div class="dashboard-card"><span>FINAL PROJECT</span><strong>AI BOOTH</strong></div>
-      <div class="dashboard-card"><span>RULE #1</span><strong>QUESTION THE OUTPUT</strong></div>
-    </section>
+      <section class="unit-dashboard">
+        <article class="dashboard-card eq-card"><span>ESSENTIAL QUESTION</span><strong>How can we tell when an AI system is useful, misleading, biased, or just confidently wrong?</strong></article>
+        <article class="dashboard-card"><span>FINAL PROJECT</span><strong>Build an AI Booth</strong><small>Training data • test set • accuracy • two visualizations • bias audit • live demo</small></article>
+        <article class="dashboard-card"><span>YOU WILL DO MATH</span><strong>Accuracy + Percentages</strong><small>No “the AI did it” excuses. You will prove what the model did.</small></article>
+        <article class="dashboard-card"><span>YOU WILL DEFEND</span><strong>Your Decisions</strong><small>Every chart, feature, label, and conclusion needs evidence.</small></article>
+      </section>
 
-    <section class="lesson-browser">
-      <div class="lesson-launch">
-        <div><span>START HERE</span><b>Pick the current week, then click the day you are teaching.</b></div>
-        <button id="jumpTodayBtn">OPEN WEEK 1 • MONDAY</button>
-      </div>
-      <div class="browser-head">
+      <section class="visual-arc">
         <div>
-          <p class="kicker">DAILY LESSONS</p>
-          <h2>CLICK A WEEK → CLICK A DAY</h2>
+          <p class="eyebrow">THE WEBSITE CHANGES WITH YOU</p>
+          <h2>From AI Slop → Human Judgment</h2>
+          <p>Early weeks look intentionally over-generated and messy. As the class learns to critique data and output, the site becomes cleaner, calmer, and more human-directed.</p>
         </div>
-        <div class="progress-chip" id="weekLabel">WEEK 1 • AI IS NOT MAGIC</div>
-      </div>
-
-      <div class="week-tabs" id="weekTabs">
-        <button class="week-tab active" data-week="1">WEEK 1</button>
-        <button class="week-tab" data-week="2">WEEK 2</button>
-        <button class="week-tab" data-week="3">WEEK 3</button>
-        <button class="week-tab" data-week="4">WEEK 4</button>
-        <button class="week-tab" data-week="5">WEEK 5</button>
-        <button class="week-tab" data-week="6">WEEK 6</button>
-      </div>
-
-      <div class="day-grid" id="dayGrid"></div>
-
-      <section class="day-deck" id="dayDeck">
-        <div class="day-title-row">
-          <div>
-            <p class="kicker" id="dayDate">MONDAY</p>
-            <h2 id="dayTitle">AI OR NOT?</h2>
-            <p id="dayGoal" class="day-goal"></p>
-          </div>
-          <div class="day-badge" id="dayBadge">DAY 1</div>
-        </div>
-
-        <div class="lesson-flow">
-          <article class="lesson-card bell"><span>🔔 BELL RINGER</span><p id="bellRinger"></p></article>
-          <article class="lesson-card ido"><span>I DO</span><p id="iDo"></p></article>
-          <article class="lesson-card wedo"><span>WE DO</span><p id="weDo"></p></article>
-          <article class="lesson-card youdo"><span>YOU DO • HANDS-ON</span><p id="youDo"></p></article>
-          <article class="lesson-card cfu"><span>✅ CFU</span><p id="cfu"></p></article>
-          <article class="lesson-card exit"><span>🚪 EXIT TICKET</span><p id="exitTicket"></p></article>
-        </div>
-
-        <div class="hands-on-strip">
-          <b>MATERIALS / SETUP:</b>
-          <span id="materials"></span>
+        <div class="arc-track">
+          <span class="arc-w1">W1<br>CHAOS</span><i></i><span class="arc-w2">W2<br>TRAIN</span><i></i><span class="arc-w3">W3<br>BIAS</span><i></i><span class="arc-w4">W4<br>REVISE</span><i></i><span class="arc-w5">W5<br>DATA</span><i></i><span class="arc-w6">W6<br>DESIGN</span><i></i><span class="arc-w7">W7<br>HUMAN</span>
         </div>
       </section>
+
+      <div class="world-preview" id="worldPreview"></div>
     </section>
 
-    <section class="unit-map">
-      <div class="section-head">
-        <div><p class="kicker">THE BIG PICTURE</p><h2>WHAT EACH WEEK IS BUILDING TOWARD</h2></div>
+    <section class="screen" id="mapScreen">
+      <div class="screen-heading">
+        <div><p class="eyebrow">CHOOSE A WEEK</p><h2>Machine Learning Map</h2><p>Every week adds a new reason to distrust a confident answer until you check the evidence.</p></div>
+        <button class="secondary-btn" id="mapHomeBtn">← HOME</button>
       </div>
-      <div class="map-grid">
-        <article><b>W1</b><h3>AI Is Not Magic</h3><p>Human classifiers, features, labels, predictions.</p></article>
-        <article><b>W2</b><h3>Train the Model</h3><p>Training vs. testing data and accuracy.</p></article>
-        <article><b>W3</b><h3>Model ER</h3><p>Bias, bad labels, missing data, unfair predictions.</p></article>
-        <article><b>W4</b><h3>Data Detective</h3><p>Collect, clean, organize, calculate, interpret.</p></article>
-        <article><b>W5</b><h3>Graph Crime Scene</h3><p>Choose good visuals and expose misleading ones.</p></article>
-        <article><b>W6</b><h3>AI Booth</h3><p>Build and demo a recommendation/classification system.</p></article>
-      </div>
+      <div class="world-tabs" id="worldTabs"></div>
+      <div class="day-grid" id="dayGrid"></div>
     </section>
 
-    <section class="final-project">
-      <div>
-        <p class="kicker">FINAL PROJECT</p>
-        <h2>BUILD AN AI BOOTH</h2>
-        <p>Teams create an interactive smart system classmates can test. It must use training data, features, test examples, an accuracy check, two data visualizations, and a bias/error warning.</p>
+    <section class="screen" id="lessonScreen">
+      <div class="lesson-topline">
+        <button class="secondary-btn compact" id="backToMapBtn">← UNIT MAP</button>
+        <div class="lesson-identity"><span id="lessonDate"></span><strong id="lessonTopic"></strong></div>
+        <div class="lesson-tools"><button id="timerBtn">◷ 5:00</button><button id="resetGameBtn">↻ Reset</button></div>
       </div>
-      <div class="project-examples">
-        <span>🎮 Game Match</span><span>🐶 Pet Match</span><span>🎬 Movie Mood</span><span>📨 Spam Detector</span><span>🌦️ Outfit AI</span><span>🎧 Music Match</span>
-      </div>
+
+      <div class="progress-track" id="progressTrack"></div>
+
+      <article class="lesson-stage" id="lessonStage">
+        <div class="stage-decoration"><span></span><span></span><span></span></div>
+        <div class="section-label" id="sectionLabel"></div>
+        <h2 id="lessonTitle"></h2>
+        <div class="lesson-content" id="lessonContent"></div>
+        <div class="game-mount" id="gameMount" hidden></div>
+      </article>
+
+      <nav class="lesson-nav">
+        <button id="prevSectionBtn">← BACK</button>
+        <div class="section-count" id="sectionCount"></div>
+        <button class="primary-btn" id="nextSectionBtn">NEXT →</button>
+      </nav>
     </section>
   </main>
 
-  <footer><b>MS. CJ • AI LAB</b><span>Train it. Test it. Question it.</span></footer>
-  <script src="ai_lab.js?v=4"></script>
+  <aside class="drawer" id="teacherDrawer" aria-hidden="true">
+    <div class="drawer-head"><div><p class="eyebrow">FOR MS. CJ</p><h2>Mission Control</h2></div><button class="close-drawer" data-close="teacherDrawer">×</button></div>
+    <div id="teacherContent"></div>
+  </aside>
+
+  <aside class="drawer" id="accessDrawer" aria-hidden="true">
+    <div class="drawer-head"><div><p class="eyebrow">ACCESS</p><h2>Make It Work For You</h2></div><button class="close-drawer" data-close="accessDrawer">×</button></div>
+    <div class="access-grid">
+      <button class="toggle-control" data-setting="largeText" aria-pressed="false"><span>AA</span><strong>Large text</strong><small>Increase lesson text size</small></button>
+      <button class="toggle-control" data-setting="highContrast" aria-pressed="false"><span>◐</span><strong>High contrast</strong><small>Sharper borders and colors</small></button>
+      <button class="toggle-control" data-setting="reducedMotion" aria-pressed="false"><span>≈</span><strong>Reduced motion</strong><small>Stop decorative animation</small></button>
+    </div>
+  </aside>
+
+  <div class="drawer-scrim" id="drawerScrim" hidden></div>
+
+  <div class="timer-overlay" id="timerOverlay" hidden>
+    <div class="timer-card">
+      <p class="eyebrow">FOCUS TIMER</p><h2>Work the problem.</h2>
+      <div class="timer-display" id="timerDisplay">05:00</div>
+      <div class="timer-presets"><button data-minutes="3">3 MIN</button><button data-minutes="5">5 MIN</button><button data-minutes="8">8 MIN</button><button data-minutes="12">12 MIN</button></div>
+      <div class="timer-actions"><button id="timerStartBtn" class="primary-btn">START</button><button id="timerResetBtn">RESET</button><button id="timerCloseBtn">CLOSE</button></div>
+    </div>
+  </div>
+
+  <div class="live-region" id="liveRegion" aria-live="polite"></div>
+  <script src="ai_lab.js?v=mlm1"></script>
 </body>
 </html>
