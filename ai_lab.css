@@ -133,3 +133,92 @@ linear-gradient(40deg,rgba(0,239,255,.16),transparent 35%)}
 .bottom-command-strip{gap:4px;margin-top:6px}.progress-console,.utility-btn,.final-project-cta{border-radius:8px;border-width:3px;box-shadow:0 0 0 2px #9a5cff inset,4px 4px 0 #08080e}.progress-console{padding:6px 8px}.progress-console>span{font-size:.68rem}.progress-dots b{width:26px;height:26px;font-size:.65rem}.utility-btn,.final-project-cta{padding:7px 8px;font-size:.72rem}
 .evolution-panel{margin-top:6px;padding:8px;gap:8px;border-radius:8px}.evolution-panel h2{font-size:1.4rem}.evolution-panel p{font-size:.72rem;margin:3px 0}.evolution-panel .arc-track span{padding:5px 2px;font-size:.54rem;min-width:0}
 @media(min-width:1160px){#homeScreen{max-height:none}.madness-shell{transform:scale(.99);transform-origin:top center}}
+
+
+/* ===== MLM4: WEEK-BY-WEEK VISUAL EVOLUTION ===== */
+.week-hero-strip{
+  display:grid;grid-template-columns:minmax(260px,.85fr) 1.4fr;gap:14px;align-items:stretch;
+  margin:0 0 14px;padding:8px;border:5px solid var(--ink);border-radius:18px;background:#111321;
+  box-shadow:7px 7px 0 var(--ink);position:relative;overflow:hidden
+}
+.week-visual-frame{position:relative;min-height:210px;border:4px solid var(--world);overflow:hidden;background:#111}
+.week-visual-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2}
+.week-art-fallback{position:absolute;inset:0;display:grid;place-items:center;padding:18px;color:#fff;text-align:center;font-weight:1000;letter-spacing:.08em;background:linear-gradient(135deg,#ff00ac,#783cff,#00dfff)}
+.week-hero-copy{padding:14px 18px;color:#fff;display:flex;flex-direction:column;justify-content:center;position:relative;z-index:2}
+.week-hero-copy h2{margin:0;font-size:clamp(2.3rem,5vw,5rem);line-height:.88;letter-spacing:-.05em}
+.week-hero-copy p:not(.eyebrow){font-size:1.05rem;font-weight:750}
+.week-workload{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.week-workload span{padding:6px 8px;border:2px solid #fff;border-radius:8px;background:rgba(255,255,255,.1);font-size:.68rem;font-weight:1000}
+.lesson-stage{padding-right:min(34vw,390px)}
+.lesson-art-rail{position:absolute;right:18px;top:74px;width:min(28vw,330px);z-index:1;border:4px solid var(--ink);background:#111;box-shadow:7px 7px 0 var(--ink);transform:rotate(1deg)}
+.lesson-art-rail img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.lesson-art-label{padding:7px 9px;background:var(--world);color:#111;font-size:.68rem;font-weight:1000;letter-spacing:.08em}
+
+/* Week 1: maximum AI-slop density */
+body[data-week="1"] #mapScreen,
+body[data-week="1"] #lessonScreen{background:
+radial-gradient(circle at 12% 12%,rgba(255,0,190,.24),transparent 18%),
+radial-gradient(circle at 90% 18%,rgba(0,240,255,.18),transparent 22%),
+linear-gradient(135deg,#17001f,#071a35 55%,#27002e);padding:10px;border:5px solid #111;border-radius:24px}
+body[data-week="1"] .screen-heading,body[data-week="1"] .lesson-topline{color:#fff}
+body[data-week="1"] .week-hero-strip{box-shadow:0 0 0 4px #ff36c4 inset,0 0 25px #00efff,7px 7px 0 #111}
+body[data-week="1"] .week-hero-copy:after{content:"CONFIDENCE: 99% • COMMON SENSE: ???";position:absolute;right:2%;bottom:3%;padding:5px 7px;background:#fff43e;color:#111;border:3px solid #111;transform:rotate(-3deg);font-size:.6rem;font-weight:1000}
+body[data-week="1"] .day-grid{gap:6px}
+body[data-week="1"] .day-card{border-radius:8px;box-shadow:0 0 0 3px #00eaff inset,5px 5px 0 #111;background:linear-gradient(145deg,#fff,#ffd3f3 48%,#c8f8ff)}
+body[data-week="1"] .lesson-stage{background:
+linear-gradient(135deg,rgba(255,255,255,.96) 0 58%,rgba(255,237,73,.95) 58% 65%,rgba(255,80,196,.9) 65% 78%,rgba(80,234,255,.9) 78%);
+box-shadow:0 0 0 5px #ff40c6 inset,0 0 25px #00ddff,9px 9px 0 #111}
+body[data-week="1"] .lesson-stage:before{content:"VERIFY • VERIFY • VERIFY • VERIFY";position:absolute;left:-30px;top:46%;transform:rotate(-90deg);font-size:.58rem;font-weight:1000;letter-spacing:.12em;color:#111}
+body[data-week="1"] .lesson-art-rail{transform:rotate(3deg);box-shadow:0 0 0 3px #5af3ff,8px 8px 0 #111}
+body[data-week="1"] .progress-step{border-radius:5px;box-shadow:2px 2px 0 #111}
+
+/* Week 2: still flashy, but structure appears */
+body[data-week="2"] #mapScreen,body[data-week="2"] #lessonScreen{background:linear-gradient(135deg,#160f2f,#092842);padding:14px;border-radius:20px}
+body[data-week="2"] .week-hero-strip{border-color:#ff9f43;box-shadow:0 0 20px #ff9f4366,7px 7px 0 #111}
+body[data-week="2"] .day-grid{gap:10px}
+body[data-week="2"] .day-card{background:linear-gradient(150deg,#fff,#fff0d8);border-radius:13px}
+body[data-week="2"] .lesson-stage{background:linear-gradient(135deg,#fff 0 70%,#fff0d8 70%);box-shadow:9px 9px 0 #111}
+
+/* Week 3: caution / diagnostic visual language */
+body[data-week="3"] #mapScreen,body[data-week="3"] #lessonScreen{background:repeating-linear-gradient(135deg,#fff8c8 0 22px,#ffe774 22px 44px);padding:16px;border:4px solid #111}
+body[data-week="3"] .week-hero-strip{background:#222;border-color:#ffd84a}
+body[data-week="3"] .day-card{background:#fffdf0;border-radius:12px}
+body[data-week="3"] .day-card:before{content:"CASE FILE";display:block;width:max-content;margin-bottom:8px;padding:3px 6px;background:#111;color:#ffd84a;font-size:.55rem;font-weight:1000;letter-spacing:.1em}
+body[data-week="3"] .lesson-stage{background:linear-gradient(135deg,#fff 0 78%,#fff0a8 78%);box-shadow:9px 9px 0 #111}
+
+/* Week 4: human revision begins */
+body[data-week="4"] #mapScreen,body[data-week="4"] #lessonScreen{background:#f2ffe8;padding:18px;border-radius:18px}
+body[data-week="4"] .week-hero-strip{background:linear-gradient(135deg,#17231a,#25452d)}
+body[data-week="4"] .day-card{background:#fbfff8;border-radius:15px;box-shadow:5px 5px 0 #111}
+body[data-week="4"] .lesson-stage{background:linear-gradient(135deg,#fff 0 82%,#e8ffd9 82%)}
+body[data-week="4"] .lesson-art-rail{transform:none}
+
+/* Week 5: data workspace */
+body[data-week="5"] #mapScreen,body[data-week="5"] #lessonScreen{background:#eefcff;padding:22px}
+body[data-week="5"] .week-hero-strip{background:#123844;border-color:#58d7ee}
+body[data-week="5"] .day-card{background:#fff;border-radius:17px;box-shadow:4px 4px 0 #16434d}
+body[data-week="5"] .lesson-stage{background:#fff;border-color:#16434d;box-shadow:6px 6px 0 #16434d}
+body[data-week="5"] .lesson-stage:after{display:none}
+
+/* Week 6: clean visual-design lab */
+body[data-week="6"] #mapScreen,body[data-week="6"] #lessonScreen{background:#f5f2ff;padding:26px}
+body[data-week="6"] .week-hero-strip{background:linear-gradient(90deg,#211b44,#43387b);border-color:#8f79ff}
+body[data-week="6"] .day-grid{gap:18px}
+body[data-week="6"] .day-card{background:#fff;border-radius:20px;box-shadow:4px 4px 0 #2d2555}
+body[data-week="6"] .lesson-stage{background:#fff;box-shadow:5px 5px 0 #2d2555}
+
+/* Week 7: human-centered / intentional / almost no slop */
+body[data-week="7"] #mapScreen,body[data-week="7"] #lessonScreen{background:#fff;padding:30px}
+body[data-week="7"] .week-hero-strip{background:#fff;color:#111;border:3px solid #111;box-shadow:none}
+body[data-week="7"] .week-hero-copy{color:#111}
+body[data-week="7"] .week-hero-copy .eyebrow{color:#555}
+body[data-week="7"] .week-workload span{border-color:#111;color:#111;background:#fff}
+body[data-week="7"] .day-grid{gap:22px}
+body[data-week="7"] .day-card{background:#fff;border:2px solid #111;border-radius:7px;box-shadow:none}
+body[data-week="7"] .progress-step{border:2px solid #111;border-radius:6px;box-shadow:none}
+body[data-week="7"] .lesson-stage{background:#fff;border:2px solid #111;border-radius:10px;box-shadow:none}
+body[data-week="7"] .lesson-stage:after,body[data-week="7"] .stage-decoration{display:none}
+body[data-week="7"] .lesson-art-rail{border:2px solid #111;box-shadow:none;transform:none}
+body[data-week="7"] .lesson-art-label{background:#111;color:#fff}
+
+@media(max-width:1050px){.lesson-stage{padding-right:clamp(24px,4vw,58px)}.lesson-art-rail{position:relative;right:auto;top:auto;width:min(520px,100%);margin:0 0 18px;transform:none!important}.week-hero-strip{grid-template-columns:1fr}}
