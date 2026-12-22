@@ -416,3 +416,33 @@ setWorld(0);
 bindWeekJumpButtons();
 
 $("#teacherShortcut")?.addEventListener("click",()=>drawer("#teacherDrawer",true));
+
+
+/* ROBUST NAVIGATION DELEGATION */
+document.addEventListener("click", (e)=>{
+  const weekBtn=e.target.closest("[data-week-jump]");
+  if(weekBtn){
+    const w=Number(weekBtn.dataset.weekJump);
+    if(Number.isInteger(w) && weeks[w]){
+      setWorld(w);
+      currentDay=0;
+      currentSection=0;
+      buildMap();
+      show("#mapScreen");
+    }
+    return;
+  }
+
+  const labBtn=e.target.closest("[data-lab-week]");
+  if(labBtn){
+    const w=Number(labBtn.dataset.labWeek);
+    const d=Number(labBtn.dataset.labDay);
+    if(Number.isInteger(w) && weeks[w] && Number.isInteger(d) && weeks[w].days[d]){
+      setWorld(w);
+      currentDay=d;
+      currentSection=6;
+      renderLesson();
+      show("#lessonScreen");
+    }
+  }
+});
