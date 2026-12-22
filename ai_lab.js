@@ -384,7 +384,7 @@ $("#prevSectionBtn")?.addEventListener("click",()=>{if(currentSection>0){current
 $("#resetGameBtn")?.addEventListener("click",()=>renderLesson());
 
 function bindWeekJumpButtons(){
-  $("[data-week-jump]").forEach(btn=>{
+  $$("[data-week-jump]").forEach(btn=>{
     if(btn.dataset.bound==="1") return;
     btn.dataset.bound="1";
     btn.addEventListener("click",()=>{
