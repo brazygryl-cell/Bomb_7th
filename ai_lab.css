@@ -377,3 +377,21 @@ body[data-week="1"] .lesson-stage .section-label{box-shadow:4px 4px #ff00bd,0 0 
 .teacher-notes h3{margin:0 0 8px;font-size:1.2rem;text-transform:uppercase;letter-spacing:.04em}
 .teacher-notes p{font-size:clamp(1.05rem,1.7vw,1.4rem);line-height:1.65;margin:0}
 body[data-week="1"] .teacher-notes{box-shadow:4px 4px #ff00bd,0 0 12px #00eaff}
+
+/* MLM15: artwork-free simulated error dashboard */
+#homeScreen .mascot-frame:before{content:none}
+#homeScreen .mascot-frame{height:auto;min-height:350px;padding:15px;display:flex;align-items:center;justify-content:center}
+#homeScreen .mascot-frame .error-tag{display:none}
+.error-console{position:relative;z-index:2;width:100%;min-width:0;padding:12px;background:#090d1c;border:3px solid #00efff;box-shadow:4px 4px #ff00c8,0 0 18px #00efff;color:#faff35;font-family:monospace;overflow-wrap:anywhere}
+.error-console strong{display:block;font-size:clamp(1.4rem,2.6vw,2.5rem);line-height:1.05;margin:12px 0;text-shadow:2px 2px #ff00c8}
+.error-console small{display:block;color:#64faff;font-size:.65rem;font-weight:bold}
+.error-console code{display:block;padding:5px;margin:4px 0;border-left:4px solid #ff4cbf;background:#35123e;color:#fff;font-size:.72rem;font-weight:bold}
+.error-console code:nth-of-type(even){border-color:#faff35;background:#12354b}
+.error-wall{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:0 0 10px;padding:7px;background:repeating-linear-gradient(135deg,#faff35 0 8px,#111 8px 16px);border:3px solid #ff00c8}
+.error-wall article{min-width:0;padding:9px;background:#101326;color:#fff;border:3px solid #00eaff;box-shadow:3px 3px #ff00c8;overflow-wrap:anywhere}
+.error-wall article:nth-child(even){border-color:#ff5ac3;box-shadow:3px 3px #00eaff}
+.error-wall small{display:block;color:#6efaff;font:700 .65rem monospace}
+.error-wall strong{display:block;color:#faff35;font:900 .85rem monospace;margin:5px 0}
+.error-wall p{margin:0;font-size:.72rem;line-height:1.3}
+.error-wall .error-disclaimer{grid-column:1/-1;background:#111;color:#fff;padding:5px}
+@media(max-width:650px){.error-wall{grid-template-columns:repeat(2,minmax(0,1fr))}}
