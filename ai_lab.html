@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>AI Lab • Train It. Test It. Trust It?</title>
-  <link rel="stylesheet" href="ai_lab.css?v=3">
+  <link rel="stylesheet" href="ai_lab.css?v=4">
 </head>
 <body>
   <header class="topbar">
@@ -35,8 +35,15 @@
           <p class="kicker">GEN-AI CHECK</p>
           <h3>WHAT LOOKS WRONG?</h3>
           <p>Find at least <b>3 weird, impossible, or misleading details</b>. This image was generated on purpose for our unit.</p>
-          <button id="revealFailBtn">REVEAL WHY THIS MATTERS</button>
-          <div id="failReveal" class="fail-reveal hidden">AI can produce polished-looking output without actually “knowing” whether every detail makes sense. Looking professional is not the same as being accurate.</div>
+          <div class="fail-actions">
+            <button class="fail-check" data-fail="hands">👋 HANDS / BODY</button>
+            <button class="fail-check" data-fail="text">🔤 TEXT / LABELS</button>
+            <button class="fail-check" data-fail="objects">🧩 OBJECTS / LOGIC</button>
+            <button class="fail-check" data-fail="data">📊 DATA / CHARTS</button>
+          </div>
+          <div id="failHint" class="fail-hint">Tap a category after your group finds an example.</div>
+          <button id="revealFailBtn">WHY ARE WE STARTING HERE?</button>
+          <div id="failReveal" class="fail-reveal hidden">AI can produce polished-looking output without actually “knowing” whether every detail makes sense. Looking professional is not the same as being accurate. This entire unit is about learning to check the data, test the result, and question confident-looking output.</div>
         </div>
       </div>
     </section>
@@ -49,6 +56,10 @@
     </section>
 
     <section class="lesson-browser">
+      <div class="lesson-launch">
+        <div><span>START HERE</span><b>Pick the current week, then click the day you are teaching.</b></div>
+        <button id="jumpTodayBtn">OPEN WEEK 1 • MONDAY</button>
+      </div>
       <div class="browser-head">
         <div>
           <p class="kicker">DAILY LESSONS</p>
@@ -121,6 +132,6 @@
   </main>
 
   <footer><b>MS. CJ • AI LAB</b><span>Train it. Test it. Question it.</span></footer>
-  <script src="ai_lab.js?v=3"></script>
+  <script src="ai_lab.js?v=4"></script>
 </body>
 </html>
