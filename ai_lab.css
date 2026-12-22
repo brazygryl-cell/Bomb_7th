@@ -222,3 +222,38 @@ body[data-week="7"] .lesson-art-rail{border:2px solid #111;box-shadow:none;trans
 body[data-week="7"] .lesson-art-label{background:#111;color:#fff}
 
 @media(max-width:1050px){.lesson-stage{padding-right:clamp(24px,4vw,58px)}.lesson-art-rail{position:relative;right:auto;top:auto;width:min(520px,100%);margin:0 0 18px;transform:none!important}.week-hero-strip{grid-template-columns:1fr}}
+
+/* ===== MLM5: FIX BANNER CROPPING ===== */
+.week-visual-frame{
+  min-height:0;
+  aspect-ratio:836/313;
+  background:#0f1020;
+}
+.week-visual-frame img{
+  object-fit:cover;
+  object-position:center;
+}
+.lesson-art-rail{
+  width:min(34vw,420px);
+}
+.lesson-art-rail img{
+  aspect-ratio:836/313;
+  object-fit:cover;
+  object-position:center;
+}
+.image-strip figure{
+  aspect-ratio:836/313;
+  height:auto;
+}
+.image-strip img{
+  object-fit:cover;
+  object-position:center;
+}
+.mascot-frame img,
+.slop-collage img{
+  object-fit:cover;
+  object-position:center;
+}
+@media(max-width:1050px){
+  .lesson-art-rail{width:100%}
+}
