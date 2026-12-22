@@ -1,103 +1,349 @@
-const $=s=>document.querySelector(s);
-const $$=s=>Array.from(document.querySelectorAll(s));
+const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
+const sectionMeta=[
+  ["🔔","BELL RINGER"],["🎯","TARGET"],["🧠","VOCAB"],["👩🏾‍🏫","I DO"],["🤝","WE DO"],["🛠️","YOU DO"],["🎮","LAB / CHALLENGE"],["✅","CFU"],["🚪","EXIT TICKET"]
+];
 
-const weeks={
-1:{label:"WEEK 1 • AI IS NOT MAGIC",days:[
-{d:"MON 1/4",t:"AI OR NOT?",g:"I can distinguish AI from simple automation and explain what makes a system 'intelligent.'",b:"Which of these feels most like AI: calculator, autocorrect, Netflix recommendations, or a light switch? Explain.",i:"Define AI, automation, prediction, and pattern recognition using familiar examples.",w:"Classify 10 technologies as AI, automation, both, or neither. Defend the tricky ones.",y:"Human Sorting Lab: groups receive technology cards and physically sort them into categories, then revise after discussion.",c:"Hold up AI / Automation / Both / Neither cards for 5 rapid examples.",e:"Name one thing AI can do that simple automation cannot.",m:"Printed tech cards, category signs, sticky notes."},
-{d:"TUE 1/5",t:"FEATURES & LABELS",g:"I can identify features and labels in a simple machine-learning problem.",b:"If you wanted a computer to tell cats from dogs, what information would it need?",i:"Model features vs. labels with pet cards.",w:"Build a class feature list for a mystery creature classifier.",y:"Feature Hunt: teams inspect image/object cards and choose which traits would actually help classify them.",c:"Teacher names a trait; students vote useful feature / useless feature.",e:"Write one feature and one label for a spam detector.",m:"Creature cards, markers, feature/label sorting mats."},
-{d:"WED 1/6",t:"BE THE CLASSIFIER",g:"I can use training examples to infer a classification rule and predict a new example.",b:"Can you learn a rule without being told the rule?",i:"Model 4 labeled examples and think aloud about patterns.",w:"Class solves a hidden-rule mystery together.",y:"Human AI Challenge: each group gets training cards and must classify mystery cards without seeing the answer key.",c:"Groups explain which feature they believe matters most.",e:"What evidence did your group use to make its prediction?",m:"Training-card envelopes, test cards, answer keys."},
-{d:"THU 1/7",t:"WHEN AI GUESSES WRONG",g:"I can explain why a prediction can be reasonable and still be wrong.",b:"If an AI is 90% accurate, does that mean every answer is trustworthy?",i:"Show examples of confident-but-wrong AI outputs.",w:"Analyze the generated image on the home screen and list visual errors.",y:"AI Fail Gallery: groups rotate through flawed outputs and tag each as impossible, inconsistent, misleading, or uncertain.",c:"Each group shares its funniest failure and the evidence.",e:"Why should people check AI output even when it looks polished?",m:"AI-fail images, sticky-note labels, chart paper."},
-{d:"FRI 1/8",t:"MINI MODEL CHALLENGE",g:"I can create a simple rule-based classifier and test it on new examples.",b:"What makes a rule too broad?",i:"Model a 3-feature snack classifier.",w:"Class helps improve a rule that misclassifies examples.",y:"Teams invent a tiny classifier for games, snacks, animals, or music and challenge another team to break it.",c:"Opponent must find one example that exposes a weak rule.",e:"What would you change in your classifier after testing?",m:"Blank classification cards, markers, challenge slips."}
+const weeks=[
+{num:1,name:"AI Is Not Magic",tag:"Spot the nonsense.",color:"#ff7bb8",soft:"#ffe3f0",art:"Generated Fast. Checked Never.",artSub:"Obvious AI weirdness is the hook. Students learn to inspect instead of admire.",days:[
+d("MON • JAN 4","AI OR NOT?","Separate AI, automation, and ordinary software.", "Which uses more 'intelligence': a calculator, autocorrect, Netflix recommendations, or a light switch? Defend one choice.",
+["Artificial Intelligence|A system designed to perform tasks that normally require human judgment.","Automation|A fixed process that runs when a condition occurs.","Prediction|A model's best estimate based on patterns in data.","Pattern|A relationship or repeated feature found in examples."],
+["Compare a thermostat, calculator, recommendation system, and image generator.","Model the question: Does the system adapt or make a prediction from data?","Show why 'uses a computer' does not automatically mean AI."],
+"Sort 12 technology cards into AI / automation / both / neither. Your group must write a one-sentence defense for every card another group challenges.",
+"Technology card sort: score 1 point for correct placement and 1 point for defending the evidence.",
+q("Which example most clearly depends on patterns learned from data?",["A light switch","A timer","A recommendation system","A calculator"],2,"Recommendation systems use past data to predict what a user may want."),
+"Write a two-sentence rule your group could use to decide whether a new technology counts as AI.","Printed technology cards, category signs, notebooks."),
+d("TUE • JAN 5","FEATURES + LABELS","Identify useful features and labels in a classification problem.","If you wanted a computer to tell cats from dogs, what information would it actually need?",
+["Feature|A measurable trait used to make a prediction.","Label|The known category attached to a training example.","Classification|Assigning an example to a category.","Irrelevant Feature|A trait that does not help solve the prediction problem."],
+["Model pet cards with size, ears, fur, color, and label.","Cross out features that do not help the task.","Explain that useful features depend on the question being asked."],
+"Build a feature table for a fictional 'Safe Website / Suspicious Website' classifier. Choose 6 features, reject 3 weak ones, and justify every rejection.",
+"Feature Auction: teams receive 20 fake credits and bid on the features they think are most useful. Highest bid must defend why.",
+q("For a spam detector, which feature is probably least useful?",["Contains a suspicious link","Sender is unknown","Message asks for login info","Text color is blue"],3,"Text color usually does not meaningfully predict whether a message is spam."),
+"Name one feature that sounds useful at first but could mislead a model. Explain why.","Feature cards, bid tokens or paper credits, chart paper."),
+d("WED • JAN 6","BE THE CLASSIFIER","Infer a hidden rule from labeled training examples and predict unseen examples.","Can you learn a rule if nobody tells you the rule?",
+["Training Data|Examples used to teach a model.","Test Data|New examples used after training.","Rule|The pattern a classifier appears to use.","Generalize|Apply a learned pattern to a new example."],
+["Show 6 labeled creature cards.","Think aloud about several possible rules instead of jumping to one.","Use a new test card to see which rule survives."],
+"Human AI Challenge: use 8 training cards to infer a rule. Classify 6 unseen cards. Record every prediction before checking the answers.",
+"Accuracy race: compute correct ÷ 6 × 100. Teams must explain each miss before changing the rule.",
+q("Why should the test cards stay hidden during training?",["They are prettier","They check whether the rule works on unseen examples","They make training faster","They replace labels"],1,"A real test checks generalization to examples the model did not memorize."),
+"Your first rule was ____. After testing, I changed it because ____.","Training/test card envelopes, calculators."),
+d("THU • JAN 7","CONFIDENTLY WRONG","Explain why polished output can still contain errors.","If an AI answer sounds confident, what evidence should make you trust it?",
+["Hallucination|Generated information that sounds plausible but is unsupported or false.","Verification|Checking a claim against evidence.","Confidence|How certain a system appears or estimates itself to be.","Source|Where information or evidence comes from."],
+["Use the intentionally flawed AI image on the homepage.","Model checking anatomy, text, objects, and charts separately.","Contrast 'looks professional' with 'is accurate.'"],
+"AI Fail Gallery: rotate through flawed generated outputs. Tag each error as visual, factual, data-related, or impossible to verify. Every tag needs a reason.",
+"Pick the most convincing wrong output and explain why someone might believe it.",
+q("What is the safest response to a polished AI answer with no source?",["Believe it","Reject all AI forever","Verify the important claims","Only check spelling"],2,"Verification is the key habit; appearance and fluency are not evidence."),
+"Why can a professional-looking answer be more dangerous than an obviously bad one?","Flawed AI image printouts/screens, sticky-note tags."),
+d("FRI • JAN 8","MINI MODEL BATTLE","Build, test, and revise a simple classifier.","What makes a classification rule too broad or too specific?",
+["False Positive|The model predicts YES when the correct answer is NO.","False Negative|The model predicts NO when the correct answer is YES.","Threshold|A cutoff used to make a decision.","Revision|A change based on evidence from testing."],
+["Model a snack classifier with 3 features.","Demonstrate one false positive and one false negative.","Change one rule and retest instead of changing everything at once."],
+"Teams build a 3-feature classifier for games, snacks, pets, or music. Another team receives 8 test cards and tries to break it.",
+"Challenge round: each opponent earns a point for every example your model misclassifies and must explain why.",
+q("Which revision is best after one false positive?",["Change every rule","Identify which feature caused the mistake and revise one rule","Delete the test example","Call the model accurate anyway"],1,"Controlled revision lets you see which change actually improves performance."),
+"Report your model's accuracy and one known weakness in complete sentences.","Index cards, markers, calculators.")
 ]},
-2:{label:"WEEK 2 • TRAIN IT / TEST IT",days:[
-{d:"MON 1/11",t:"TRAINING VS. TEST DATA",g:"I can explain why a model needs separate training and testing examples.",b:"Would it be fair to give someone the exact test questions while they study?",i:"Compare training data to practice and test data to an unseen quiz.",w:"Split a sample card deck into training and test sets.",y:"Teams train another group on labeled examples, then secretly test them on unseen cards.",c:"Did accuracy drop on unseen examples? Why?",e:"Why shouldn't test data be used to teach the model first?",m:"Labeled card sets, envelopes marked TRAIN and TEST."},
-{d:"TUE 1/12",t:"ACCURACY SCORE",g:"I can calculate model accuracy from test results.",b:"A model got 8 of 10 predictions correct. Is that good enough?",i:"Teach accuracy = correct predictions ÷ total predictions × 100.",w:"Calculate 3 quick examples together.",y:"Run yesterday's test again and calculate each team's accuracy on a scoreboard.",c:"Teams explain one wrong prediction.",e:"What does an accuracy score tell us—and what does it not tell us?",m:"Calculators, score sheets, test cards."},
-{d:"WED 1/13",t:"MORE DATA, BETTER MODEL?",g:"I can test whether adding varied training examples improves predictions.",b:"Is more data always better data?",i:"Show a tiny vs. varied dataset.",w:"Predict which model will generalize better.",y:"Round 2 Training: teams receive extra varied examples and retest the same classifier.",c:"Compare first and second accuracy.",e:"Did more data help? Use numbers as evidence.",m:"Expanded training decks, accuracy trackers."},
-{d:"THU 1/14",t:"OVERFITTING—KID VERSION",g:"I can explain why memorizing examples is different from learning a useful pattern.",b:"Can someone ace practice questions but fail when the questions look different?",i:"Introduce 'memorizing the training set' vs. learning general features.",w:"Spot which rule is too specific.",y:"Memory Trap Game: teams get near-duplicate test examples designed to expose memorization.",c:"Identify one rule that needs to become more general.",e:"Why can perfect training performance still be a problem?",m:"Near-duplicate cards, rule sheets."},
-{d:"FRI 1/15",t:"NO SCHOOL",g:"Administrative Day — no student instruction.",b:"",i:"",w:"",y:"",c:"",e:"",m:"District closed to students.",off:true}
+{num:2,name:"Train It / Test It",tag:"Accuracy ≠ perfection.",color:"#ff9f43",soft:"#fff0d8",art:"More Data. Still Not Wisdom.",artSub:"The site is still loud, but the visual errors are less ridiculous as students learn how models actually learn.",days:[
+d("MON • JAN 11","TRAIN VS TEST","Explain why training and test data must be separated.","Would it be fair if your teacher gave you the exact test while you studied?",
+["Training Set|Examples used to fit or learn a pattern.","Test Set|Held-out examples used to evaluate performance.","Leakage|When information from the test set improperly influences training.","Evaluation|Measuring how well a model performs."],
+["Split a 20-card dataset into training and test piles.","Show why looking at the answers first ruins the test.","Model a clean test procedure."],
+"Create a 12-card training set and 6-card test set for a category your group chooses. Another group must be able to use your labels without asking you what you meant.",
+"Swap sets. Train for 5 minutes, test for 3, then lock predictions before checking.",
+q("What is data leakage?",["A broken Chromebook","Test information influencing training","A missing graph title","A duplicated label"],1,"Leakage makes evaluation less trustworthy because the model has indirectly seen the test."),
+"Explain why a model that scores 100% on leaked test data may still fail in real life.","Card sets, envelopes, answer sheets."),
+d("TUE • JAN 12","ACCURACY MATH","Calculate and interpret model accuracy.","A model got 17 of 20 predictions correct. Is that 'good'? What else would you want to know?",
+["Accuracy|Correct predictions divided by total predictions.","Error Rate|Incorrect predictions divided by total predictions.","Sample Size|The number of examples being evaluated.","Baseline|A simple result used for comparison."],
+["Calculate 17/20 = 85%.","Compare 9/10 and 90/100: same percentage, very different evidence.","Show why a high score on five examples proves very little."],
+"Complete a 10-problem accuracy lab. Then use yesterday's model results to calculate accuracy, error rate, and number of mistakes.",
+"Accuracy scoreboard: rank models, then challenge whether the ranking is fair based on sample size.",
+q("A model got 45 correct out of 50. What is its accuracy?",["45%","50%","90%","95%"],2,"45 ÷ 50 = .90 = 90%."),
+"Write one reason accuracy alone cannot prove a model is fair or useful.","Calculators, accuracy practice sheet, prior test results."),
+d("WED • JAN 13","MORE DATA, BETTER MODEL?","Test whether additional varied examples improve performance.","Is more data always better data?",
+["Diversity|Including meaningfully different examples.","Duplicate|A repeated example that adds little new information.","Coverage|How much of the real problem space appears in the data.","Noise|Errors or irrelevant variation in data."],
+["Compare 100 duplicated examples with 20 varied examples.","Model how duplicates can inflate confidence without adding coverage.","Predict which test cases will still fail."],
+"Round 2: add 8 deliberately varied examples to your training set. Retest on a fresh test set and compare accuracy before vs after.",
+"Write a 4-sentence evidence claim using both accuracy scores and at least one specific example.",
+q("Which addition improves a training set most?",["20 copies of the same example","Examples that cover previously missing cases","Random unrelated data","More labels with spelling mistakes"],1,"Coverage improves when training includes cases the model previously did not see."),
+"Did more data help your model? Use your numbers, not your feelings.","Expanded card sets, calculators, comparison table."),
+d("THU • JAN 14","MEMORIZATION TRAP","Distinguish memorization from generalization.","Can someone memorize every practice problem and still fail a new version?",
+["Overfitting|Learning training examples too specifically instead of a general pattern.","Generalization|Performing well on new unseen examples.","Similarity|How closely a new example resembles training data.","Robustness|Continuing to work when examples change."],
+["Show a rule that memorizes exact wording.","Change one small detail and watch it fail.","Model a broader feature-based rule."],
+"Memory Trap Lab: classify near-duplicate examples, then slightly altered examples. Track where performance drops.",
+"Teams rewrite one overly-specific rule into a more general rule and defend the tradeoff.",
+q("A model is perfect on training data but poor on new data. What is the likely problem?",["Underlining","Overfitting","Better labels","More storage"],1,"Overfitting means the model learned the training examples too narrowly."),
+"Describe one sign that a classifier may be memorizing instead of learning.","Near-duplicate test cards, rule sheets."),
+off("FRI • JAN 15","ADMINISTRATIVE DAY","No student instruction.")
 ]},
-3:{label:"WEEK 3 • MODEL ER",days:[
-{d:"MON 1/18",t:"NO SCHOOL",g:"Dr. Martin Luther King Jr. Day — schools/offices closed.",b:"",i:"",w:"",y:"",c:"",e:"",m:"District closed.",off:true},
-{d:"TUE 1/19",t:"BIAS: WHAT'S MISSING?",g:"I can identify when a dataset does not represent enough different examples.",b:"If you only survey basketball players, can you claim to know the whole school's favorite sport?",i:"Define sampling bias using school-friendly examples.",w:"Audit a fictional dataset for missing groups.",y:"Model ER Case #1: repair an unfair dataset by choosing which missing examples to add.",c:"Explain one missing group and why it matters.",e:"How can missing data create unfair predictions?",m:"Case-file envelopes, dataset cards, repair forms."},
-{d:"WED 1/20",t:"BAD LABELS",g:"I can explain how incorrect labels teach a model the wrong pattern.",b:"What happens if the answer key itself is wrong?",i:"Show mislabeled training examples.",w:"Find 3 bad labels together.",y:"Label Rescue: teams inspect a dataset, flag suspicious labels, and justify corrections.",c:"Teams defend one relabeling decision.",e:"Why are labels part of the data quality problem?",m:"Mislabeled card decks, red correction stickers."},
-{d:"THU 1/21",t:"IRRELEVANT FEATURES",g:"I can separate useful predictive features from irrelevant ones.",b:"Should shoe color help predict whether someone likes math?",i:"Explain correlation vs. irrelevant coincidence at a basic level.",w:"Sort features into useful / questionable / irrelevant.",y:"Feature Surgery: remove weak features from a broken classifier and retest it.",c:"Name one removed feature and why.",e:"What makes a feature relevant to a prediction?",m:"Feature cards, scissors or removable sticky labels."},
-{d:"FRI 1/22",t:"MODEL ER TRIAGE",g:"I can diagnose whether a model problem comes from data size, bias, labels, or features.",b:"Which would you check first: the model or the data?",i:"Review 4 failure types.",w:"Diagnose one sample case as a class.",y:"ER Rotation: four stations, four broken models, four diagnoses.",c:"Teams receive one surprise case to diagnose in 60 seconds.",e:"Write your personal troubleshooting order for bad AI.",m:"Four station folders, diagnosis boards, timer."}
+{num:3,name:"Model ER",tag:"Diagnose the data.",color:"#ffd84a",soft:"#fff6ca",art:"The Problem Might Be the Dataset.",artSub:"Caution colors replace neon chaos. Students now look for missing groups, bad labels, and irrelevant features.",days:[
+off("MON • JAN 18","MLK DAY","Schools/offices closed."),
+d("TUE • JAN 19","BIAS: WHO'S MISSING?","Identify sampling bias and explain who is underrepresented.","If you survey only basketball players, can you claim to know the whole school's favorite sport?",
+["Bias|A systematic pattern that can produce unfair or distorted results.","Sample|The group actually included in the data.","Population|The larger group a conclusion is meant to describe.","Representation|How well the sample reflects the population."],
+["Compare a lunch survey taken only in one club vs across the school.","Name who is missing.","Model a cautious conclusion that does not overclaim."],
+"Model ER Case #1: audit a fictional dataset and create a repair plan listing 5 missing or underrepresented examples.",
+"Bias Board: every group posts one 'WHO IS MISSING?' sticky and one consequence.",
+q("Which sample best represents all 7th graders?",["Only honor-roll students","Only athletes","A varied random sample across classes","Only students in one lunch"],2,"A varied sample across classes is more likely to represent the whole grade."),
+"Write a claim the biased dataset cannot support, then rewrite it cautiously.","Case-file packets, sticky notes, audit form."),
+d("WED • JAN 20","BAD LABELS","Explain how incorrect labels corrupt model learning.","What happens if the answer key is wrong?",
+["Label Error|A training example assigned the wrong category.","Ground Truth|The best available correct answer used for evaluation.","Quality Control|Checking data for mistakes before use.","Ambiguity|When an example reasonably fits more than one category."],
+["Show 10 training examples with 3 mislabeled.","Model how one bad label can distort a pattern.","Separate true mistakes from genuinely ambiguous cases."],
+"Label Rescue: inspect 24 examples, flag suspected label errors, and write evidence for every correction. You may not 'fix' a label without justification.",
+"Groups compare disagreements and classify them as error vs ambiguity.",
+q("Why is an ambiguous example different from a mislabeled example?",["Ambiguous examples can reasonably fit multiple categories","Mislabeled examples are always longer","Ambiguous examples are fake","There is no difference"],0,"Ambiguity is about uncertainty in the example; mislabeling is a data error."),
+"Which is more dangerous: a visible missing label or a confident wrong label? Explain.","Mislabeled card deck, red correction stickers."),
+d("THU • JAN 21","USEFUL VS IRRELEVANT FEATURES","Evaluate whether a feature is relevant to the prediction problem.","Should shoe color help predict whether someone likes math?",
+["Correlation|Two variables change together.","Causation|One factor directly produces a change in another.","Proxy|A feature that indirectly stands in for another trait.","Relevance|How useful a feature is to the prediction goal."],
+["Compare relevant and absurd features.","Explain that correlation does not automatically mean causation.","Show how a proxy feature can accidentally encode unfair information."],
+"Feature Surgery: remove 4 weak or risky features from a fictional admissions/recommendation model. Write a defense for keeping the remaining features.",
+"Red-team another group's feature list: identify one feature that could create unfairness or nonsense.",
+q("Which statement is safest?",["Correlation proves cause","A useful feature should connect to the prediction goal and be justified","More features always improve a model","Any available data should be used"],1,"Features should be relevant and justified; more is not automatically better."),
+"Name one feature you would refuse to use in a model and explain why.","Feature cards, scissors/sticky labels, audit sheet."),
+d("FRI • JAN 22","MODEL ER TRIAGE","Diagnose whether a failure comes from sample bias, labels, features, or insufficient data.","When an AI system fails, what should you inspect before blaming 'the AI'?",
+["Diagnosis|Identifying the most likely cause of a failure.","Evidence|Specific observations supporting a conclusion.","Intervention|A deliberate change made to improve the system.","Retest|Evaluate again after a change."],
+["Review the four failure types.","Model one case from symptom → evidence → diagnosis → intervention → retest.","Emphasize one change at a time."],
+"ER Rotation: 4 stations, 4 broken models. At each station write symptom, evidence, diagnosis, repair, and retest plan.",
+"Final triage: 90-second surprise case. Groups must agree on one diagnosis and one first intervention.",
+q("What is the strongest troubleshooting move?",["Change everything","Choose one evidence-supported intervention and retest","Ignore the failure","Use a prettier chart"],1,"Controlled changes make it possible to learn what actually fixed the problem."),
+"Write your personal AI troubleshooting order in five steps.","Four case folders, station sheets, timer.")
 ]},
-4:{label:"WEEK 4 • DATA DETECTIVES",days:[
-{d:"MON 1/25",t:"COLLECT REAL DATA",g:"I can design a harmless class survey that produces usable data.",b:"What makes a survey question easy to graph?",i:"Model clear categories and avoid personal/sensitive questions.",w:"Improve 3 messy survey questions.",y:"Groups choose a safe topic and collect class responses.",c:"Teacher checks categories before collection begins.",e:"What would make your survey results hard to use?",m:"Clipboards or Google Forms, tally sheets."},
-{d:"TUE 1/26",t:"CLEAN THE MESS",g:"I can identify blanks, duplicates, inconsistent spelling, and impossible values.",b:"Are 'Minecraft,' 'minecraft,' and 'Mine Craft' three categories?",i:"Demonstrate cleaning a messy mini dataset.",w:"Clean 8 rows together.",y:"Data Cleaning Relay: teams race to fix a deliberately messy dataset correctly.",c:"Spot-check one cleaned category.",e:"Why should data be cleaned before graphing?",m:"Messy data sheets or spreadsheet copies, highlighters."},
-{d:"WED 1/27",t:"EARLY DISMISSAL • QUICK DATA LAB",g:"I can summarize a dataset with totals and percentages.",b:"Which tells you more: 12 students or 60% of students?",i:"Quick model: count → total → percent.",w:"Calculate one class percentage.",y:"Fast Data Snapshot: each group turns one cleaned category into counts + percentages.",c:"One-minute table check.",e:"Write one accurate sentence describing your data.",m:"Calculators, cleaned datasets.",early:true},
-{d:"THU 1/28",t:"FIND THE PATTERN",g:"I can distinguish a pattern in data from a claim the data cannot support.",b:"If students who sleep more scored higher once, did sleep cause the score?",i:"Introduce pattern vs. causation in simple terms.",w:"Evaluate 3 claims: supported / unsupported.",y:"Evidence Court: teams receive a dataset and must approve or reject claims.",c:"State the exact evidence behind one approved claim.",e:"Write one claim your data supports and one it does not.",m:"Claim cards, datasets, YES/NO paddles."},
-{d:"FRI 1/29",t:"DATA STORY CHALLENGE",g:"I can summarize a dataset using a headline, evidence, and a limitation.",b:"What makes a headline misleading?",i:"Model a responsible data headline.",w:"Rewrite a dramatic bad headline.",y:"Teams create a one-page 'Data Story' from their class dataset.",c:"Gallery walk: tag one strong evidence statement.",e:"What limitation should readers know?",m:"Chart paper or slides, markers."}
+{num:4,name:"Human in the Loop",tag:"Revise with purpose.",color:"#9bdc65",soft:"#eaffda",art:"Human Judgment Enters the Room.",artSub:"The visuals become calmer. Students compare raw output with human revision and explain every change.",days:[
+d("MON • JAN 25","HUMAN REVIEW","Explain why human review is part of responsible AI use.","What decisions should never be accepted just because a model says so?",
+["Human-in-the-loop|A process where people review, correct, or approve model decisions.","Oversight|Monitoring a system's behavior and consequences.","Appeal|A way to challenge or review a decision.","Accountability|Responsibility for the outcome."],
+["Show an AI recommendation with a human review checkpoint.","Discuss low-stakes vs high-stakes decisions.","Model how review adds context a model may not have."],
+"Decision Ladder: rank 12 AI uses from low-stakes to high-stakes and assign the amount of human oversight each should require.",
+"Defend your top 3 highest-oversight choices in writing.",
+q("Which use most clearly requires strong human oversight?",["Playlist recommendation","Autocorrect suggestion","Medical diagnosis support","Wallpaper generator"],2,"Health decisions can have serious consequences and require expert review."),
+"Why does 'human in the loop' matter even when accuracy is high?","Decision cards, oversight ladder sheet."),
+d("TUE • JAN 26","PROMPT ≠ THINKING","Analyze how human instructions shape generative AI output.","If two people use the same AI but get different results, what might explain the difference?",
+["Prompt|Instructions or context given to a generative model.","Constraint|A requirement that limits acceptable output.","Iteration|Refining a prompt or output based on evidence.","Evaluation Criteria|Rules used to judge whether an output is good enough."],
+["Compare vague vs constrained prompts.","Show how better instructions improve relevance but do not guarantee truth.","Model a prompt revision log."],
+"Prompt Clinic: revise 5 weak prompts for clarity, audience, format, constraints, and evidence requirements. Then rank which revision is strongest and why.",
+"Peer review with a 5-part prompt checklist.",
+q("What does a stronger prompt improve most reliably?",["Truthfulness automatically","Clarity of the requested task","Internet access","Model intelligence"],1,"Clearer instructions improve task alignment, not guaranteed factual accuracy."),
+"Write one thing prompting can improve and one thing prompting cannot guarantee.","Prompt cards, revision checklist."),
+d("WED • JAN 27","EARLY DISMISSAL • BEFORE/AFTER","Compare raw AI output with human revision and justify changes.","Which is stronger: an original draft with flaws or an edited draft with evidence-based revisions?",
+["Draft|An initial version meant to be improved.","Revision|A purposeful change to improve quality.","Criteria|Standards used to judge work.","Attribution|Explaining what came from a tool and what a person changed."],
+["Show a short before/after example.","Highlight changes in accuracy, clarity, tone, and organization.","Explain attribution expectations."],
+"Rapid Revision Lab: improve one flawed AI paragraph or graphic. Mark every human change and label the reason: accuracy, clarity, evidence, audience, or design.",
+"Partner must identify at least 3 visible human decisions.",
+q("What makes a revision meaningful?",["It changes the font","It responds to a specific problem or criterion","It makes the work longer","It hides the original"],1,"A meaningful revision solves an identified issue."),
+"Name the most important human change you made and why.","Before/after samples, highlighters, revision key."),
+d("THU • JAN 28","EVIDENCE COURT","Distinguish supported claims from unsupported conclusions.","If two variables rise together, what can you safely claim?",
+["Claim|A statement that can be supported or challenged.","Evidence|Data or observations used to support a claim.","Reasoning|The explanation connecting evidence to the claim.","Limitation|A reason the conclusion may not apply broadly."],
+["Model claim-evidence-reasoning with a small dataset.","Reject a causation claim unsupported by the data.","Add a limitation statement."],
+"Evidence Court: groups receive a dataset and 8 claims. Approve, reject, or revise each claim, citing exact numbers.",
+"One group prosecutes a weak claim; another defends only with evidence.",
+q("Which statement is strongest?",["The graph proves X caused Y","In this dataset, X and Y increased together","X always causes Y","The model knows why"],1,"The data can support an observed relationship without proving cause."),
+"Write one cautious claim and one limitation from today's data.","Claim cards, dataset, CER organizer."),
+d("FRI • JAN 29","HUMAN EDITOR CHALLENGE","Produce a polished revision that documents AI contribution and human decisions.","What makes work feel human-directed instead of tool-directed?",
+["Curation|Selecting the strongest material for a purpose.","Voice|The distinctive way a person communicates.","Synthesis|Combining ideas into a coherent new whole.","Transparency|Clearly explaining tool use and changes."],
+["Show a chaotic AI draft and a curated human version.","Model deleting unnecessary content, reorganizing ideas, and checking claims.","Show a simple AI-use note."],
+"Editor Sprint: transform an overgenerated one-page output into a concise, accurate product for a specific audience. Maximum 50% of the original wording may remain.",
+"Gallery walk: peers label where they see human judgment.",
+q("Which action best demonstrates human authorship?",["Copying the whole output","Selecting, checking, reorganizing, and rewriting based on criteria","Changing one color","Removing the AI-use note"],1,"Human authorship is visible in the decisions and revisions."),
+"Identify three decisions in your final version that a tool did not make for you.","Messy draft packet, editing checklist.")
 ]},
-5:{label:"WEEK 5 • GRAPH CRIME SCENE",days:[
-{d:"MON 2/1",t:"PICK THE RIGHT GRAPH",g:"I can choose a graph type that matches the question and data.",b:"Would you use a line graph for favorite snacks?",i:"Review bar, line, pie, scatter with purpose—not decoration.",w:"Match 6 datasets to graph types.",y:"Graph Match Relay: teams physically race dataset cards to the correct graph station.",c:"Explain one match.",e:"Which graph is best for categories? For change over time?",m:"Graph-type station signs, dataset cards."},
-{d:"TUE 2/2",t:"GRAPH CRIME: CROPPED AXES",g:"I can explain how axis choices can exaggerate differences.",b:"Can two numbers look dramatically different even when they are close?",i:"Show full vs. cropped axis examples.",w:"Compare visual impression to actual difference.",y:"Crime Scene #1: teams mark the misleading element and redraw the graph.",c:"What changed when the axis started at zero?",e:"How can an axis manipulate a viewer?",m:"Bad graph printouts, rulers, graph paper."},
-{d:"WED 2/3",t:"GRAPH CRIME: BAD SCALES & LABELS",g:"I can identify missing labels, inconsistent scales, and confusing units.",b:"What information must every graph tell the viewer?",i:"Model title, axes, units, intervals, legend.",w:"Repair one incomplete graph.",y:"Evidence Tagging: teams place 'crime tape' labels on every graph error they find.",c:"Count and defend each identified error.",e:"List 3 things every clear graph needs.",m:"Printed graphs, sticky flags, yellow tape strips."},
-{d:"THU 2/4",t:"GRAPH CRIME: CHERRY-PICKING",g:"I can explain how selecting only part of a dataset can change the story.",b:"If I show only your best quiz score, does that describe your whole quarter?",i:"Model full timeline vs. selected dates.",w:"Compare two headlines from the same data.",y:"Headline Trap: groups match cherry-picked graphs to the full dataset and expose the trick.",c:"Which missing data changed the story most?",e:"Why should viewers ask what data is missing?",m:"Graph pairs, headline cards."},
-{d:"FRI 2/5",t:"GRAPH CRIME FINAL CASE",g:"I can investigate and redesign a misleading visualization.",b:"What is the first thing you inspect on an unfamiliar graph?",i:"Review the Graph Crime checklist.",w:"Solve one final case together.",y:"Teams receive one mystery graph, write a crime report, and rebuild it correctly.",c:"2-minute case presentation.",e:"What makes a visualization trustworthy?",m:"Mystery graph folders, graph paper or spreadsheet tools."}
+{num:5,name:"Data Detective Bureau",tag:"Make the evidence visible.",color:"#58d7ee",soft:"#dcf8ff",art:"Data Takes Center Stage.",artSub:"AI imagery fades back. The page becomes a cleaner analysis workspace because students now care more about evidence than spectacle.",days:[
+d("MON • FEB 1","DESIGN A GOOD SURVEY","Create a survey question that produces usable, ethical class data.","What makes a survey question impossible to graph well?",
+["Categorical Data|Values placed into named groups.","Numerical Data|Values represented by numbers.","Leading Question|A question worded to push respondents toward an answer.","Response Option|A choice provided to a respondent."],
+["Compare good and bad survey questions.","Model mutually clear categories.","Exclude personal/sensitive data."],
+"Teams design a 5-question safe survey around games, school preferences, tech habits, or project choices. Every question must state its data type.",
+"Survey audit: another team must identify one ambiguity, missing option, or leading phrase.",
+q("Which question is most graphable?",["Why is coding awesome?","What is your favorite project type: build, code, research, presentation?","Tell me about yourself","Do you agree school is too long?"],1,"Clear categories produce structured data."),
+"Revise one of your questions based on peer feedback.","Survey planning sheet, Chromebooks or paper."),
+d("TUE • FEB 2","COLLECT + CLEAN","Identify duplicates, blanks, inconsistent categories, and impossible values.","Are 'Minecraft,' 'minecraft,' and 'Mine Craft' three different categories?",
+["Cleaning|Correcting or standardizing data before analysis.","Missing Value|A response that was not recorded.","Duplicate|The same record entered more than once.","Standardize|Make equivalent values follow the same format."],
+["Demonstrate a messy dataset.","Show how cleaning decisions can change totals.","Keep a cleaning log instead of silently changing data."],
+"Data Cleaning Relay: repair a 30-row messy dataset, then clean your own survey responses. Document every change.",
+"Teams exchange cleaned data and try to find one missed issue.",
+q("Why keep a cleaning log?",["To make the sheet longer","To document how raw data changed","To hide mistakes","To avoid percentages"],1,"A cleaning log makes data handling transparent."),
+"List two cleaning decisions your group made and how they affected the dataset.","Messy dataset, spreadsheet or printed table."),
+d("WED • FEB 3","SUMMARIZE THE DATA","Calculate totals, percentages, and simple averages appropriately.","Which tells readers more: 12 students or 60% of students?",
+["Frequency|How many times a value occurs.","Percentage|A part out of 100.","Mean|The numerical average.","Median|The middle value after ordering data."],
+["Model frequency table and percentage calculations.","Compare mean vs median on a skewed example.","Choose summaries based on data type."],
+"Complete a 12-question data summary set, then calculate at least 5 summary statistics from your team's dataset.",
+"Check totals: categorical percentages should be explainable and totals should make sense.",
+q("15 of 25 students chose gaming. What percentage is that?",["15%","25%","60%","75%"],2,"15 ÷ 25 = .60 = 60%."),
+"Write two numerical findings from your data without interpreting them yet.","Calculators, spreadsheets, summary practice."),
+d("THU • FEB 4","PATTERN VS CLAIM","Write evidence-based claims without overreaching.","If students who sleep more scored higher in one dataset, did sleep cause the score?",
+["Trend|A general direction visible in data.","Outlier|A value far from most others.","Association|A relationship observed between variables.","Limitation|A reason to be cautious about a conclusion."],
+["Model a scatter pattern without claiming cause.","Identify an outlier.","Add a limitation sentence."],
+"Evidence Court returns: write 4 claims from your dataset—2 supported, 1 unsupported, 1 deliberately exaggerated. Another team must identify which is which.",
+"Cross-examination: reviewers must cite exact values.",
+q("What can a class survey usually support?",["Universal claims about all people","Claims about the surveyed sample","Proof of causation","Perfect predictions"],1,"The safest conclusion is about the sample actually measured."),
+"Write one supported claim and one limitation.","Team dataset, claim cards."),
+d("FRI • FEB 5","DATA STORY","Create a concise data story with evidence, visualization plan, and limitations.","What makes a headline accurate instead of dramatic?",
+["Headline|A short statement summarizing a key finding.","Context|Background needed to interpret data.","Annotation|A note added to explain an important point in a visual.","Audience|The people the communication is designed for."],
+["Model a responsible headline.","Show how context changes interpretation.","Draft an annotation for one key value."],
+"Build a one-page Data Story: headline, 3 numerical findings, 1 limitation, and a plan for two different graphs.",
+"Peer editor must challenge any claim that lacks a number.",
+q("Which headline is most responsible?",["EVERYONE LOVES CODING","In our 25-student sample, 60% preferred coding projects","Coding is objectively best","Data proves coding causes happiness"],1,"It names the sample and reports the actual percentage."),
+"Write your final headline and the number that supports it.","Chart paper or slides, dataset.")
 ]},
-6:{label:"WEEK 6 • BUILD YOUR AI BOOTH",days:[
-{d:"MON 2/8",t:"CHOOSE YOUR SMART SYSTEM",g:"I can define a classification or recommendation problem and identify its needed data.",b:"What should your system predict or recommend?",i:"Show 6 booth examples and model one problem statement.",w:"Turn vague ideas into testable problems.",y:"Teams choose Game Match, Pet Match, Movie Mood, Spam Detector, Outfit AI, Music Match, or pitch another safe idea.",c:"Teacher approves problem + output.",e:"What exactly will your model output?",m:"Project choice cards, planning sheet."},
-{d:"TUE 2/9",t:"BUILD THE TRAINING SET",g:"I can create labeled training examples with useful features.",b:"How many examples would make your model believable?",i:"Model a small but varied training table.",w:"Create 3 examples together.",y:"Teams build their own training set and define features/labels.",c:"Peer audit: identify one missing type of example.",e:"What kind of example do you still need?",m:"Spreadsheet or index cards, feature checklist."},
-{d:"WED 2/10",t:"TEST + SCORE YOUR MODEL",g:"I can test unseen examples and calculate accuracy.",b:"What counts as a fair test?",i:"Review unseen test data and accuracy.",w:"Test one sample model.",y:"Teams swap test cases with another group and record predictions.",c:"Calculate accuracy before changing the model.",e:"What failed most often?",m:"Test-case cards, calculators, scoring sheet."},
-{d:"THU 2/11",t:"VISUALIZE + BIAS CHECK",g:"I can create two useful visualizations and identify one limitation or bias risk.",b:"What graph would help a visitor understand your model fastest?",i:"Model one useful graph and one bias-warning statement.",w:"Critique sample booth visuals.",y:"Teams build 2 graphs and a 'DO NOT OVERTRUST THIS MODEL' warning card.",c:"Teacher checks graphs match the data.",e:"What could make your model wrong or unfair?",m:"Spreadsheet/chart tools, poster materials."},
-{d:"FRI 2/12",t:"NO SCHOOL",g:"Administrative Day — no student instruction.",b:"",i:"",w:"",y:"",c:"",e:"",m:"District closed to students.",off:true}
+{num:6,name:"Graph Crime Lab",tag:"Charts can lie politely.",color:"#8f79ff",soft:"#ece8ff",art:"Cleaner Visuals. Harder Questions.",artSub:"The art is now controlled and purposeful. Students focus on how design choices shape interpretation.",days:[
+d("MON • FEB 8","PICK THE RIGHT GRAPH","Choose graph types based on data and question.","Would you use a line graph for favorite snacks?",
+["Bar Graph|Compares categories.","Line Graph|Shows change across an ordered sequence, often time.","Pie Chart|Shows parts of one whole when categories are few.","Scatter Plot|Shows relationships between two numerical variables."],
+["Match four questions to four graph types.","Explain why graph choice depends on the question.","Show one wrong graph choice and why it hides the pattern."],
+"Graph Match Relay: sort 20 dataset/question cards to the best graph type, then write a one-sentence reason for each.",
+"Challenge another team's three weakest matches.",
+q("Best graph for monthly temperature over a year?",["Pie","Line","Scatter","Pictograph"],1,"Time is ordered, so a line graph clearly shows change."),
+"Choose one graph type your group misused today and explain the correction.","Graph station signs, data cards."),
+d("TUE • FEB 9","CROPPED AXIS CRIME","Explain how axis ranges can exaggerate differences.","Can 98 and 96 look dramatically different?",
+["Axis|A scale used to position values.","Scale|The numerical intervals shown on an axis.","Baseline|The starting reference point.","Distortion|A design choice that changes how differences appear."],
+["Show 98 vs 96 on a 0–100 axis and 95–100 axis.","Calculate the actual 2-point difference.","Discuss when nonzero baselines require explanation."],
+"Crime Scene #1: inspect 8 graphs and rank them from fair to misleading. Redesign the two worst.",
+"Write a 'viewer warning' for one graph.",
+q("Why can a cropped axis mislead?",["It changes the raw numbers","It can visually magnify small differences","It adds categories","It always starts at zero"],1,"The numbers stay the same, but their visual difference can appear much larger."),
+"Describe one situation where a nonzero baseline should be clearly labeled and justified.","Bad graph packet, rulers, graph paper."),
+d("WED • FEB 10","SCALE + LABEL CRIMES","Identify missing labels, inconsistent intervals, and unit problems.","What must a reader know before trusting a graph?",
+["Interval|The amount between scale marks.","Unit|The measurement used, such as dollars or percent.","Legend|A key explaining visual categories.","Title|A concise statement of what the graph shows."],
+["Show a graph with three simultaneous problems.","Model a systematic graph audit.","Separate cosmetic preferences from factual clarity."],
+"Evidence Tagging: place crime labels on 10 graphs. Each tag must name the error and explain the consequence.",
+"Score 1 point for finding a real problem, lose 1 for calling a color preference a data crime.",
+q("Which omission most directly blocks interpretation?",["No decorative border","No units on a numerical axis","No emoji","No 3D effect"],1,"Without units, the values may be meaningless."),
+"Write your 5-item graph audit checklist.","Printed graph set, crime-tag stickers."),
+d("THU • FEB 11","CHERRY-PICKING","Explain how selecting only part of a dataset can manipulate a story.","If I show only your best quiz score, did I describe your quarter?",
+["Cherry-picking|Selecting evidence that supports one story while ignoring relevant evidence.","Time Window|The period included in an analysis.","Context|Information needed to interpret a result.","Selection Bias|Distortion caused by how data is chosen."],
+["Show full trend vs selected dates.","Write two opposite headlines from the same dataset.","Ask what information each headline hides."],
+"Headline Trap: pair 6 cherry-picked graphs with the full dataset. Rewrite every misleading headline.",
+"Groups create one deliberately misleading graph and swap with another group to expose it.",
+q("What question best exposes cherry-picking?",["Is the font nice?","What relevant data is missing?","Is the title short?","Does the graph use blue?"],1,"Missing relevant data is the central concern."),
+"Name one piece of context that can completely change a graph's story.","Graph pairs, headline cards."),
+off("FRI • FEB 12","ADMINISTRATIVE DAY","No student instruction.")
+]},
+{num:7,name:"Human-Centered AI Expo",tag:"Build something worth trusting.",color:"#ffffff",soft:"#f7f7f7",art:"Human Decisions Take the Lead.",artSub:"The site is intentionally cleaner now. The flashy AI aesthetic has faded because students should be able to explain the system, not hide behind it.",days:[
+off("MON • FEB 15","PRESIDENT'S DAY","Schools/offices closed."),
+d("TUE • FEB 16","PROJECT LAUNCH","Define a useful classification/recommendation problem and success criteria.","What should your system actually help someone decide?",
+["User|The person the system is designed to help.","Use Case|The specific situation where the system will be used.","Success Criteria|Measurable conditions for a successful solution.","Constraint|A limit the design must respect."],
+["Show Game Match, Pet Match, Movie Mood, Spam Detector, Outfit AI, Music Match.","Model a strong problem statement.","Set criteria: testable, explainable, safe, enough data."],
+"Teams choose or pitch a system. Submit problem statement, user, output, 5–8 features, label structure, and 3 success criteria.",
+"Teacher conference: no team builds until the problem and data plan are approved.",
+q("Which project statement is strongest?",["Make an AI","Recommend a game category using genre, multiplayer, difficulty, and session-length preferences","Do something with data","Make a cool chatbot"],1,"It names the task, output, and useful features."),
+"Write your team's exact prediction/recommendation question.","Project planning packet, Chromebooks."),
+d("WED • FEB 17","BUILD THE DATASET","Create a varied labeled training set and a separate test set.","How many examples are enough to expose a weak rule?",
+["Schema|The planned fields/columns in a dataset.","Record|One complete example or row.","Validation|Checking that data follows expected rules.","Holdout Set|Test examples reserved from training."],
+["Model a clean dataset schema.","Require consistent labels and varied examples.","Create a 70/30-ish training/test split appropriate to the small project."],
+"Teams build at least 24 labeled examples: minimum 16 training + 8 held-out test examples. Complete a quality audit before testing.",
+"Peer dataset audit checks missing values, inconsistent labels, duplicates, and weak coverage.",
+q("Why hold out test examples?",["To make the spreadsheet shorter","To evaluate on examples not used to create the rules","To hide mistakes","To remove labels"],1,"Held-out examples make the test more meaningful."),
+"Name one gap your peer audit found and how you repaired it.","Spreadsheet or index cards, audit checklist."),
+d("THU • FEB 18","TEST + VISUALIZE + AUDIT","Calculate accuracy, create two useful visualizations, and document model limitations.","What result would make you redesign your model before presenting it?",
+["Performance|How well the model meets evaluation criteria.","Error Analysis|Studying wrong predictions for patterns.","Visualization|A graphical representation of data.","Limitation|A known weakness or boundary of the system."],
+["Model test table with predicted vs actual.","Calculate accuracy and identify repeated error type.","Choose two graphs that answer different questions."],
+"Run all 8+ test examples. Calculate accuracy. Complete error analysis. Create two different visualizations. Write a 3-item bias/limitation warning.",
+"Teacher checkpoint requires evidence before teams move to booth design.",
+q("What should happen after a model gets 6/8 correct?",["Call it perfect","Calculate 75%, inspect the two misses, and decide whether revision is needed","Delete the two misses","Only report the six correct"],1,"Errors are evidence, not inconveniences."),
+"State your accuracy, biggest error pattern, and one limitation.","Test table, calculator, graphing tool."),
+d("FRI • FEB 19","AI EXPO","Defend a model using evidence, demonstrate it live, and respond to critique.","What would convince a visitor that your model deserves limited trust?",
+["Transparency|Explaining how a system works and what data it uses.","Demonstration|Showing the system working on a real example.","Defense|Using evidence to justify design choices.","Feedback|Information from users used for improvement."],
+["Model a 90-second booth pitch.","Show what must be visible: problem, features, training data, test data, accuracy, graphs, limitations.","Model answering a hard visitor question without bluffing."],
+"AI Booth Expo: every visitor supplies an input, receives a prediction, checks the explanation, and rates the model's usefulness and trustworthiness. Every team member must defend one design decision.",
+"Final score includes live demo, data quality, accuracy evidence, two visualizations, limitation statement, and individual explanation.",
+q("Which final claim is most responsible?",["Our AI is always right","Our model scored 82% on 11 held-out tests and struggles most with ___","AI proved our idea","No limitations found"],1,"Responsible reporting includes the test evidence and a known limitation."),
+"Final reflection: What did you trust about AI in Week 1 that you would question now?","Booth materials, devices, rubric, visitor rating slips.")
 ]}
-};
+];
 
-let currentWeek=1,currentDay=0;
+function d(date,topic,mission,bell,vocab,model,youdo,lab,cfu,exit,materials){
+ return {date,topic,mission,bell,vocab:vocab.map(x=>x.split("|")),model,youdo,lab,cfu,exit,materials,off:false};
+}
+function off(date,topic,mission){return {date,topic,mission,bell:"",vocab:[],model:[],youdo:"",lab:"",cfu:null,exit:"",materials:"",off:true}}
+function q(prompt,choices,correct,explain){return {prompt,choices,correct,explain}}
 
-function renderWeek(){
-  const w=weeks[currentWeek];
-  $("#weekLabel").textContent=w.label;
-  $$(".week-tab").forEach(b=>b.classList.toggle("active",Number(b.dataset.week)===currentWeek));
-  const grid=$("#dayGrid"); grid.innerHTML="";
-  w.days.forEach((day,i)=>{
-    const btn=document.createElement("button");
-    btn.className="day-btn"+(i===currentDay?" active":"")+(day.off?" no-school":"");
-    btn.innerHTML="<small>"+day.d+"</small><b>"+day.t+"</b>";
-    btn.addEventListener("click",()=>{currentDay=i;renderWeek();renderDay();});
-    grid.appendChild(btn);
-  });
-  renderDay();
+let currentWeek=0,currentDay=0,currentSection=0,timerDefault=300,timerRemaining=300,timerInterval=null;
+
+function show(id){$$(".screen").forEach(x=>x.classList.remove("active"));$(id)?.classList.add("active");window.scrollTo({top:0,behavior:"smooth"})}
+function setWorld(w){
+ currentWeek=w;
+ const wk=weeks[w];
+ document.documentElement.style.setProperty("--world",wk.color);
+ document.documentElement.style.setProperty("--world-soft",wk.soft);
+ $("#statusText").textContent="MODEL STATUS: WEEK "+wk.num+" / 7";
+ const stage=$("#aiStage");
+ if(stage){
+   stage.className="ai-stage week-art-"+wk.num;
+   $("#artWeek").textContent="WEEK "+wk.num+" VISUAL";
+   $("#artTitle").textContent=wk.art;
+   $("#artSubtitle").textContent=wk.artSub;
+ }
+}
+function buildHome(){
+ const p=$("#worldPreview");p.innerHTML="";
+ weeks.forEach((w,i)=>{
+   const b=document.createElement("button");b.className="world-chip";b.style.setProperty("--chip",w.soft);
+   b.innerHTML="<span>WEEK "+w.num+"</span><strong>"+w.name+"</strong><small>"+w.tag+"</small>";
+   b.onclick=()=>{setWorld(i);buildMap();show("#mapScreen")};p.appendChild(b);
+ });
+}
+function buildMap(){
+ const tabs=$("#worldTabs");tabs.innerHTML="";
+ weeks.forEach((w,i)=>{
+  const b=document.createElement("button");b.className="world-tab"+(i===currentWeek?" active":"");b.textContent="W"+w.num+" • "+w.name;
+  b.onclick=()=>{setWorld(i);currentDay=0;buildMap()};tabs.appendChild(b);
+ });
+ const grid=$("#dayGrid");grid.innerHTML="";
+ weeks[currentWeek].days.forEach((day,i)=>{
+  const b=document.createElement("button");b.className="day-card"+(day.off?" off":"");
+  b.innerHTML="<span class='day-number'>DAY "+(i+1)+"</span><span class='date'>"+day.date+"</span><strong>"+day.topic+"</strong><p>"+day.mission+"</p>"+(!day.off?"<span class='game-tag'>"+(day.lab?"HANDS-ON LAB":"LESSON")+"</span>":"");
+  b.onclick=()=>{currentDay=i;currentSection=0;renderLesson();show("#lessonScreen")};grid.appendChild(b);
+ });
+}
+function sectionsFor(day){
+ if(day.off)return [
+  {label:"NO SCHOOL",title:day.topic,html:"<p class='big-prompt'>"+day.mission+"</p>"}
+ ];
+ return [
+  {label:"BELL RINGER",title:"Start with a claim.",html:"<p class='big-prompt'>"+day.bell+"</p><div class='work-box'>Write first. Then defend your answer with a partner.</div>"},
+  {label:"TARGET",title:day.topic,html:"<p class='big-prompt'>"+day.mission+"</p><div class='work-box'>You should be able to prove this by the end of class.</div>"},
+  {label:"VOCAB",title:"Words you need to use correctly.",html:"<div class='vocab-grid'>"+day.vocab.map(v=>"<div class='vocab-card'><b>"+v[0]+"</b><span>"+v[1]+"</span></div>").join("")+"</div>"},
+  {label:"I DO",title:"Watch the reasoning, not just the answer.",html:"<ol>"+day.model.map(x=>"<li>"+x+"</li>").join("")+"</ol>"},
+  {label:"WE DO",title:"Now we test the idea together.",html:"<p class='big-prompt'>As a class, apply today's idea to one fresh example. Every answer must include evidence, not just a guess.</p>"},
+  {label:"YOU DO",title:"Your turn. Do the work.",html:"<p class='big-prompt'>"+day.youdo+"</p><div class='work-box'>Older-kid rule: if your answer is one sentence when the task asks for evidence, it is not finished.</div>"},
+  {label:"LAB / CHALLENGE",title:"Use it under pressure.",html:"<p class='big-prompt'>"+day.lab+"</p>"},
+  {label:"CFU",title:day.cfu.prompt,html:""},
+  {label:"EXIT TICKET",title:"Prove what you learned.",html:"<p class='big-prompt'>"+day.exit+"</p><div class='work-box'><b>Materials:</b> "+day.materials+"</div>"}
+ ];
+}
+function renderLesson(){
+ const day=weeks[currentWeek].days[currentDay], secs=sectionsFor(day), sec=secs[currentSection];
+ $("#lessonDate").textContent=day.date;$("#lessonTopic").textContent=day.topic;$("#sectionLabel").textContent=sec.label;$("#lessonTitle").textContent=sec.title;$("#lessonContent").innerHTML=sec.html;
+ $("#sectionCount").textContent=(currentSection+1)+" / "+secs.length;
+ const track=$("#progressTrack");track.innerHTML="";
+ secs.forEach((s,i)=>{const b=document.createElement("button");b.className="progress-step"+(i===currentSection?" active":i<currentSection?" complete":"");b.innerHTML="<span>"+(sectionMeta[i]?.[0]||"•")+"</span>"+(sectionMeta[i]?.[1]||s.label);b.onclick=()=>{currentSection=i;renderLesson()};track.appendChild(b)});
+ const mount=$("#gameMount");mount.hidden=true;mount.innerHTML="";
+ if(!day.off && currentSection===7 && day.cfu){
+  mount.hidden=false;
+  mount.innerHTML="<div class='cfu-options'>"+day.cfu.choices.map((x,i)=>"<button data-cfu='"+i+"'>"+String.fromCharCode(65+i)+". "+x+"</button>").join("")+"</div><div class='game-result' id='cfuResult'>Choose the best answer.</div>";
+  $$("[data-cfu]").forEach(b=>b.onclick=()=>{const i=Number(b.dataset.cfu);$("#cfuResult").textContent=(i===day.cfu.correct?"✅ Correct. ":"❌ Not yet. ")+day.cfu.explain});
+ }
+ if(!day.off && currentSection===6){
+  mount.hidden=false;
+  mount.innerHTML="<button id='labStart'>START 5-MINUTE LAB TIMER</button><button id='labPrompt'>RANDOM DEFENSE PROMPT</button><div class='game-result' id='labResult'>Complete the challenge above, then defend one decision.</div>";
+  $("#labStart").onclick=()=>{timerDefault=300;timerRemaining=300;openTimer()};
+  $("#labPrompt").onclick=()=>{const prompts=["What evidence supports that choice?","What would make your result less trustworthy?","What did your group change after testing?","Which example most challenged your rule?","What data is missing?","What would you test next?"];$("#labResult").textContent=prompts[Math.floor(Math.random()*prompts.length)]};
+ }
+ $("#prevSectionBtn").disabled=currentSection===0;$("#nextSectionBtn").textContent=currentSection===secs.length-1?"FINISH →":"NEXT →";
+ renderTeacher(day);
+}
+function renderTeacher(day){
+ $("#teacherContent").innerHTML="<div class='work-box'><b>Today:</b> "+day.mission+"</div><h3>Look for</h3><p>Students should justify choices with specific evidence, calculations, examples, or observed errors—not vague opinions.</p><h3>Materials</h3><p>"+(day.materials||"No student instruction.")+"</p><h3>Pressure move</h3><p>Ask: <b>How do you know?</b> Then ask: <b>What would make you change your mind?</b></p>";
 }
 
-function renderDay(){
-  const day=weeks[currentWeek].days[currentDay];
-  $("#dayDate").textContent=day.d;
-  $("#dayTitle").textContent=day.t;
-  $("#dayGoal").textContent=day.g;
-  $("#dayBadge").textContent=day.off?"NO SCHOOL":"DAY "+(currentDay+1);
-  $("#bellRinger").textContent=day.off?"—":day.b;
-  $("#iDo").textContent=day.off?"—":day.i;
-  $("#weDo").textContent=day.off?"—":day.w;
-  $("#youDo").textContent=day.off?"—":day.y;
-  $("#cfu").textContent=day.off?"—":day.c;
-  $("#exitTicket").textContent=day.off?"—":day.e;
-  $("#materials").textContent=day.m;
-}
+$("#enterLabBtn").onclick=()=>{setWorld(0);buildMap();show("#mapScreen")};
+$("#todayBtn").onclick=()=>{setWorld(0);currentDay=0;currentSection=0;renderLesson();show("#lessonScreen")};
+$("#homeBtn").onclick=()=>show("#homeScreen");$("#mapHomeBtn").onclick=()=>show("#homeScreen");$("#backToMapBtn").onclick=()=>{buildMap();show("#mapScreen")};
+$("#nextSectionBtn").onclick=()=>{const n=sectionsFor(weeks[currentWeek].days[currentDay]).length;if(currentSection<n-1){currentSection++;renderLesson()}else{buildMap();show("#mapScreen")}};
+$("#prevSectionBtn").onclick=()=>{if(currentSection>0){currentSection--;renderLesson()}};
+$("#resetGameBtn").onclick=()=>renderLesson();
 
-$$(".week-tab").forEach(btn=>btn.addEventListener("click",()=>{
-  currentWeek=Number(btn.dataset.week); currentDay=0; renderWeek();
-}));
+function drawer(id,open){const d=$(id);d.classList.toggle("open",open);d.setAttribute("aria-hidden",String(!open));$("#drawerScrim").hidden=!open}
+$("#teacherBtn").onclick=()=>drawer("#teacherDrawer",true);$("#accessBtn").onclick=()=>drawer("#accessDrawer",true);$$(".close-drawer").forEach(b=>b.onclick=()=>drawer("#"+b.dataset.close,false));$("#drawerScrim").onclick=()=>{$$(".drawer").forEach(d=>d.classList.remove("open"));$("#drawerScrim").hidden=true};
+$$(".toggle-control").forEach(b=>b.onclick=()=>{const on=b.getAttribute("aria-pressed")!=="true";b.setAttribute("aria-pressed",String(on));document.body.classList.toggle(b.dataset.setting.replace(/[A-Z]/g,m=>"-"+m.toLowerCase()),on)});
+$("#presentBtn").onclick=()=>document.fullscreenElement?document.exitFullscreen?.():document.documentElement.requestFullscreen?.();
 
-$("#revealFailBtn")?.addEventListener("click",()=>$("#failReveal").classList.toggle("hidden"));
-$("#fullscreenBtn")?.addEventListener("click",()=>document.fullscreenElement?document.exitFullscreen?.():document.documentElement.requestFullscreen?.());
+function renderTimer(){const m=Math.floor(timerRemaining/60),s=timerRemaining%60;$("#timerDisplay").textContent=String(m).padStart(2,"0")+":"+String(s).padStart(2,"0")}
+function openTimer(){$("#timerOverlay").hidden=false;renderTimer()}function closeTimer(){clearInterval(timerInterval);timerInterval=null;$("#timerOverlay").hidden=true}
+$("#timerBtn").onclick=openTimer;$("#timerCloseBtn").onclick=closeTimer;$("#timerResetBtn").onclick=()=>{clearInterval(timerInterval);timerInterval=null;timerRemaining=timerDefault;renderTimer()};
+$$("[data-minutes]").forEach(b=>b.onclick=()=>{timerDefault=Number(b.dataset.minutes)*60;timerRemaining=timerDefault;renderTimer()});
+$("#timerStartBtn").onclick=()=>{if(timerInterval){clearInterval(timerInterval);timerInterval=null;$("#timerStartBtn").textContent="START";return}$("#timerStartBtn").textContent="PAUSE";timerInterval=setInterval(()=>{if(timerRemaining>0){timerRemaining--;renderTimer()}else{clearInterval(timerInterval);timerInterval=null;$("#timerStartBtn").textContent="START"}},1000)};
 
-renderWeek();
+document.addEventListener("keydown",e=>{if(e.key==="ArrowRight"&&$("#lessonScreen").classList.contains("active"))$("#nextSectionBtn").click();if(e.key==="ArrowLeft"&&$("#lessonScreen").classList.contains("active"))$("#prevSectionBtn").click();if(e.key.toLowerCase()==="t")$("#teacherBtn").click();if(e.key.toLowerCase()==="f")$("#presentBtn").click()});
 
-const failHints={
-  hands:"Look closely at the robot's hands and body parts. Generative AI often struggles with anatomy, counts, symmetry, and how parts connect.",
-  text:"Inspect signs, labels, screens, and tiny writing. Generated images can imitate the look of text without consistently producing meaningful words.",
-  objects:"Ask whether every object is physically possible and whether parts connect logically. AI can create an object that looks believable at first glance but makes no sense on inspection.",
-  data:"Charts can look polished while using nonsense labels, impossible scales, or meaningless patterns. A professional-looking graph is not automatically valid evidence."
-};
-$$(".fail-check").forEach(btn=>btn.addEventListener("click",()=>{
-  $$(".fail-check").forEach(b=>b.classList.toggle("active",b===btn));
-  $("#failHint").textContent=failHints[btn.dataset.fail];
-}));
-$("#jumpTodayBtn")?.addEventListener("click",()=>{
-  currentWeek=1;currentDay=0;renderWeek();
-  document.querySelector(".lesson-browser")?.scrollIntoView({behavior:"smooth",block:"start"});
-});
+buildHome();setWorld(0);
