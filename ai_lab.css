@@ -597,3 +597,58 @@ body[data-week="1"] .lesson-art-label{
 .work-box{
   background:#fff4a8 !important;
 }
+
+
+/* ===== MLM10: SAFE TAGLINE STRIPS + RESTORED WEEK ART ===== */
+.map-chaos-decor,
+.lesson-chaos-decor{
+  position:relative !important;
+  inset:auto !important;
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px;
+  align-items:center;
+  margin:0 0 10px;
+  padding:6px;
+  overflow:visible;
+  z-index:9;
+}
+.map-chaos-decor span,
+.lesson-chaos-decor span{
+  position:static !important;
+  display:inline-block;
+  transform:none !important;
+  padding:5px 8px;
+  border:3px solid #111;
+  box-shadow:3px 3px 0 #111;
+  font-size:.62rem;
+  font-weight:1000;
+}
+.map-chaos-decor span:nth-child(odd),
+.lesson-chaos-decor span:nth-child(odd){transform:rotate(-1deg)!important}
+.map-chaos-decor span:nth-child(even),
+.lesson-chaos-decor span:nth-child(even){transform:rotate(1deg)!important}
+
+.week-visual-frame{
+  min-height:190px;
+  aspect-ratio:836/313;
+}
+.week-visual-frame img,
+.lesson-art-rail img{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center;
+}
+.week-art-fallback{z-index:1}
+.week-visual-frame img{z-index:2}
+.lesson-art-rail{overflow:hidden}
+
+/* Keep the map title and week controls fully clear of decorations */
+.screen-heading,
+.world-tabs,
+.day-grid{
+  position:relative;
+  z-index:12;
+}
