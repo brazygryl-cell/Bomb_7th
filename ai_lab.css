@@ -545,3 +545,55 @@ body[data-week="2"] .teacher-notes.lecture-heavy{box-shadow:0 0 18px #ff9f4366,6
   .map-chaos-decor span:nth-child(n+3){display:none}
   #lessonScreen,#mapScreen{padding-left:16px;padding-right:16px}
 }
+
+
+/* ===== MLM9: READABLE INSTRUCTIONAL TEXT ON LIGHT CARDS ===== */
+.lesson-content,
+.lesson-content p,
+.lesson-content li,
+.lesson-content span,
+.lesson-content strong,
+.lesson-content b,
+.lesson-content h3,
+.lesson-content h4,
+.vocab-card,
+.vocab-card *,
+.work-box,
+.work-box *,
+.teacher-notes,
+.teacher-notes *,
+.research-sheet,
+.research-sheet *,
+.lab-requirements,
+.lab-requirements *,
+.guided-note-list li,
+.guided-note-list li *{
+  color:#171721 !important;
+  text-shadow:none !important;
+}
+
+/* Keep only intentionally dark UI labels light */
+.section-label,
+.lesson-art-label,
+.lesson-overload span,
+.research-sheet:before{
+  color:#fff !important;
+}
+body[data-week="1"] .section-label{
+  color:#111 !important;
+}
+body[data-week="1"] .lesson-art-label{
+  color:#111 !important;
+}
+
+/* Better contrast for the guided-notes cards shown in the screenshot */
+.guided-note-list li{
+  background:#fff !important;
+  border-color:#171721 !important;
+}
+.vocab-card{
+  background:#fff !important;
+}
+.work-box{
+  background:#fff4a8 !important;
+}
