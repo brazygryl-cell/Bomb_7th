@@ -487,3 +487,61 @@ box-shadow:7px 7px 0 #111}
 body[data-week="1"] .teacher-notes.lecture-heavy{background:#fff;border-color:#111;box-shadow:0 0 0 4px #ff43c6,0 0 20px #00eaff,6px 6px 0 #111}
 body[data-week="1"] .research-sheet{background:#fff8c7;box-shadow:0 0 0 4px #56ecff,7px 7px 0 #111}
 body[data-week="2"] .teacher-notes.lecture-heavy{box-shadow:0 0 18px #ff9f4366,6px 6px 0 #111}
+
+/* ===== MLM8: KEEP CHAOS OUT OF THE CONTENT ===== */
+.lesson-chaos-decor,
+.map-chaos-decor{
+  pointer-events:none;
+  z-index:3;
+}
+.lesson-stage,
+.progress-track,
+.lesson-nav,
+.lesson-topline,
+.week-hero-strip,
+.world-tabs,
+.day-grid{
+  position:relative;
+  z-index:8;
+}
+.lesson-content,
+.lesson-content *,
+.vocab-grid,
+.vocab-card,
+.work-box,
+.teacher-notes,
+.research-sheet,
+.lab-requirements{
+  position:relative;
+  z-index:10;
+}
+
+/* Push decorative tags to the outer gutters instead of across readable content */
+.lesson-chaos-decor span:nth-child(1){left:.5%;top:8%}
+.lesson-chaos-decor span:nth-child(2){right:.5%;top:11%}
+.lesson-chaos-decor span:nth-child(3){left:.8%;top:42%}
+.lesson-chaos-decor span:nth-child(4){right:.5%;bottom:11%}
+.lesson-chaos-decor span:nth-child(5){left:.8%;bottom:5%}
+.lesson-chaos-decor span:nth-child(6){right:18%;bottom:1%}
+
+.map-chaos-decor span:nth-child(1){left:.5%;top:5%}
+.map-chaos-decor span:nth-child(2){right:.5%;top:13%}
+.map-chaos-decor span:nth-child(3){left:.5%;bottom:28%}
+.map-chaos-decor span:nth-child(4){right:.5%;bottom:7%}
+.map-chaos-decor span:nth-child(5){left:1%;bottom:3%}
+.map-chaos-decor span:nth-child(6){right:14%;bottom:1%}
+
+/* Add breathing room so edge stickers still feel intentional */
+#lessonScreen{padding-left:34px;padding-right:34px}
+#mapScreen{padding-left:34px;padding-right:34px}
+
+/* On smaller screens, disable the most intrusive decorative labels */
+@media(max-width:1100px){
+  .lesson-chaos-decor span:nth-child(n+5),
+  .map-chaos-decor span:nth-child(n+5){display:none}
+}
+@media(max-width:800px){
+  .lesson-chaos-decor span:nth-child(n+3),
+  .map-chaos-decor span:nth-child(n+3){display:none}
+  #lessonScreen,#mapScreen{padding-left:16px;padding-right:16px}
+}
