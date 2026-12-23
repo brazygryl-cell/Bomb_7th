@@ -1,6 +1,6 @@
 const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
 const sectionMeta=[
-  ["🔔","BELL RINGER"],["🎯","TARGET"],["🧠","VOCAB"],["👩🏾‍🏫","I DO"],["🤝","WE DO"],["🛠️","YOU DO"],["🎮","LAB / CHALLENGE"],["✅","CFU"],["🚪","EXIT TICKET"]
+  ["🔔","BELL RINGER"],["🎯","TARGET"],["🧠","VOCAB"],["📝","LECTURE NOTES"],["✍🏾","GUIDED NOTES"],["🔎","DAILY RESEARCH"],["🧪","WEEKLY LAB"],["✅","CFU"],["🚪","EXIT TICKET"]
 ];
 
 const weekVisuals=[
@@ -285,6 +285,78 @@ function off(date,topic,mission){return {date,topic,mission,bell:"",vocab:[],mod
 function q(prompt,choices,correct,explain){return {prompt,choices,correct,explain}}
 
 const expandedNotes=[["AI is a broad category of systems that perform tasks associated with human intelligence. Machine learning is a subset that learns patterns from examples; generative AI produces new content from learned patterns. A fixed-rule thermostat can automate a task without learning. A recommendation model estimates what a user may like, rather than knowing their thoughts. Ask what information enters the system, what process occurs, and what output appears.","A feature is an input characteristic, such as ear shape or size. A label is the target category, such as dog or cat. In supervised learning, examples pair features with known labels. Color alone may be unreliable because both cats and dogs can be black. Features should be selected for the task, not simply because they are available.","A classifier assigns an input to a category. A decision rule might classify creatures with wings as flying creatures, but penguins reveal why this rule is imperfect. Compare multiple candidate rules against labeled examples. Test on unfamiliar examples before deciding which rule generalizes. Record mistakes rather than hiding them.","Generative AI predicts plausible content from learned patterns; plausibility is not proof of accuracy. An image may contain five-legged dogs, impossible reflections or inconsistent text. A fluent answer may invent a source. Inspect anatomy, geometry, claims and numbers separately. Verify factual claims using reliable independent evidence; confidence is not a guarantee.","A false positive occurs when a model predicts the target class when it is absent; a false negative occurs when it misses the target. For a spam detector, a legitimate email marked spam is a false positive. Spam allowed into the inbox is a false negative. Compare the consequences, revise one rule, and test again using comparable examples."],["Training data helps establish a model's patterns; test data measures performance on unseen examples. With 20 cards, use 14 for training and 6 for testing as an illustrative split. Do not inspect test labels while designing the rule. If you repeatedly tune using the same test set, it stops being an independent evaluation; reserve fresh examples for a final check.","Accuracy = correct predictions ÷ total predictions × 100. If 17 of 20 are correct, accuracy is 85% and error rate is 15%. A model that predicts the majority class every time may appear accurate on imbalanced data. For 90 cats and 10 dogs, always predicting cat earns 90% but misses every dog. Inspect performance by category as well as overall accuracy.","More data helps only when it adds useful, representative information. Repeating one identical image 100 times does not teach a model about new angles or breeds. Diversity, accurate labels and relevant examples matter. Compare coverage across categories and identify missing conditions before collecting additional examples.","Overfitting means a model fits training examples too closely and performs poorly on unfamiliar data. Memorizing exact sentences is different from learning a general pattern. Compare training and test accuracy: 100% training and 50% test accuracy is a warning sign. Simplify the rule, improve data variety and evaluate on fresh examples.",null],[null,"Sampling bias occurs when data systematically underrepresents part of the population. A survey of gaming club members cannot automatically describe the entire school. Identify the target population, who was sampled and who was excluded. Collect broader evidence or narrow the claim to the group actually surveyed.","Incorrect labels teach the wrong association. If three of ten dog images are labeled cat, the model receives conflicting examples. Audit labels against a consistent definition, record corrections and flag ambiguous cases for review. Do not relabel an example just to make the model score better.","Relevant features help predict the target for a defensible reason. A pet classifier may use physical characteristics; the owner's favorite color is unlikely to help. A proxy is an indirect substitute for another characteristic and can introduce unfair patterns. Correlation is association, not proof of causation. Compare results with and without questionable features.","Diagnose errors systematically: inspect the sample, labels, features and amount or diversity of data. State the observed symptom, cite evidence, propose a repair and predict its effect. Change one factor where practical, then retest on comparable unseen examples. A higher score alone does not establish that every group benefits."],["Human-in-the-loop systems include human judgment at important stages. A model can suggest a result while a person checks context, accuracy and consequences. Higher-stakes decisions need stronger safeguards. Reviewers should be able to reject or revise outputs rather than simply approve everything.","A prompt specifies the task, context, constraints and expected output. Compare 'make a poster' with 'make a poster for seventh graders, three facts, readable headings, no invented statistics.' Prompting changes the input at inference time; it does not ordinarily retrain the model. Better instructions improve relevance but verification remains necessary.","Revision involves checking factual accuracy, clarity, audience, organization and accessibility. Compare the original and revised output and explain why each change improves it. Preserve correct information, remove unnecessary effects and disclose AI assistance according to classroom expectations.","A claim is a conclusion, evidence is the supporting observation or measurement, and reasoning explains the connection. If 12 of 20 respondents prefer a game, report 60% of those respondents, not 60% of all students. State sample limitations and avoid causal conclusions unsupported by the study.","Editing is more than changing colors or correcting spelling. Check the purpose, remove redundant content, verify facts and organize information around the audience. Document what AI produced, what humans changed and why. A simpler design can communicate more effectively than a visually impressive but confusing one."],["Define the question before collecting data. Use neutral wording and mutually exclusive response categories where appropriate. Avoid leading questions and unnecessary personal information. Pilot the question with a few people to check interpretation; specify who is being surveyed and how responses will be counted.","Data cleaning identifies duplicates, missing values, inconsistent formats and impossible entries. Standardize equivalent categories without erasing meaningful differences. Do not automatically treat missing responses as zero. Keep original data and a log of changes so another person can reproduce the cleaned dataset.","Frequency counts occurrences; relative frequency divides a count by the total. For 8 of 20 responses, the percentage is 40%. Mean is sum divided by count; median is the middle sorted value. For 2, 3, 3, 4, 18, the mean is 6 and median is 3. Choose a summary appropriate to the data and explain outliers.","A pattern describes an observed relationship, not necessarily a cause. An outlier differs substantially from other values and should be investigated rather than automatically deleted. Other variables may explain an association. Use precise language such as 'in our sample' and identify what additional evidence would strengthen the claim.","A data story connects a question, evidence, visual and conclusion. A headline should accurately describe the finding without exaggeration. Include units, sample size and relevant context. Explain one important pattern, one limitation and one reasonable next question."],["Bar charts compare categories; line graphs show change over ordered time; scatterplots show relationships between two numeric variables; pie charts show parts of a meaningful whole. Choose based on the question, not decoration. Label axes and units and use a title that accurately states what is measured.","A truncated axis can exaggerate visual differences. Values 98 and 96 differ by two units, regardless of the graph's appearance. Bar charts generally need a zero baseline because length represents magnitude. A nonzero line-chart axis can be useful when clearly labeled and justified. Compare the numerical difference with the visual impression.","Audit title, source, units, axis labels, intervals, legend and plotted values. Unequal intervals displayed at equal distances distort relationships. Missing units make interpretation ambiguous. Decorative 3D effects can alter apparent size. Correct factual and scale problems before making cosmetic changes.","Cherry-picking means selectively showing evidence that favors a conclusion while omitting relevant context. A rising week can occur within a declining month. Compare the selected period with the full relevant period and explain the selection. A responsible headline acknowledges contradictory evidence.",null],[null,"Define the user, problem, input features, output labels and success criteria. A recommendation model might suggest a game from genre, difficulty and play-time preferences. Keep the problem narrow enough to test and avoid sensitive personal data. Explain how predictions will be generated and evaluated.","A dataset schema defines columns and allowed values. Use one row per example, consistent feature formats and clear labels. Include varied examples across categories and reserve test examples before developing rules. Record the split and avoid duplicates across training and testing.","Record each test input, expected label, predicted label and whether it was correct. Calculate accuracy using every valid test case. Group errors by type and inspect patterns. Create two complementary visuals, such as category counts and correct versus incorrect predictions. State limitations and avoid claiming performance beyond the tested conditions.","A strong demonstration explains the problem, inputs, rule or model, test evidence and limitations. Report the actual denominator with accuracy. Invite an unfamiliar example and explain the output without bluffing. Distinguish what the model can do from what it cannot reliably do; propose a realistic next improvement."]];
+
+const dailyResearchPrompts=[
+[
+"Research two real products that use AI and two products that only automate fixed rules. For each: identify input, process, output, and one piece of evidence supporting your classification. Minimum 8 complete sentences.",
+"Research one real image-classification system. Identify its features, labels, training examples, and one feature that could be misleading. Create a 6-row feature table.",
+"Find a public example of a classifier making a mistake. Explain the likely rule or pattern it used, identify whether the error resembles a false positive or false negative, and propose one test case.",
+"Locate one documented generative-AI error or hallucination. Record the claim/output, how it was verified as wrong, and why a person might have believed it. Use at least two sources.",
+"Complete a one-page classifier worksheet: define false positive/false negative, calculate accuracy for 4 scenarios, then write one paragraph explaining which error would matter more in spam filtering and why."
+],
+[
+"Research why machine-learning datasets are split into training, validation, and test data. Draw a labeled diagram and explain the purpose of each set in your own words.",
+"Complete 12 accuracy/error-rate problems. Then research one case where a model had high overall accuracy but poor performance for a subgroup or class.",
+"Compare two datasets: one large but repetitive, one smaller but varied. Write a CER response explaining which is more useful for training and why.",
+"Research overfitting using one non-AI analogy and one machine-learning example. Create a T-chart: memorization vs generalization.",
+null
+],
+[
+null,
+"Research sampling bias. Find one survey, poll, facial-recognition, hiring, or recommendation example where the sample did not represent the full population. Explain who was missing.",
+"Create a 20-row labeling audit. Include 4 deliberately wrong labels and 2 ambiguous examples. Exchange with a partner and document disagreements.",
+"Research proxy variables. Explain how ZIP code, device type, or purchasing history could indirectly represent another characteristic. Write one paragraph on risk.",
+"Complete a Model ER case report: symptom, evidence, diagnosis, repair, predicted result, retest plan. Minimum one full page."
+],
+[
+"Research one high-stakes use of AI. Identify where a human reviewer enters the process, what the reviewer can override, and what could happen if humans blindly approve outputs.",
+"Compare three prompts for the same task: vague, specific, and constrained. Explain which elements improve output quality and which problems still require verification.",
+"Take one AI-generated paragraph, image description, or layout and annotate at least 10 human revisions for accuracy, clarity, organization, tone, accessibility, or evidence.",
+"Find a graph or claim online and write a CER analysis: claim, evidence, reasoning, and at least two limitations.",
+"Complete a Human Editor worksheet: remove repetition, verify 3 facts, rewrite for a defined audience, and add an AI-use disclosure."
+],
+[
+"Design five survey questions on a school-safe topic. Identify each as categorical or numerical and explain one possible source of bias in your survey.",
+"Clean a 30-row messy dataset. Keep a cleaning log with original value, corrected value, and reason for each change.",
+"Complete 12 data-summary problems using frequency, percentage, mean, and median. Show calculations.",
+"Research correlation versus causation. Find one headline that implies causation and rewrite it using more accurate language.",
+"Create a one-page data story from your cleaned data: headline, three findings with numbers, one limitation, and one next question."
+],
+[
+"Research when to use bar, line, pie, and scatter plots. Find one real example of each and critique whether the graph type fits the question.",
+"Find two graphs with cropped or unusual axes. Calculate the true numerical difference and explain how the visual changes perception.",
+"Complete a graph audit worksheet on 8 visuals. Check title, source, units, scale, intervals, legend, labels, and plotted values.",
+"Find one example of cherry-picked data or a misleading time window. Recreate the missing context in writing and rewrite the headline.",
+null
+],
+[
+null,
+"Write a project proposal with user, problem, output, 5–8 features, labels, success criteria, and three constraints. Minimum one page.",
+"Build and audit at least 24 labeled records. Include a training/test split and a written justification for how your examples cover the problem.",
+"Run the full test set, calculate accuracy and error rate, group mistakes by type, create two visualizations, and write three limitations.",
+"Final reflection: two paragraphs comparing what you believed about AI in Week 1 with what you now require before trusting a model."
+]
+];
+
+function lastInstructionalDayIndex(weekIndex){
+  const days=weeks[weekIndex].days;
+  for(let i=days.length-1;i>=0;i--) if(!days[i].off) return i;
+  return -1;
+}
+function isWeeklyLabDay(){
+  return currentDay===lastInstructionalDayIndex(currentWeek);
+}
+function guidedNoteQuestions(day){
+  const terms=day.vocab.slice(0,4).map(v=>v[0]);
+  return [
+    "Define today's central idea in your own words without copying the vocabulary definition.",
+    "Use "+(terms[0]||"one key term")+" and "+(terms[1]||"a second key term")+" correctly in one example.",
+    "What common misconception could someone have about today's topic?",
+    "What evidence would convince you that a model, dataset, or graph is trustworthy?",
+    "Write one question you still have that could be researched."
+  ];
+}
+
 let currentWeek=0,currentDay=0,currentSection=0,timerDefault=300,timerRemaining=300,timerInterval=null;
 
 function show(id){$$(".screen").forEach(x=>x.classList.remove("active"));$(id)?.classList.add("active");window.scrollTo({top:0,behavior:"smooth"})}
@@ -300,8 +372,8 @@ function setWorld(w){
    stage.className="mascot-frame ai-stage week-art-"+wk.num;
  }
  const mapArt=$("#weekMapArt"), lessonArt=$("#lessonWeekArt");
- if(mapArt){mapArt.hidden=true;}
- if(lessonArt){lessonArt.hidden=true;}
+ if(mapArt){mapArt.hidden=false;mapArt.src=weekVisuals[w];mapArt.onerror=()=>{mapArt.hidden=true};}
+ if(lessonArt){lessonArt.hidden=false;lessonArt.src=weekVisuals[w];lessonArt.onerror=()=>{lessonArt.hidden=true};}
  const heroEyebrow=$("#weekHeroEyebrow"), heroTitle=$("#weekHeroTitle"), heroText=$("#weekHeroText"), artLabel=$("#lessonArtLabel"), workload=$("#weekWorkload");
  if(heroEyebrow) heroEyebrow.textContent=weekEyebrows[w];
  if(heroTitle) heroTitle.textContent=wk.name;
@@ -330,7 +402,8 @@ function buildMap(){
  const grid=$("#dayGrid");grid.innerHTML="";
  weeks[currentWeek].days.forEach((day,i)=>{
   const b=document.createElement("button");b.className="day-card"+(day.off?" off":"");
-  b.innerHTML="<span class='day-number'>DAY "+(i+1)+"</span><span class='date'>"+day.date+"</span><strong>"+day.topic+"</strong><p>"+day.mission+"</p>"+(!day.off?"<span class='game-tag'>"+(day.lab?"HANDS-ON LAB":"LESSON")+"</span>":"");
+  const typeLabel=day.off?"":(i===lastInstructionalDayIndex(currentWeek)?"WEEKLY LAB":"LECTURE + RESEARCH");
+  b.innerHTML="<span class='day-number'>DAY "+(i+1)+"</span><span class='date'>"+day.date+"</span><strong>"+day.topic+"</strong><p>"+day.mission+"</p>"+(!day.off?"<span class='game-tag'>"+typeLabel+"</span>":"");
   b.onclick=()=>{currentDay=i;currentSection=0;renderLesson();show("#lessonScreen")};grid.appendChild(b);
  });
 }
@@ -339,15 +412,15 @@ function sectionsFor(day){
   {label:"NO SCHOOL",title:day.topic,html:"<p class='big-prompt'>"+day.mission+"</p>"}
  ];
  return [
-  {label:"BELL RINGER",title:"Start with a claim.",html:"<p class='big-prompt'>"+day.bell+"</p><div class='work-box'>Write first. Then defend your answer with a partner.</div>"},
-  {label:"TARGET",title:day.topic,html:"<p class='big-prompt'>"+day.mission+"</p><div class='work-box'>You should be able to prove this by the end of class.</div>"},
-  {label:"VOCAB",title:"Words you need to use correctly.",html:"<div class='vocab-grid'>"+day.vocab.map(v=>"<div class='vocab-card'><b>"+v[0]+"</b><span>"+v[1]+"</span></div>").join("")+"</div>"},
-  {label:"I DO",title:"Watch the reasoning, not just the answer.",html:"<div class='teacher-notes'><h3>Core notes • Copy and study</h3><p>"+(expandedNotes[currentWeek][currentDay]||"")+"</p></div><h3>Worked demonstration</h3><ol>"+day.model.map(x=>"<li>"+x+"</li>").join("")+"</ol>"},
-  {label:"WE DO",title:"Now we test the idea together.",html:"<p class='big-prompt'>As a class, apply today's idea to one fresh example. Every answer must include evidence, not just a guess.</p>"},
-  {label:"YOU DO",title:"Your turn. Do the work.",html:"<p class='big-prompt'>"+day.youdo+"</p><div class='work-box'>Older-kid rule: if your answer is one sentence when the task asks for evidence, it is not finished.</div>"},
-  {label:"LAB / CHALLENGE",title:"Use it under pressure.",html:"<p class='big-prompt'>"+day.lab+"</p>"},
+  {label:"BELL RINGER",title:"Start with a claim.",html:"<p class='big-prompt'>"+day.bell+"</p><div class='work-box'>Write 3–5 complete sentences before discussion. You should be able to defend your claim.</div>"},
+  {label:"TARGET",title:day.topic,html:"<p class='big-prompt'>"+day.mission+"</p><div class='work-box'><b>Today’s expectation:</b> take notes, participate in the guided example, complete the research/worksheet task, and answer the exit ticket independently.</div>"},
+  {label:"VOCAB",title:"Terms you are responsible for using correctly.",html:"<div class='vocab-grid'>"+day.vocab.map(v=>"<div class='vocab-card'><b>"+v[0]+"</b><span>"+v[1]+"</span></div>").join("")+"</div><div class='work-box'>Notebook requirement: definition + your own example for every term.</div>"},
+  {label:"LECTURE NOTES",title:"Core content • This is the part you need to know.",html:"<div class='teacher-notes lecture-heavy'><h3>Copy, annotate, and ask questions</h3><p>"+(expandedNotes[currentWeek][currentDay]||"")+"</p></div><h3>Teacher demonstration</h3><ol>"+day.model.map(x=>"<li>"+x+"</li>").join("")+"</ol><div class='lecture-callout'><b>Do not just copy.</b> Star anything that changes how you thought the system worked and write one question in the margin.</div>"},
+  {label:"GUIDED NOTES",title:"Process the lecture before moving on.",html:"<ol class='guided-note-list'>"+guidedNoteQuestions(day).map(x=>"<li>"+x+"</li>").join("")+"</ol><div class='work-box'>These answers become your study guide. Complete sentences unless the question specifically asks for a list.</div>"},
+  {label:"DAILY RESEARCH",title:"Research / worksheet assignment.",html:"<div class='research-sheet'><span class='research-stamp'>DAILY WORK</span><p class='big-prompt'>"+(dailyResearchPrompts[currentWeek][currentDay]||day.youdo)+"</p><hr><p><b>Minimum evidence:</b> use the notes plus your own calculations, examples, dataset, or sources. Do not submit an AI answer you cannot explain.</p></div>"},
+  {label:isWeeklyLabDay()?"WEEKLY LAB":"PRACTICE",title:isWeeklyLabDay()?"Weekly lab • apply the whole week.":"Independent practice • no lab today.",html:isWeeklyLabDay()?"<p class='big-prompt'>"+day.lab+"</p><div class='lab-requirements'><b>Lab submission must include:</b><ol><li>your setup/data</li><li>predictions or calculations</li><li>results</li><li>at least one error or limitation</li><li>a short written conclusion using evidence</li></ol></div>":"<p class='big-prompt'>"+day.youdo+"</p><div class='work-box'>Today is lecture/research-based. Finish the worksheet or research task before starting anything else.</div>"},
   {label:"CFU",title:day.cfu.prompt,html:""},
-  {label:"EXIT TICKET",title:"Prove what you learned.",html:"<p class='big-prompt'>"+day.exit+"</p><div class='work-box'><b>Materials:</b> "+day.materials+"</div>"}
+  {label:"EXIT TICKET",title:"Prove what you learned without help.",html:"<p class='big-prompt'>"+day.exit+"</p><div class='work-box'><b>Materials / prep:</b> "+day.materials+"</div>"}
  ];
 }
 const lessonAlerts=[
@@ -372,10 +445,10 @@ function renderLesson(){
   mount.innerHTML="<div class='cfu-options'>"+day.cfu.choices.map((x,i)=>"<button data-cfu='"+i+"'>"+String.fromCharCode(65+i)+". "+x+"</button>").join("")+"</div><div class='game-result' id='cfuResult'>Choose the best answer.</div>";
   $$("[data-cfu]").forEach(b=>b.onclick=()=>{const i=Number(b.dataset.cfu);$("#cfuResult").textContent=(i===day.cfu.correct?"✅ Correct. ":"❌ Not yet. ")+day.cfu.explain});
  }
- if(!day.off && currentSection===6){
+ if(!day.off && currentSection===6 && isWeeklyLabDay()){
   mount.hidden=false;
-  mount.innerHTML="<button id='labStart'>START 5-MINUTE LAB TIMER</button><button id='labPrompt'>RANDOM DEFENSE PROMPT</button><div class='game-result' id='labResult'>Complete the challenge above, then defend one decision.</div>";
-  $("#labStart").onclick=()=>{timerDefault=300;timerRemaining=300;openTimer()};
+  mount.innerHTML="<button id='labStart'>START 12-MINUTE LAB TIMER</button><button id='labPrompt'>RANDOM DEFENSE PROMPT</button><div class='game-result' id='labResult'>Complete the weekly lab, document your evidence, then defend one decision.</div>";
+  $("#labStart").onclick=()=>{timerDefault=720;timerRemaining=720;openTimer()};
   $("#labPrompt").onclick=()=>{const prompts=["What evidence supports that choice?","What would make your result less trustworthy?","What did your group change after testing?","Which example most challenged your rule?","What data is missing?","What would you test next?"];$("#labResult").textContent=prompts[Math.floor(Math.random()*prompts.length)]};
  }
  $("#prevSectionBtn").disabled=currentSection===0;$("#nextSectionBtn").textContent=currentSection===secs.length-1?"FINISH →":"NEXT →";
