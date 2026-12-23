@@ -438,3 +438,52 @@ body[data-week="7"] .lesson-overload{border:0;border-bottom:1px solid #aaa;paddi
 .unit-vocab-group h3{margin:0 0 12px}
 .unit-vocab-group dl{margin:0}.unit-vocab-group dt{font-weight:900;margin-top:10px;color:#39246b}.unit-vocab-group dd{margin:3px 0 10px;line-height:1.45}
 @media(max-width:700px){#unitVocab{grid-template-columns:1fr}}
+
+
+/* ===== MLM7: LECTURE-HEAVY + MORE PURPOSEFUL VISUAL VOMIT ===== */
+.map-chaos-decor,.lesson-chaos-decor{position:absolute;inset:0;pointer-events:none;z-index:9;overflow:hidden}
+#mapScreen,#lessonScreen{position:relative;overflow:hidden}
+.map-chaos-decor span,.lesson-chaos-decor span{
+  position:absolute;padding:5px 8px;border:3px solid #111;background:#fff23f;color:#111;
+  box-shadow:4px 4px 0 #111;font-size:.62rem;font-weight:1000;letter-spacing:.04em
+}
+.map-chaos-decor span:nth-child(1){left:1%;top:7%;transform:rotate(-7deg);background:#ff4fc5}
+.map-chaos-decor span:nth-child(2){right:2%;top:21%;transform:rotate(6deg);background:#59efff}
+.map-chaos-decor span:nth-child(3){left:34%;top:2%;transform:rotate(2deg)}
+.map-chaos-decor span:nth-child(4){right:16%;bottom:5%;transform:rotate(-5deg);background:#9dff56}
+.map-chaos-decor span:nth-child(5){left:3%;bottom:18%;transform:rotate(8deg);background:#ff8c55}
+.map-chaos-decor span:nth-child(6){right:3%;bottom:30%;transform:rotate(-3deg);background:#d586ff}
+.lesson-chaos-decor span:nth-child(1){left:1%;top:9%;transform:rotate(-8deg)}
+.lesson-chaos-decor span:nth-child(2){right:1%;top:15%;transform:rotate(6deg);background:#59efff}
+.lesson-chaos-decor span:nth-child(3){left:22%;top:3%;transform:rotate(3deg);background:#ff5ecb}
+.lesson-chaos-decor span:nth-child(4){right:4%;bottom:8%;transform:rotate(-5deg);background:#9dff56}
+.lesson-chaos-decor span:nth-child(5){left:2%;bottom:26%;transform:rotate(7deg);background:#ff8b55}
+.lesson-chaos-decor span:nth-child(6){left:46%;bottom:2%;transform:rotate(-2deg);background:#c18bff}
+body[data-week="4"] .map-chaos-decor span:nth-child(n+5),
+body[data-week="4"] .lesson-chaos-decor span:nth-child(n+5){display:none}
+body[data-week="5"] .map-chaos-decor span:nth-child(n+4),
+body[data-week="5"] .lesson-chaos-decor span:nth-child(n+4){display:none}
+body[data-week="6"] .map-chaos-decor span:nth-child(n+3),
+body[data-week="6"] .lesson-chaos-decor span:nth-child(n+3){display:none}
+body[data-week="7"] .map-chaos-decor,body[data-week="7"] .lesson-chaos-decor{display:none}
+
+.teacher-notes.lecture-heavy{
+  border:4px solid #111;border-left:12px solid var(--world);padding:18px;background:#fff;
+  box-shadow:6px 6px 0 #111;font-size:1.08rem;line-height:1.65
+}
+.teacher-notes.lecture-heavy h3{margin-top:0;font-size:1.25rem}
+.lecture-callout{margin-top:16px;padding:13px;border:3px dashed #111;background:#fff3a8;font-size:1rem}
+.guided-note-list{counter-reset:guide;display:grid;gap:10px;padding-left:1.4rem}
+.guided-note-list li{padding:10px 12px;background:#fff;border:3px solid #111;box-shadow:3px 3px 0 #111}
+.research-sheet{position:relative;padding:22px;border:4px solid #111;background:
+linear-gradient(#fff,#fff),
+repeating-linear-gradient(0deg,transparent 0 27px,#cfe8ff 27px 28px);
+box-shadow:7px 7px 0 #111}
+.research-sheet:before{content:"RESEARCH • WORKSHEET • EVIDENCE • SOURCES";display:block;margin:-22px -22px 18px;padding:6px 10px;background:#111;color:#fff;font-size:.68rem;font-weight:1000;letter-spacing:.12em}
+.research-stamp{position:absolute;right:10px;top:11px;padding:6px 8px;border:3px solid #e31b53;color:#e31b53;font-weight:1000;transform:rotate(5deg)}
+.lab-requirements{margin-top:16px;padding:16px;border:4px solid #111;background:#ddffd9;box-shadow:5px 5px 0 #111}
+.lesson-content{max-width:1150px}
+.lesson-content h3{margin-top:24px}
+body[data-week="1"] .teacher-notes.lecture-heavy{background:#fff;border-color:#111;box-shadow:0 0 0 4px #ff43c6,0 0 20px #00eaff,6px 6px 0 #111}
+body[data-week="1"] .research-sheet{background:#fff8c7;box-shadow:0 0 0 4px #56ecff,7px 7px 0 #111}
+body[data-week="2"] .teacher-notes.lecture-heavy{box-shadow:0 0 18px #ff9f4366,6px 6px 0 #111}
